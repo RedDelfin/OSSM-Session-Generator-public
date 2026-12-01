@@ -57,7 +57,16 @@
   // ---------------------------------------------------------------- Stimme
   function voicesFor(lang){try{return speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith(lang))}catch(e){return []}}
   // gewaehlte Stimme nur, wenn sie zur aktuellen Sprache passt (sonst liest z. B. eine deutsche Stimme englischen Text)
-  INH.voice=function(){const n=LS.get('inh_voice');if(!n)return null;try{const v=speechSynthesis.getVoices().find(v=>v.name===n);return v&&(v.lang||'').toLowerCase().startsWith(INH.lang()==='en'?'en':'de')?v:null}catch(e){return null}};
+  // Automatisch (keine Stimme gewaehlt): passend zu pack.stimme (w/m). Browser melden kein Geschlecht -> bekannte Stimmennamen
+  // (iOS/macOS, Windows, Edge „Natural“, Google, Android). Unbekannte Namen zaehlen nicht; nichts Passendes -> Browser-Standard.
+  const VW=new Set('female weiblich frau woman samantha karen moira tessa fiona victoria allison ava susan zoe kate serena anna petra helena marlene vicki zira hazel hedda katja aria jenny michelle sonia libby amala seraphina louisa elke ingrid tanja sandy shelley flo grandma nicky kathy emily emma ana nora joanna kendra kimberly salli ivy amy olivia ruth maja vicki leni gisela christel klarissa'.split(' '));
+  const VM=new Set('male männlich mann man daniel alex fred tom oliver arthur aaron gordon rishi lee markus yannick martin viktor david mark george stefan guy davis andrew brian christopher eric roger ryan thomas conrad killian kasper florian ralf reed rocko eddy grandpa ralph albert bruce junior matthew joey justin kevin hans bernd jonas'.split(' '));
+  function vGender(v){const w=String(v.name||'').toLowerCase().split(/[^a-zäöü]+/);if(w.some(x=>VW.has(x)))return 'w';if(w.some(x=>VM.has(x)))return 'm';return ''}
+  INH.autoVoice=function(){try{const g=INH.pack&&INH.pack.stimme;if(g!=='w'&&g!=='m')return null;const l=INH.lang()==='en'?'en':'de',main=l==='en'?'en-us':'de-de';
+    const vs=voicesFor(l).filter(v=>vGender(v)===g);if(!vs.length)return null;
+    return vs.find(v=>(v.lang||'').toLowerCase().replace('_','-')===main&&v.localService)||vs.find(v=>(v.lang||'').toLowerCase().replace('_','-')===main)||vs[0]}catch(e){return null}};
+  // gewaehlte Stimme nur, wenn sie zur aktuellen Sprache passt (sonst liest z. B. eine deutsche Stimme englischen Text); sonst automatisch
+  INH.voice=function(){const n=LS.get('inh_voice');try{if(n){const v=speechSynthesis.getVoices().find(v=>v.name===n);if(v&&(v.lang||'').toLowerCase().startsWith(INH.lang()==='en'?'en':'de'))return v}}catch(e){}return INH.autoVoice()};
   // Phase 2: gesprochene Generator-Texte (deutsch) per Regel-Liste uebersetzen; was nicht passt, bleibt deutsch
   // Koerper-Angaben des Pakets (koerper.penis / koerper.cage, Standard true = Original Sissy). false -> Texte ohne Penis/Cage.
   const KBR={penis:[[/Hände weg vom Penis\./g,'Hände weg.'],[/Hände frei \(nie Penis\)\./g,'Hände frei.']],
@@ -90,7 +99,7 @@
       '<label>Sprache <select id="inhLang">'+langs.map(l=>'<option value="'+l+'"'+(l===lang?' selected':'')+'>'+({de:'Deutsch',en:'English'}[l]||l)+'</option>').join('')+'</select></label> '+
       '<label>Ansagen <select id="inhPack">'+packsFor(lang).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===cur?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label><br>':'')+
       '<label>Eigenes Paket <input type="file" id="inhFile" accept=".json,application/json" style="max-width:12em"></label>'+(custGet()?' <button type="button" id="inhDel">entfernen</button>':'')+'<br>'+
-      '<label>Stimme <select id="inhVoice"><option value="">Standard</option>'+vs.map(v=>'<option'+(v.name===vsel?' selected':'')+'>'+v.name+'</option>').join('')+'</select></label>'+hint+
+      '<label>Stimme <select id="inhVoice"><option value="">Automatisch</option>'+vs.map(v=>'<option'+(v.name===vsel?' selected':'')+'>'+v.name+'</option>').join('')+'</select></label>'+hint+
       (INH.err.length?'<div class="k" style="color:#e88">Inhalt: '+esc(INH.err.join(' · '))+' – eingebaute Texte bleiben.</div>':'');
     const L=document.getElementById('inhLang');if(L)L.onchange=()=>{LS.set('inh_lang',L.value);const p=packsFor(L.value)[0];if(p){LS.set('inh_pack',p.id);loadPack(p.id)}else ui()};
     const P=document.getElementById('inhPack');if(P)P.onchange=()=>{LS.set('inh_pack',P.value);loadPack(P.value)};

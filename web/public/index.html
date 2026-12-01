@@ -67,7 +67,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <div class="card"><b>Profil</b> <select id="prof" style="max-width:100%"></select> <button onclick="profLoad()">Laden</button>
 <div style="margin-top:6px"><input id="profname" placeholder="Name für eigenes Profil" style="font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);max-width:100%"> <button class="s" onclick="profSave()">Speichern</button> <button class="s" onclick="profDel()">Löschen</button></div>
 <div class="mut" id="profmsg">Lädt eine fertige Einstellung. Eigene Profile speichern die aktuellen Einstellungen.</div></div>
-<div class="card"><b>Mistress</b> <select id="mmode"><option value="n">normal</option><option value="g">gnadenlos</option></select> <button onclick="mistress()">Mistress</button><div class="mut">Alle Einstellungen zufällig, Start sofort. Gnadenlos: Zeit, Fortschritt und Vorschau aus, nur steigend, kaum Pausen, ohne Magnum.</div></div>
+<div class="card"><b>Mistress</b> <select id="mmode"><option value="n">normal</option><option value="g">gnadenlos</option></select> <button onclick="mistress()">Mistress</button><div class="mut">Alle Einstellungen zufällig, Start sofort. Gnadenlos: Zeit, Fortschritt und Vorschau aus, nur steigend, kaum Pausen, ohne das kleinste Toy.</div></div>
 <details class="card" id="hilfe"><summary><b>Hilfe</b></summary><div class="hlp">
 <p><b>Schnellstart</b><br>1. Backup speichern (oben). 2. Profil laden, z. B. „Abwechslungsreich“, oder Mistress drücken. 3. Start. 4. Am Ende Bericht ausfüllen und speichern.</p>
 <p><b>Anzeige im Block</b><br>Groß: Tempo in BPM. Darunter die Zeile mit den Remote-Werten (Speed, Tiefe, Hub) zum Einstellen. Die Felder Tiefe und Hub zeigen die echten cm. Bei Wechsel zeigt die Umstellzeit, was du in welcher Reihenfolge änderst: Speed → Tiefe → Hub → Pattern. Die Block-Uhr läuft erst danach.</p>
@@ -196,7 +196,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <input id="aufIn" placeholder="Auftrags-Code einfügen (A1.…)" style="width:100%;font-size:16px;padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="aufImport()">Auftrag übernehmen</button> <span class="mut" id="aufMsg"></span></div>
 <button class="s" onclick="manualReport()">Bericht ohne Session</button>
 <details style="margin-top:8px"><summary id="histsum">Berichte</summary><textarea id="hist" rows="8" readonly></textarea><button class="s" onclick="copyHist()">Alle kopieren</button><button class="s" onclick="copyJson()">Daten (JSON)</button><button class="s" id="clrbtn" onclick="clearHist()">Löschen</button></details>
-<p class="warn">Cage bleibt an. Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung &gt;7 = „Kurz vorm Kommen“. Hilt 95 / Titan: neu, Knoten nicht erzwingen. D7/D8/D9 gehen für Maschine und Cowgirl, nie beides in einer Session.</p>
+<p class="warn">Cage bleibt an. Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung &gt;7 = „Kurz vorm Kommen“. Große oder neue Toys: nichts erzwingen. Ein Toy nie an der Maschine und beim Reiten in derselben Session.</p>
 </div>
 
 <div id="run" class="hidden">
@@ -248,7 +248,7 @@ Beschwerden <select id="ev6" onchange="$('ev6w').textContent=this.selectedIndex>
 <textarea id="ev8" rows="2" placeholder="Ohne Generator: Toy, Stellung, Dauer, Tempo"></textarea>
 <div class="mut">Nur bei Bericht ohne Session:</div>
 <input id="ev9" type="number" min="0" placeholder="Min" style="width:90px;font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)">
-<select id="ev10"><option value="">Toy wählen</option><option>Boss Stub</option><option>Tiger</option><option>Magnum</option><option>P-Spot</option><option>Silikon Dildo D6</option><option>Silikon Dildo D7</option><option>Silikon Dildo D8</option><option>Titan</option><option>DT pink</option><option>Hilt 75</option><option>Hilt 95</option><option>Njoy Pure Wand</option></select>
+<select id="ev10"><option value="">Toy wählen</option></select>
 <textarea id="ev4" rows="2" placeholder="Notiz: Beschwerden, Haut, Cage, Gefühl"></textarea>
 <div id="schBox" class="hidden" style="margin:8px 0"><div class="k">Bericht für Mitspieler/Zuschauer (geht automatisch hin, wenn verbunden)</div><textarea id="schOut" rows="9" readonly></textarea><button class="s" onclick="schCopy()">Bericht kopieren</button></div>
 <button id="cpbtn" onclick="copyEval()">Kopieren</button>
@@ -264,11 +264,12 @@ let rng=Math.random;
 const LIM0=()=>({sp:null,hm:35,dm:null,pos:null});
 function RND(){return rng()}
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-/* v7.21a (29.11.): Maschinen-Tiefe aus Toy-Massen (Nutzer): einfuehrbare Laenge − bis Kranz, D8 und Titan auf Wunsch voll (eigene Grenze ueber „Tiefe max“).
+/* v7.21a (29.11.): Maschinen-Tiefe aus Toy-Massen ): einfuehrbare Laenge − bis Kranz (optional maxTiefe; eigene Grenze ueber „Tiefe max“).
    Keine Extra-Reserve: „einfuehrbar“ ist schon ohne Halterung (Cockring/Seile, 1–2 cm). nr = nicht fuer „komplett raus“ (zu weich). */
 /* v7.27: Toy-Eigenschaften statt Namen im Code: rk = Groesse (gut Bestueckter), small = kleinstes (nie gnadenlos). Oeffentliche Version: Liste aus toys.json (window.TOYS_EXT, inhalt.js) */
-const TM=(window.TOYS_EXT&&window.TOYS_EXT.tm)||[{n:'Magnum (D2)',cap:13,on:1,rk:1,small:1},{n:'Boss Stub (D3)',cap:13,on:1,spot:1,rk:4},{n:'Tiger (D4)',cap:12,on:1,rk:3},{n:'Silikon D7',cap:12,on:1,rk:5},{n:'Silikon D8',cap:15,on:1,rk:6},{n:'Titan (D9)',cap:18,on:0,big:1,rk:7},{n:'P-Spot (D5)',cap:14,on:0,pspot:1,spot:1,nr:1,rk:2},{n:'DT pink',cap:16,on:0,nr:1,rk:3.5}];
-const TC=(window.TOYS_EXT&&window.TOYS_EXT.tc)||[{n:'Hilt 75',cap:18,on:1,big:0},{n:'Hilt 95',cap:20,on:0,big:1},{n:'Silikon D6',cap:18,on:1,big:0},{n:'Silikon D7',cap:17,on:1,big:0},{n:'Silikon D8',cap:20,on:1,big:0},{n:'Titan (D9)',cap:23,on:0,big:1},{n:'DT pink',cap:20,on:0,big:0}];   // v7.21: cap = einfuehrbare Laenge (Reiten: alle Tiefen frei, man kontrolliert selbst)
+const TM=(window.TOYS_EXT&&window.TOYS_EXT.tm)||[{n:'Beispiel S',cap:9,on:1,rk:108,small:1},{n:'Beispiel M',cap:10,on:1,rk:202},{n:'Beispiel Spot',cap:10,on:0,spot:1,pspot:1,nr:1,rk:159},{n:'Beispiel L',cap:12,on:0,big:1,rk:324}];   // Ersatz, falls toys.json fehlt (Beispiele wie toys.json)
+const TC=(window.TOYS_EXT&&window.TOYS_EXT.tc)||[{n:'Beispiel M',cap:14,on:1,big:0},{n:'Beispiel Reiten',cap:16,on:1,big:0}];   // cap = einfuehrbare Laenge (Reiten: alle Tiefen frei, man kontrolliert selbst)
+{const s=document.getElementById('ev10');if(s)[...new Set([...TM,...TC].map(t=>t.n))].forEach(n=>{const o=document.createElement('option');o.textContent=n;s.appendChild(o)})}   // Bericht: Toy-Auswahl aus der Toy-Liste
 const PCAT=[
  ['Rückenlage + Kissen, Beine hoch','b',3,{deep:1,prost:1,vr:['Becken mittel (weiches Kissen)','Becken hoch (festes Kissen)']}],
  ['Rückenlage + Kissen, Kniekehlen mit den Händen gehalten','b',2.5,{deep:1,prost:1,vr:['Becken mittel (weiches Kissen)','Becken hoch (festes Kissen)']}],
@@ -500,6 +501,9 @@ function addRemote(b){
  if(LR.tu&&tU>LR.tu){tU=LR.tu;hU=Math.min(hU,tU)}
  if(b.pv){const sp=spotCm();if(sp!==null){const sU=Math.round((sp*10-base)/2.45),sH=spotHub()*10/2.45;tU=Math.max(1,Math.min(sU,LR.tu||uMax()));hU=Math.max(1,Math.min(Math.round(sH*b.pvH/20),tU,Math.floor((tU*2.45+Math.min(0,base))/2.45)))}else{tU=Math.min(b.pvT,LR.tu||uMax());hU=Math.min(b.pvH,tU)}}   /* v7.24a: Schwerpunkt: Tiefe genau am Spot, nur Hub variiert (0,7-1,2 x Spot-Hub) */
  if(!b.prost&&!b.pv&&b.bpm>0&&/(Knie|Beine) (zusammen|geschlossen)/.test(b.pos||'')){tU=Math.max(4,tU-6);hU=Math.min(hU,tU);if(!/Eng:/.test(b.note||''))b.note=(b.note?b.note+' ':'')+'Eng: mehr Reibung, Gleitmittel.'}
+ /* SAFETY (EN, 01.12., G107): never deeper than the machine toy's depth (insertable length - head), for every block except fixed prostate blocks.
+    Catches warm-up ramping to the next (longer) toy, spot depth beyond a short toy, and fixed depths (Mating 12 cm) with short toys. */
+ {const tt=b.type==='go'&&!b.prost&&b.toy?TM.find(t=>t.n===b.toy):null;if(tt){const mx=Math.max(1,Math.round((tt.cap*10-base)/2.45));if(tU>mx){tU=mx;hU=Math.min(hU,tU)}}}
  {const bm=b.ramp&&b.ramp.length?Math.max(b.bpm,...b.ramp.map(r=>r.bpm)):b.bpm;
   if(!b.prost&&bm>0){const V=hubVfor(b),cap=Math.max(1,Math.floor(V*3000/bm*10/2.45));hU=Math.min(hU,cap);
    const keep=bm>=80?Math.max(1,Math.floor((tU*2.45+base-20)/2.45)):tU;hU=Math.min(hU,keep);
@@ -548,7 +552,7 @@ function mkM(tier,toy,pos,vOK){
  const mp=pos.startsWith('Mating');
  const D=isD();
  const dLo=ruth?Math.max(6,toy.cap-6):(D?Math.max(8,toy.cap-5):4);
- const depth=mp?ri(ruth||D?8:4,12):(RND()<Math.min(.92,(D?.65:.35)*fp('pdep'))?toy.cap:ri(dLo,Math.max(dLo,Math.round(toy.cap*.75))));
+ /* SAFETY (01.12., G107): nie tiefer als das Toy – auch bei Mating (4/8..12) und Untergrenze dLo (6/8 cm) mit kurzen Toys */const depth=Math.min(toy.cap,mp?ri(Math.min(toy.cap,ruth||D?8:4),Math.min(12,toy.cap)):(RND()<Math.min(.92,(D?.65:.35)*fp('pdep'))?toy.cap:ri(Math.min(dLo,toy.cap),Math.max(Math.min(dLo,toy.cap),Math.round(toy.cap*.75)))));
  const hm=1,hubCap=Math.max(2,Math.min(depth,Math.floor(depth*hm))),loB=ruth?Math.ceil(depth/2):(D?Math.ceil(depth*.6):2);
  const hub0=mp?Math.min(hubCap,ri(2,Math.min(depth,4))):(tier.short?ri(Math.min(hubCap,Math.max(2,Math.ceil(hubCap*.6))),hubCap):ri(Math.min(loB,hubCap),hubCap));
  let dur=D?ri(180,360):ri(120,300);if(tier.max)dur=Math.min(dur,tier.max<60?ri(15,tier.max):ri(60,tier.max));if((D||tier.short)&&tier.dr)dur=ri(tier.dr[0],tier.dr[1]);
@@ -626,13 +630,14 @@ function build(){
  let cgOn=cp.length&&(cm==='j'||(cm==='z'&&RND()<.6));
  let cd=cgOn?pick(cp):null,cgSkip=null;
  /* v7.22c: Regel „Dildo nie Cowgirl und Maschine“ – hat die Maschine nur dieses Toy, ein anderes Reit-Toy nehmen; gibt es keins,
-    entfaellt Cowgirl (vorher: Maschine nahm still ein nicht gewaehltes Toy, z. B. Boss Stub). */
+    entfaellt Cowgirl (vorher: Maschine nahm still ein nicht gewaehltes Toy). */
  {const mSel=TM.filter((t,i)=>($('drnd').checked||$('m'+i).checked)&&!(ruth&&t.small));
   if(cd&&mSel.length&&mSel.every(t=>t.n===cd.n)){const alt=cp.filter(t=>!mSel.some(m=>m.n===t.n));if(alt.length)cd=pick(alt);else{cgSkip=cd.n;cd=null;cgOn=false}}}
  let pool=TM.filter((t,i)=>($('drnd').checked||$('m'+i).checked)&&!(cd&&t.n===cd.n));
  if(ruth){const p2=pool.filter(t=>!t.small);if(p2.length)pool=p2}
- if($('pros').value==='v'){const ps=pool.filter(t=>t.spot);if(ps.length)pool=ps}   // v7.24c: Prostata-Schwerpunkt -> Spot-Toys (Boss Stub, P-Spot), wenn gewaehlt   // v7.24b: nur Magnum gewaehlt -> Magnum bleibt (vorher still Boss Stub)
- if(!pool.length)pool=[TM[1]];
+ if($('pros').value==='v'){const ps=pool.filter(t=>t.spot);if(ps.length)pool=ps}   // v7.24c: Prostata-Schwerpunkt -> Spot-Toys, wenn gewaehlt   // v7.24b: nur ein Toy gewaehlt -> es bleibt (vorher still ein anderes)
+ /* G107 (01.12.): kein Maschinen-Toy gewaehlt -> Ersatz wie bisher TM[1], aber nie das Reit-Toy (Regel G73) und kein Absturz bei nur einem Toy */
+ if(!pool.length){const fb=TM.filter(t=>!(cd&&t.n===cd.n));const x=(TM[1]&&!(cd&&TM[1].n===cd.n))?TM[1]:(fb.find(t=>t.on&&!t.big)||fb[0]);if(x)pool=[x];else{pool=[TM[0]];if(cd){cgSkip=cd.n;cd=null;cgOn=false}}}
  const mode=$('tmode').value;
  let n=mode==='1'?1:mode==='2'?2:ri(1,2);if(rot)n=quick?2:endl?pool.length:(total>=2700?4:3);n=Math.min(n,pool.length);
  const sh=shuf(pool).slice(0,n);const t1=sh[0],t2=sh[1]||sh[0];
@@ -1342,7 +1347,7 @@ function applyCfg(c){
    const nT=cmNum('gtfc');if(pT!==null&&(nT===null||pT<nT)){$('gtfc').value=String(pT);cmSync()}}
  sv('pspk',c.pspk);sv('pstp',c.pstp);sv('pdep',c.pdep);sv('wu',c.wu);sc('rot',c.rot);sc('endl',c.endl);sv('raus',c.raus);sv('stil',c.stil);sv('ums',c.ums);sv('ham',c.ham);sv('hubv',c.hubv);sv('kund',c.kund);sv('kdur',c.kdur);if(c.q)PCAT.forEach((p,i)=>{$('q'+i).checked=!!c.q[i]});
 }
-function cfgSchema(lv){if(lv===undefined||lv===false)lv=13;   /* v7.21: Stufe 12 = Toy-Listen mit DT pink (TM 8, TC 7); aeltere Codes mit festen Laengen */if(lv===true)lv=0;const a=[['r',1],['dur',3,DURS],['m',-(lv>=12?TM.length:lv>=6?7:6)],['tmode',2,TMODES],['drnd',1],['c',-(lv>=12?TC.length:6)],['cg',2,CGS],['vibe',1],['dog',1],['ext',1],['bur',1],(lv>=13?['arc',3,ARCS13]:['arc',2,ARCS]),['den',1],['task',1],['base',6,'n'],['p',-PATS.length],['wave',2,WAVES],['pros',2,['z','o','a','v']],['kante',2,ENZ],['deep',2,ENZ],['fin',1],['hart',3,'n'],['gsp',8,'n'],['gtf',6,'n'],['ghb',6,'n'],['pspk',2,PRB],['pstp',2,PRB],['pdep',2,PRB],['wu',2,WUS],['rot',1],['endl',1],['raus',2,ENZ],['stil',2,STILS]];if(lv>=1)a.push(lv>=4?['ums',3,UMSV2]:['ums',2,UMSV]);if(lv>=2)a.push(['ham',2,ENZ]);if(lv>=3)a.push(['hubv',2,['n','c','m','p']]);if(lv>=5)a.push(['kund',2,['t','3','5','8']]);if(lv>=11)a.push(['kdur',2,['r','p','m','q']]);if(lv>=7)a.push(['q',-(lv>=10?PCAT.length:lv>=9?29:lv>=8?28:25)]);return a}
+function cfgSchema(lv){if(lv===undefined||lv===false)lv=13;   /* v7.21: Stufe 12 = Toy-Listen mit variabler Laenge; aeltere Codes mit festen Laengen */if(lv===true)lv=0;const a=[['r',1],['dur',3,DURS],['m',-(lv>=12?TM.length:lv>=6?7:6)],['tmode',2,TMODES],['drnd',1],['c',-(lv>=12?TC.length:6)],['cg',2,CGS],['vibe',1],['dog',1],['ext',1],['bur',1],(lv>=13?['arc',3,ARCS13]:['arc',2,ARCS]),['den',1],['task',1],['base',6,'n'],['p',-PATS.length],['wave',2,WAVES],['pros',2,['z','o','a','v']],['kante',2,ENZ],['deep',2,ENZ],['fin',1],['hart',3,'n'],['gsp',8,'n'],['gtf',6,'n'],['ghb',6,'n'],['pspk',2,PRB],['pstp',2,PRB],['pdep',2,PRB],['wu',2,WUS],['rot',1],['endl',1],['raus',2,ENZ],['stil',2,STILS]];if(lv>=1)a.push(lv>=4?['ums',3,UMSV2]:['ums',2,UMSV]);if(lv>=2)a.push(['ham',2,ENZ]);if(lv>=3)a.push(['hubv',2,['n','c','m','p']]);if(lv>=5)a.push(['kund',2,['t','3','5','8']]);if(lv>=11)a.push(['kdur',2,['r','p','m','q']]);if(lv>=7)a.push(['q',-(lv>=10?PCAT.length:lv>=9?29:lv>=8?28:25)]);return a}
 function packCode(c,seed){
  let v=1n;const put=(x,b)=>{v=(v<<BigInt(b))|BigInt(Math.max(0,Math.min((1<<b)-1,x|0)))};
  for(const [k,b,e] of cfgSchema()){

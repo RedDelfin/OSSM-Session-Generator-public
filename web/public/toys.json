@@ -1,110 +1,53 @@
 {
- "_hinweis": "Toys dieses Forks. typ: maschine | reiten | beide. einfuehrbar = Spitze bis Halterung, ohne die Halterung selbst (z. B. Cockring/Seile 1–2 cm), bisKranz = Spitze bis breiteste Stelle des Kopfs (= Eintrittspunkt). Maschinen-Tiefe = einfuehrbar − bisKranz (optional „maxTiefe“ tiefer begrenzen). komplettRaus: nur harte Toys (Form bleibt beim Wiedereintritt). Ein Toy, das in der Session an der Maschine läuft, wird nicht geritten. Weitere Felder (optional): aktiv (false = nicht vorgewählt), spot (gut für Prostata/G-Punkt), prostata, gross (nicht vorgewählt, vorsichtiger), maxTiefe (cm), maxBpm. Die Größe (Durchmesser² × einführbar) bestimmt den „gut Bestückten“; das kleinste Maschinen-Toy kommt bei „gnadenlos“ nicht vor.",
+ "_hinweis": "BEISPIELE – durch deine eigenen Toys ersetzen (Maße selbst nachmessen). Toys dieses Forks. typ: maschine | reiten | beide. einfuehrbar = Spitze bis Halterung, ohne die Halterung selbst (z. B. Cockring/Seile 1–2 cm), bisKranz = Spitze bis breiteste Stelle des Kopfs (= Eintrittspunkt). Maschinen-Tiefe = einfuehrbar − bisKranz (optional „maxTiefe“ tiefer begrenzen). komplettRaus: nur harte Toys (Form bleibt beim Wiedereintritt). Ein Toy, das in der Session an der Maschine läuft, wird nicht geritten. Weitere Felder (optional): aktiv (false = nicht vorgewählt), spot (gut für Prostata/G-Punkt), prostata, gross (nicht vorgewählt, vorsichtiger), maxTiefe (cm), maxBpm. Die Größe (Durchmesser² × einführbar) bestimmt den „gut Bestückten“; das kleinste Maschinen-Toy kommt bei „gnadenlos“ nicht vor.",
  "toys": [
   {
-   "name": "Magnum (D2)",
-   "durchmesser": 3.6,
-   "laenge": 18,
-   "einfuehrbar": 16,
+   "name": "Beispiel S",
+   "durchmesser": 3.0,
+   "laenge": 15,
+   "einfuehrbar": 12,
    "bisKranz": 3,
    "typ": "maschine",
    "komplettRaus": true
   },
   {
-   "name": "Boss Stub (D3)",
-   "durchmesser": 4.1,
-   "laenge": 18.2,
-   "einfuehrbar": 16,
-   "bisKranz": 3,
-   "typ": "maschine",
-   "komplettRaus": true,
-   "spot": true
-  },
-  {
-   "name": "Tiger (D4)",
-   "durchmesser": "2,7–4,3",
+   "name": "Beispiel M",
+   "durchmesser": 3.8,
    "laenge": 18,
-   "einfuehrbar": 16,
+   "einfuehrbar": 14,
    "bisKranz": 4,
-   "typ": "maschine",
+   "typ": "beide",
    "komplettRaus": true
   },
   {
-   "name": "P-Spot (D5)",
-   "durchmesser": 4.3,
-   "laenge": 18,
-   "einfuehrbar": 18,
-   "bisKranz": 4,
+   "name": "Beispiel Spot",
+   "durchmesser": 3.5,
+   "laenge": 16,
+   "einfuehrbar": 13,
+   "bisKranz": 3,
    "typ": "maschine",
    "komplettRaus": false,
+   "spot": true,
    "prostata": true,
    "aktiv": false
   },
   {
-   "name": "Silikon D6",
-   "durchmesser": 4.3,
-   "laenge": 20,
-   "einfuehrbar": 18,
-   "bisKranz": 4.5,
-   "typ": "reiten",
-   "komplettRaus": false
-  },
-  {
-   "name": "Silikon D7",
+   "name": "Beispiel L",
    "durchmesser": 4.5,
-   "laenge": 19,
-   "einfuehrbar": 17,
-   "bisKranz": 5,
-   "typ": "beide",
-   "komplettRaus": true
-  },
-  {
-   "name": "Silikon D8",
-   "durchmesser": 5.3,
-   "laenge": 22.5,
-   "einfuehrbar": 20,
-   "bisKranz": 5,
-   "typ": "beide",
-   "komplettRaus": true
-  },
-  {
-   "name": "Titan (D9)",
-   "durchmesser": 6.0,
-   "laenge": 25,
-   "einfuehrbar": 23,
-   "bisKranz": 5,
-   "typ": "beide",
+   "laenge": 20,
+   "einfuehrbar": 16,
+   "bisKranz": 4,
+   "typ": "maschine",
    "komplettRaus": true,
    "gross": true
   },
   {
-   "name": "Hilt 75 (D10)",
-   "durchmesser": "3,6–6,1",
-   "laenge": 19,
-   "einfuehrbar": 18,
-   "bisKranz": 5,
-   "typ": "reiten",
-   "komplettRaus": false
-  },
-  {
-   "name": "Hilt 95 (D11)",
-   "durchmesser": "5,2–7,6",
-   "laenge": 21.6,
-   "einfuehrbar": 20,
-   "bisKranz": 6,
-   "typ": "reiten",
-   "komplettRaus": false,
-   "gross": true
-  },
-  {
-   "name": "DT pink",
-   "durchmesser": 4,
-   "laenge": 22,
-   "einfuehrbar": 20,
+   "name": "Beispiel Reiten",
+   "durchmesser": 4.0,
+   "laenge": 20,
+   "einfuehrbar": 16,
    "bisKranz": 4,
-   "typ": "beide",
-   "komplettRaus": false,
-   "aktiv": false
+   "typ": "reiten"
   }
  ]
 }

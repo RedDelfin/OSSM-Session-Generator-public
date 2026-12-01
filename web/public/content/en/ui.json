@@ -99,7 +99,7 @@
   "Abwechslungsreich (normal)": "Varied (normal)",
   "Akzent": "Accent",
   "Alle Dildos zufällig (Maschine + Cowgirl)": "All dildos random (machine + cowgirl)",
-  "Alle Einstellungen zufällig, Start sofort. Gnadenlos: Zeit, Fortschritt und Vorschau aus, nur steigend, kaum Pausen, ohne Magnum.": "All settings random, starts immediately. Merciless: time, progress and preview hidden, only increasing, hardly any pauses, without the smallest toy.",
+  "Alle Einstellungen zufällig, Start sofort. Gnadenlos: Zeit, Fortschritt und Vorschau aus, nur steigend, kaum Pausen, ohne das kleinste Toy.": "All settings random, starts immediately. Merciless: time, progress and preview hidden, only increasing, hardly any pauses, without the smallest toy.",
   "Alle kopieren": "Copy all",
   "Alles auf Zufall": "Everything random",
   "Alles bereit? Toys, Gleitmittel, Cage, Not-Aus.": "All set? Toys, lube, cage, emergency stop.",
@@ -845,16 +845,17 @@
   "über # BPM (s)": "above # BPM (s)",
   "Leer = # / # s. Gilt auch für die Länge von Burst-/Extrem-Blöcken. Längere Werte auf eigene Verantwortung: Reibung, Wärme an Haut und Motor, Riemen.": "Empty = # / # s. Also sets the length of burst/extreme blocks. Longer values at your own risk: friction, heat on skin and motor, belt.",
   ": realistisch = Tiefe/Hub ein Schritt pro Stoß, Tempo +# BPM/s; sanft wie früher bei Aufwärmen, nach Wechseln und Zu hart/Kurz vorm Kommen.": ": realistic = depth/stroke one step per stroke, tempo +# BPM/s; gentle as before for warm-up, after changes and too hard/almost coming.",
-  "Cage bleibt an. Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung ># = „Kurz vorm Kommen“. Hilt # / Titan: neu, Knoten nicht erzwingen. D#/D#/D# gehen für Maschine und Cowgirl, nie beides in einer Session.": "Cage stays on. Hands off the penis. Emergency stop within reach. Stop on pain, numbness, blood. Add lube. Arousal ># = “Almost coming”. Hilt # / Titan: new, do not force the knot. D#/D#/D# work for machine and cowgirl, never both in one session.",
-  "Hände weg. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung ># = „Kurz vorm Kommen“. Hilt # / Titan: neu, Knoten nicht erzwingen. D#/D#/D# gehen für Maschine und Cowgirl, nie beides in einer Session.": "Hands off. Emergency stop within reach. Stop on pain, numbness, blood. Add lube. Arousal ># = “Almost coming”. Hilt # / Titan: new, do not force the knot. D#/D#/D# work for machine and cowgirl, never both in one session.",
-  "Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung ># = „Kurz vorm Kommen“. Hilt # / Titan: neu, Knoten nicht erzwingen. D#/D#/D# gehen für Maschine und Cowgirl, nie beides in einer Session.": "Hands off the penis. Emergency stop within reach. Stop on pain, numbness, blood. Add lube. Arousal ># = “Almost coming”. Hilt # / Titan: new, do not force the knot. D#/D#/D# work for machine and cowgirl, never both in one session.",
+  "Cage bleibt an. Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung ># = „Kurz vorm Kommen“. Große oder neue Toys: nichts erzwingen. Ein Toy nie an der Maschine und beim Reiten in derselben Session.": "Cage stays on. Hands off the penis. Emergency stop within reach. Stop on pain, numbness, blood. Add lube. Arousal ># = “Almost coming”. Large or new toys: never force anything. A toy is never used on the machine and for riding in the same session.",
+  "Hände weg. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung ># = „Kurz vorm Kommen“. Große oder neue Toys: nichts erzwingen. Ein Toy nie an der Maschine und beim Reiten in derselben Session.": "Hands off. Emergency stop within reach. Stop on pain, numbness, blood. Add lube. Arousal ># = “Almost coming”. Large or new toys: never force anything. A toy is never used on the machine and for riding in the same session.",
+  "Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung ># = „Kurz vorm Kommen“. Große oder neue Toys: nichts erzwingen. Ein Toy nie an der Maschine und beim Reiten in derselben Session.": "Hands off the penis. Emergency stop within reach. Stop on pain, numbness, blood. Add lube. Arousal ># = “Almost coming”. Large or new toys: never force anything. A toy is never used on the machine and for riding in the same session.",
   "Hochfahren realistisch (ein Schritt pro Stoß, Tempo +# BPM/s; sanft nur bei Aufwärmen, nach Wechsel, Zu hart/Kurz vorm Kommen)": "Ramp-up realistic (one step per stroke, tempo +# BPM/s; gentle only for warm-up, after a change, too hard/almost coming)",
   "Kurz vorm Kommen": "Almost coming",
   "„Kurz vorm Kommen“ – # min Cool-down": "“Almost coming” – # min cool-down",
   "Stopp. Ausatmen, Level auf #–#.": "Stop. Breathe out, bring the level down to #–#.",
   "(wird hier gespeichert und wirkt im Generator: 👎 nie, 👍 doppelt so oft)": "(saved here and used by the generator: 👎 never, 👍 twice as often)",
   "Code passt nicht zu dieser Toy-Liste (andere toys.json) – Toys und Code müssen zusammenpassen.": "This code does not match this toy list (different toys.json) – toys and code must match.",
-  "Der Raum war # Tage unbenutzt und wurde gelöscht. Bitte „Raum anlegen“ und den neuen Link teilen.": "The room was unused for # days and has been deleted. Please press “Create room” and share the new link."
+  "Der Raum war # Tage unbenutzt und wurde gelöscht. Bitte „Raum anlegen“ und den neuen Link teilen.": "The room was unused for # days and has been deleted. Please press “Create room” and share the new link.",
+  "Automatisch": "Automatic"
  },
  "phrasen": {
   "Danach: ": "Next: ",
@@ -956,8 +957,6 @@
   "Hände weg.": "Hands off.",
   "Hände frei.": "Hands free.",
   "Erregung ≤#.": "Arousal ≤#.",
-  "Silikon D#": "Silicone D#",
-  "Silikon Dildo D#": "Silicone dildo D#",
   "Prostata-Fokus": "Prostate focus",
   "G-Punkt-Fokus": "G-spot focus",
   "Aufwärmen": "Warm-up",
@@ -1126,11 +1125,7 @@
   "Hub # → #": "Stroke # → #",
   "Härte #": "Hardness #",
   "Pause #:#": "Pause #:#",
-  "Maschine Boss": "Machine Boss",
-  "Maschine Magnum": "Machine Magnum",
-  "Maschine Tiger": "Machine Tiger",
   "Maschine Silikon": "Machine Silicone",
-  "Maschine Titan": "Machine Titan",
   "Maschine P-Spot": "Machine P-Spot",
   "Maschine DT": "Machine DT",
   " (Grenze)": " (limit)",
@@ -1143,6 +1138,7 @@
   "Edge. Er hört auf.": "Edge. He stops.",
   "Kurz vorm Kommen": "Almost coming",
   "kurz vorm Kommen": "almost coming",
-  "Silikon D": "Silicone D"
+  "Beispiel Reiten": "Example riding",
+  "Beispiel ": "Example "
  }
 }

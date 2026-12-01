@@ -3,6 +3,10 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+- **Safety:** depth is never deeper than the machine toy, checked centrally for every block (warm-up ramping to a longer toy, spot depth and fixed positions could exceed short toys). No change for toys of 12 cm and more.
+- No machine toy selected: the replacement toy is never the riding toy, no crash with a single toy.
+- Example toys in `toys.json` (replace with your own); report toy list built from `toys.json`.
+- Voice: picks a voice matching the pack (female/male) automatically when none is chosen; a chosen voice is only used for its language.
 - New announcement pack **man/bottom · mistress** (German and English, female voice): for men who want to be dominated by a woman, without the sissy role.
 
 ## 1.0.0 – 2026-12-01 – first public release
