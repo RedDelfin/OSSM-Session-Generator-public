@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<!--
+Formen-Labor (Etappe C, Schritt 3): Streaming-Grundformen als Bausteine testen und bewerten.
+Kette: iPhone (Bluefy) -> M5 gen-s15 -> OSSM GEN1 (streamx). Nur Umkehrpunkte (I12).
+Regeln: S-1 (Fenster = Block-Tiefe/Hub), S-2/S-6 (Akzente gekappt, Halt max 3 s, nie ganz auf 100 %),
+S-3 (Einblenden), C-a (Tempo-Grenze je Punkt, wie M5), C-g (Mikro-Variation), Vorlauf 250 ms.
+Version: f7 (24.11.2026) – nach Bewertung: Wiegen/Pulsieren gesperrt, Höchstdauer (Rückfall einfacher Stoß). f6 (24.11.2026) – Härte wirkt bei allen Formen (Tempo, Weg, Pausen, Zufall). f5 (24.11.2026) – Zähler am M5 unten bei der Form; Bibliothek fl4 (kein Nachstrecken, kein Bündeln). f4 (24.11.2026) – 5 neue Formen (Eingang necken, Herzschlag, Treppe raus, Rhythmus 3+1, Pressen). f3 (24.11.2026) – Eintrittspunkt: Formen nie flacher als der Eintritt, „Raus und rein“ bis 3 cm davor. f2 (23.11.2026) – Formen aus /formen-lib.js (gemeinsam mit dem Generator). f1 (23.11.2026)
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Formen-Labor f7</title>
+<style>
+:root{--bg:#111;--fg:#eee;--mut:#888;--acc:#3a7bd5;--grn:#2e9e5b;--red:#c0392b;--card:#1c1c1c}
+*{box-sizing:border-box}body{margin:0;padding:12px 12px 90px;background:var(--bg);color:var(--fg);font:16px -apple-system,system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 8px}.card{background:var(--card);border-radius:10px;padding:10px;margin-bottom:10px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 12px;font-size:15px;margin:3px}
+button.sec{background:#333}button:disabled{opacity:.4}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0}.row b{min-width:96px}
+input[type=number]{width:72px;padding:8px;font-size:16px;border-radius:6px;border:1px solid #444;background:#000;color:#fff}
+input[type=range]{width:150px}
+select{padding:8px;font-size:16px;background:#000;color:#fff;border-radius:6px;max-width:100%}
+textarea{width:100%;min-height:50px;font-size:15px;background:#000;color:#fff;border:1px solid #444;border-radius:6px}
+.pill{display:inline-block;padding:3px 8px;border-radius:10px;font-size:13px;background:#333;margin:2px}
+.ok{background:var(--grn)}.bad{background:var(--red)}
+small,.mut{color:var(--mut)}
+#log{white-space:pre-wrap;font:12px ui-monospace,monospace;color:var(--mut);max-height:180px;overflow:auto}
+#stop{position:fixed;right:12px;bottom:12px;background:var(--red);font-size:20px;padding:16px 22px;border-radius:14px;z-index:5}
+canvas{width:100%;height:140px;background:#000;border-radius:8px;display:block}
+.rate button{padding:8px 10px}
+</style>
+</head>
+<body>
+<h1>Formen-Labor <small>f7</small></h1>
+
+<div class="card">
+  <span class="pill bad" id="pPhone">M5: getrennt</span><span class="pill" id="pOssm">OSSM: ?</span>
+  <span class="pill" id="pG">Freigabe: –</span><span class="pill" id="pMode">Modus: –</span><span class="pill" id="pRun">aus</span><span class="pill" id="pHold"></span><br>
+  <button id="bConn">M5 verbinden</button><button class="sec" id="bArm">Freigabe holen</button><button class="sec" id="bEnd">Freigabe beenden</button>
+  <div class="mut" id="vInfo" style="font-size:13px;margin-top:4px">–</div>
+</div>
+
+<div class="card">
+  <b>1. Fenster und Grenze</b> <small>(= Tiefe/Hub des Blocks, S-1)</small>
+  <div class="row"><b>Tiefe (M5 cm)</b><input type="number" id="wD" value="7" step="0.25" min="0.5" max="40"><b>Hub (cm)</b><input type="number" id="wH" value="5" step="0.5" min="0.5" max="40"></div>
+  <div class="row"><b>Speed max</b><input type="number" id="wS" value="100" min="10" max="240"> BPM <button class="sec" id="bWin">Senden</button></div>
+  <div class="row"><b>Eintritt (M5 cm)</b><input type="number" id="wE" value="0" step="0.05" min="0" max="40"><button class="sec" id="bEin">Eintritt hier</button></div>
+  <div class="mut" id="vBody" style="font-size:13px">–</div>
+  <div class="row" id="rRaus" style="display:none"><span class="mut" style="color:#e67e22">„Raus und rein“: Fenster reicht nicht vor den Eintritt.</span><button class="sec" id="bRaus">Fenster bis 3 cm vor Eintritt</button></div>
+  <small>Alle Formen bewegen sich nur in diesem Fenster (flach = Tiefe − Hub, tief = Tiefe) und nie flacher als der Eintritt – außer „Raus und rein“ (bis 3 cm davor). Die Tempo-Grenze rechnet mit diesem Hub.</small>
+  <div class="row"><button class="sec" id="bSt">→ Streaming</button><button class="sec" id="bSe">→ StrokeEngine</button><button style="background:var(--grn)" id="bOn">AN</button><button class="sec" id="bOff">AUS</button></div>
+  <small>Ablauf: verbinden → Freigabe (am M5 antippen) → Fenster senden → „→ Streaming“ (Modus Streaming abwarten) → AN → Form starten.</small>
+</div>
+
+<div class="card">
+  <b>2. Form</b>
+  <div class="row"><select id="fSel"></select></div>
+  <div class="mut" id="fDesc" style="font-size:14px">–</div>
+  <div class="row"><b>Grund-BPM</b><input type="range" id="pB" min="10" max="180" value="40"><span id="vB">40</span></div>
+  <div class="row"><b>Härte</b><input type="range" id="pHa" min="1" max="5" value="3"><span id="vHa">3</span></div>
+  <small>Härte = Ausprägung: 1 weicher (langsamer, 80 % Weg, längere Pausen), 3 wie entworfen, 5 kräftiger (schneller bis Speed max, tiefe Punkte weiter, kürzere Pausen).</small>
+  <div class="row"><b>Zufall</b><input type="range" id="pR" min="0" max="100" value="50"><span id="vR">50 %</span></div>
+  <div class="row"><b>Einblenden</b><input type="range" id="pF" min="0" max="40" value="5"><span id="vF">5 s</span></div>
+  <div class="row"><b>Vorlauf</b><input type="range" id="pL" min="0" max="500" step="50" value="250"><span id="vL">250 ms</span></div>
+  <canvas id="cv" width="600" height="140"></canvas>
+  <small>Vorschau 12 s (ohne Einblenden): oben = tief, unten = flach. Grau = Halt.</small>
+  <div class="row"><button id="bGo">Form starten</button><button class="sec" id="bStop">Form stoppen</button></div>
+  <div class="mut" id="vRun" style="font-size:13px">–</div>
+</div>
+
+<div class="card">
+  <b>3. Bewertung</b> <small>(wird hier gespeichert und wirkt im Generator: 👎 nie, 👍 doppelt so oft)</small>
+  <div class="row rate"><button class="sec" data-r="gut">👍 behalten</button><button class="sec" data-r="ändern">✏️ ändern</button><button class="sec" data-r="weg">👎 weg</button></div>
+  <textarea id="rNote" placeholder="Notiz: was soll anders sein? (z. B. langsamer raus, länger halten)"></textarea>
+  <div class="row"><button class="sec" id="bRate">Speichern</button><button class="sec" id="bExp">Alle Bewertungen kopieren</button></div>
+  <div class="mut" id="vRate" style="font-size:13px">–</div>
+</div>
+
+<div class="card"><b>Log</b> <button class="sec" id="bCopy">Log kopieren</button><div id="log"></div></div>
+<button id="stop">STOPP</button>
+
+<script src="/formen-lib.js"></script>
+<script>
+const SVC='6f73736d-6765-6e00-8000-00805f9b0101',CMD='6f73736d-6765-6e00-8000-00805f9b0102',STC='6f73736d-6765-6e00-8000-00805f9b0103';
+const $=id=>document.getElementById(id);
+let dev=null,cmd=null,hbT=null,busy=Promise.resolve(),J={},lastStMs=0,opening=false,reconT=null,manual=false;
+function log(t){const d=new Date().toTimeString().slice(0,8);$('log').textContent=d+'  '+t+'\n'+$('log').textContent.slice(0,5000)}
+function pill(id,txt,cls){const e=$(id);e.textContent=txt;e.className='pill '+(cls||'')}
+function write(t,quiet){if(!cmd){if(!quiet)log('nicht verbunden: '+t);return busy}
+  busy=busy.then(()=>cmd.writeValueWithoutResponse(new TextEncoder().encode(t))).then(()=>{if(!quiet&&t!=='PING')log('→ '+t)}).catch(e=>log('Fehler: '+e));return busy}
+function onStatus(ev){let j;try{j=JSON.parse(new TextDecoder().decode(ev.target.value))}catch(e){return}
+  J=j;lastStMs=Date.now();
+  pill('pOssm','OSSM: '+(j.c?'verbunden':'getrennt'),j.c?'ok':'bad');
+  pill('pG','Freigabe: '+(j.g?'aktiv':(j.arm?'am M5 antippen!':'aus')),j.g?'ok':(j.arm?'bad':''));
+  pill('pMode','Modus: '+({se:'StrokeEngine',st:'Streaming',sw:'Wechsel…'}[j.mode]||j.mode||'–'),j.mode==='st'?'ok':'');
+  pill('pRun',j.run?'AN':'aus',j.run?'ok':'');pill('pHold',j.hold?'PAUSE am M5':'',j.hold?'bad':'');
+  $('vInfo').textContent='Fenster '+(j.sdm>=0?(j.sdm/10).toFixed(2)+' cm tief, Hub '+(j.shm/10).toFixed(2)+' cm':'–')+' · nutzbar '+(j.tr>0?(j.tr/10).toFixed(1)+' cm':'?')+' · Streaming '+(j.spx?'fein':'grob')+' · Punkte '+(j.sp??'–')+', am M5 verlängert '+(j.sst??'–')+(j.sdr!==undefined?', verworfen '+j.sdr:'')+(j.e?' · '+j.e:'')+' · '+(j.v||'');
+  if(j.hold&&RUN.on){log('M5: Pause (Mitte oder iPhone-Verlust) → Form angehalten');formStop(false)}
+}
+async function connect(){try{if(!navigator.bluetooth){log('Kein Bluetooth: in Bluefy öffnen');return}
+  dev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}],optionalServices:[SVC]});
+  dev.addEventListener('gattserverdisconnected',onDisc);manual=false;await openGatt()}catch(e){log('Verbinden: '+e)}}
+async function openGatt(){if(opening)return;opening=true;try{
+  const srv=await dev.gatt.connect(),s=await srv.getPrimaryService(SVC);cmd=await s.getCharacteristic(CMD);
+  const st=await s.getCharacteristic(STC);await st.startNotifications();st.addEventListener('characteristicvaluechanged',onStatus);
+  pill('pPhone','M5: verbunden','ok');log('verbunden');if(reconT){clearInterval(reconT);reconT=null}
+  if(hbT)clearInterval(hbT);hbT=setInterval(()=>{write('PING',true);if(lastStMs&&Date.now()-lastStMs>2500)st.readValue().then(v=>onStatus({target:{value:v}})).catch(()=>{})},1000);
+  write('LOST:P');
+ }finally{opening=false}}
+function onDisc(){cmd=null;if(hbT)clearInterval(hbT);hbT=null;pill('pPhone','M5: getrennt','bad');log('getrennt');formStop(false);
+  if(!manual&&dev&&!reconT)reconT=setInterval(()=>{if(cmd||dev.gatt.connected)return;openGatt().catch(e=>log('Neuverbinden: '+e))},3000)}
+
+// ---------- Eintritt (f3) ----------
+const EK='formen_eintritt';
+function entryMm(){const v=parseFloat(String($('wE').value).replace(',','.'));return Number.isFinite(v)&&v>=0?v*10:0}
+function entryInit(){let v=null;try{v=localStorage.getItem(EK)}catch(e){}
+  if(v===null){try{const o=JSON.parse(localStorage.getItem('maschine_settings')||'null');if(o&&o.entry!==undefined&&o.entry!=='')v=o.entry}catch(e){}}
+  if(v!==null)$('wE').value=v}
+function entrySave(){try{localStorage.setItem(EK,$('wE').value)}catch(e){}}
+function bodyInfo(){const w=winMm(),E=entryMm(),lo=w.d-w.h;
+  const f=x=>((x-E)/10).toFixed(2).replace('.',',');
+  $('vBody').textContent='Im Körper: '+(lo<E?'flacher Rand '+((E-lo)/10).toFixed(2).replace('.',',')+' cm vor dem Eintritt (andere Formen halten am Eintritt)':'von '+f(lo)+' cm')+' bis '+f(w.d)+' cm tief';
+  const isRaus=$('fSel').value==='raus';$('rRaus').style.display=isRaus&&lo>Math.max(0,E-30)+1?'flex':'none'}
+// ---------- Fenster ----------
+const winMm=()=>{const d=(J.sdm>=0?J.sdm:+$('wD').value*10),h=Math.min(J.shm>=0?J.shm:+$('wH').value*10,d);return{d,h}};
+function sendWin(){const d=Math.round(+$('wD').value*10),h=Math.round(+$('wH').value*10),s=Math.round(+$('wS').value);
+  write('LIM:S='+s+',DM='+d+',HM='+Math.max(h,1)+',EM='+Math.round(entryMm()));write('DM:'+d);write('HM:'+h)}
+
+// ---------- Formen ----------
+// Ein Schritt = {f: Ziel 0..1 im Fenster (0 flach, 1 tief), t: Fahrzeit-Faktor (1 = halber Zyklus bei Grund-BPM), h: Halt danach in ms, cap: false = darf 1 erreichen}
+// Generator-Funktion g(st, P) liefert eine Liste Schritte fuer einen Zyklus; st = Zustand (Zaehler), P = {ha 1..5}
+const {FORMS,expand,minMs}=SF;const R=()=>Math.random();
+
+// ---------- Vorschau ----------
+function preview(){const id=$('fSel').value,F=FORMS.find(x=>x[0]===id);if(!F)return;
+  $('fDesc').textContent=F[1]+' · '+F[3];
+  const c=$('cv'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);
+  const w={d:70,h:Math.max(5,+$('wH').value*10)},B=+$('pB').value;
+  const w2={d:+$('wD').value*10,h:Math.min(+$('wH').value*10,+$('wD').value*10)};const ctx=Object.assign({B,ha:+$('pHa').value,rnd:+$('pR').value/100,w:w2.h>.5?w2:w,k:1,lastF:.02,lastDir:-1,first:false,S:+$('wS').value},SF.floorF(w2.h>.5?w2:w,entryMm()));const wP=ctx.w;
+  const st={},P={ha:+$('pHa').value,minF:ctx.minF||0},T=12000;let t=0,pts=[[0,.02]],holds=[],guard=0,stretched=0;
+  while(t<T&&guard++<400){const steps=F[4](st,P,wP);if(!steps)break;
+    for(const s of steps){const p=expand(s,ctx);t+=p.ms;pts.push([t,p.f]);stretched+=p.st;if(p.h){holds.push([t,t+p.h]);t+=p.h;pts.push([t,p.f])}if(t>=T)break}}
+  const X=v=>v/T*c.width,Y=f=>c.height-8-f*(c.height-16);
+  g.fillStyle='#2a2a2a';holds.forEach(([a,b])=>g.fillRect(X(a),0,X(b)-X(a),c.height));
+  g.strokeStyle='#444';g.beginPath();g.moveTo(0,Y(1));g.lineTo(c.width,Y(1));g.moveTo(0,Y(0));g.lineTo(c.width,Y(0));g.stroke();
+  g.strokeStyle='#3a7bd5';g.lineWidth=2;g.beginPath();pts.forEach(([x,f],i)=>i?g.lineTo(X(x),Y(f)):g.moveTo(X(x),Y(f)));g.stroke();
+  g.fillStyle='#888';g.font='12px sans-serif';const U=t=>(window.UIL&&UIL.on)?UIL.t(t):t;g.fillText(U('tief'),4,12);g.fillText(U('flach'),4,c.height-2);
+  if(stretched)g.fillText(U(stretched+' Punkte durch Speed max verlangsamt'),c.width-260,12);
+}
+
+// ---------- Ablauf (formen-lib: Vorlauf nur bei Richtungswechsel ohne Halt davor) ----------
+const RUN={on:false,r:null};
+function formStart(){
+  if(!cmd){log('erst verbinden');return}
+  if(!J.g){log('erst Freigabe holen');return}
+  if(J.mode!=='st'){log('erst „→ Streaming“ und Modus Streaming abwarten');return}
+  if(!J.run){log('erst AN drücken');return}
+  formStop(false);
+  const F=SF.byId($('fSel').value);
+  RUN.r=SF.makeRunner({form:F[0],send:(pct,ms)=>write('ST:'+pct.toFixed(2)+':'+ms,true),win:winMm,
+    B:()=>+$('pB').value,ha:()=>+$('pHa').value,rnd:()=>+$('pR').value/100,S:()=>Math.min(+$('wS').value,J.ls||240),
+    fadeMs:+$('pF').value*1000,lead:()=>+$('pL').value,entry:entryMm,fallback:'basis',endOnDone:true,onEnd:()=>{log('Form zu Ende');formStop(false)},onInfo:t=>{$('vRun').textContent='läuft · '+t+' · am M5: verlängert '+(J.sst??'–')+', verworfen '+(J.sdr??'–')}});
+  if(!RUN.r.start()){log('Fenster unbekannt: erst senden');return}
+  RUN.on=true;const w=winMm();
+  log('Form „'+F[2]+'“ gestartet: '+$('pB').value+' BPM, Härte '+$('pHa').value+', Fenster '+(w.d/10).toFixed(2)+'/'+(w.h/10).toFixed(2)+' cm');
+}
+function formStop(sendOff){RUN.on=false;if(RUN.r)RUN.r.stop();if(sendOff)write('OFF');$('vRun').textContent='gestoppt'}
+
+// ---------- Bewertung ----------
+const RK='formen_bewertung';let rateSel='';
+const rGet=()=>{try{return JSON.parse(localStorage.getItem(RK)||'{}')}catch(e){return{}}};
+function rShow(){const r=rGet()[$('fSel').value];$('vRate').textContent=r?('Gespeichert: '+r.r+(r.n?' – '+r.n:'')+' ('+r.d+', '+r.p+')'):'noch nicht bewertet';$('rNote').value=r&&r.n||''}
+function rSave(){if(!rateSel){log('erst 👍/✏️/👎 wählen');return}const o=rGet();
+  o[$('fSel').value]={r:rateSel,n:$('rNote').value.trim().slice(0,300),d:new Date().toISOString().slice(0,10),p:'BPM '+$('pB').value+', Härte '+$('pHa').value+', Zufall '+$('pR').value+' %, Fenster '+$('wD').value+'/'+$('wH').value+' cm'};
+  try{localStorage.setItem(RK,JSON.stringify(o))}catch(e){}rShow();log('Bewertung gespeichert')}
+function rExport(){const o=rGet(),t=FORMS.filter(F=>!F[5]).map(F=>{const r=o[F[0]];return F[2]+': '+(r?r.r+(r.n?' – '+r.n:'')+' ['+r.p+']':'–')}).join('\n');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>log('Bewertungen kopiert')).catch(()=>{$('rNote').value=t})}
+
+// ---------- UI ----------
+$('fSel').innerHTML=FORMS.filter(F=>!F[5]).map(F=>'<option value="'+F[0]+'">'+F[1]+': '+F[2]+'</option>').join('');
+[['pB','vB',''],['pHa','vHa',''],['pR','vR',' %'],['pF','vF',' s'],['pL','vL',' ms']].forEach(([a,b,u])=>{const f=()=>{$(b).textContent=$(a).value+u;preview()};$(a).oninput=f;f()});
+['wD','wH','wS'].forEach(id=>$(id).oninput=()=>{preview();bodyInfo()});
+$('fSel').onchange=()=>{rateSel='';preview();rShow();bodyInfo();if(RUN.on)formStart()};
+$('bConn').onclick=connect;$('bArm').onclick=()=>write('GEN:1');$('bEnd').onclick=()=>{formStop(false);write('OFF');write('GEN:0')};
+$('bWin').onclick=()=>{sendWin();setTimeout(bodyInfo,800)};
+$('bEin').onclick=()=>{if(!(J.sdm>=0)){log('erst verbinden');return}$('wE').value=(J.sdm/10).toFixed(2);entrySave();bodyInfo();log('Eintritt = '+$('wE').value+' cm')};
+$('wE').oninput=()=>{entrySave();bodyInfo()};
+$('bRaus').onclick=()=>{const d=+$('wD').value*10,E=entryMm();$('wH').value=((d-Math.max(0,E-30))/10).toFixed(1);sendWin();setTimeout(bodyInfo,800);preview()};$('bSt').onclick=()=>write('MODE:ST');$('bSe').onclick=()=>{formStop(false);write('MODE:SE')};
+$('bOn').onclick=()=>write('ON');$('bOff').onclick=()=>{formStop(false);write('OFF')};
+$('bGo').onclick=formStart;$('bStop').onclick=()=>formStop(false);
+$('stop').onclick=()=>{formStop(true);log('STOPP')};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{rateSel=b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.className=x===b?'':'sec')});
+$('bRate').onclick=rSave;$('bExp').onclick=rExport;
+$('bCopy').onclick=()=>{const t=$('log').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>log('Log kopiert')).catch(()=>{})};
+entryInit();preview();rShow();bodyInfo();
+</script>
+<script>window.addEventListener('uilang',()=>{try{preview()}catch(e){}})</script>
+<script src="/ui-lang.js"></script>
+</body>
+</html>

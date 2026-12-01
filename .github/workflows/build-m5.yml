@@ -1,0 +1,44 @@
+name: Build M5 firmware (Core2, CoreS3)
+
+# Manual start only (Actions → "Build M5 firmware" → Run workflow).
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [m5stack-core2, m5stack-cores3]
+    defaults:
+      run:
+        working-directory: firmware-m5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio
+            ~/.cache/pip
+          key: pio-${{ runner.os }}-${{ matrix.env }}-${{ hashFiles('firmware-m5/platformio.ini') }}
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+      - name: Build ${{ matrix.env }}
+        run: pio run -e ${{ matrix.env }}
+      - name: Name the file
+        run: |
+          mkdir -p out
+          short=${{ matrix.env }}; short=${short#m5stack-}
+          f=$(ls .pio/build/${{ matrix.env }}/merged-flash.bin 2>/dev/null || ls .pio/build/${{ matrix.env }}/*merged*.bin | head -1)
+          cp "$f" "out/OSSM-Session-Generator_M5-${short}_${GITHUB_SHA::7}_FLASH-AT-0x0.bin"
+          ls -la .pio/build/${{ matrix.env }}/*.bin
+          md5sum out/*.bin
+      - name: Upload firmware
+        uses: actions/upload-artifact@v4
+        with:
+          name: M5-${{ matrix.env }}-firmware
+          path: firmware-m5/out/*.bin

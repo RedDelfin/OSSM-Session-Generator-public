@@ -1,0 +1,66 @@
+# Setup
+
+Read **`SAFETY.md`** first. This guide takes you from unpacking to the first session without a body.
+
+Language: in the generator open "Sprachansagen" (voice announcements) and choose **English** – the whole page switches to English. The partner, camera and shape-lab pages have a small EN/DE button in the corner. Below, button names are given in German with the English label in brackets, so they match either language.
+
+## What you need
+| Part | Note |
+|---|---|
+| OSSM with board v2.1 (4 MB flash) | Other boards are not tested. |
+| Motor | **iHSV57** (servo, maxRPM 2400, DIP switches S1 off, S2–S6 on = 800 pulses/rev) – tested. **57AIM30** standard motor – own file, **untested**, testers welcome. |
+| M5Stack Core2 | Remote and safety link between phone and OSSM. CoreS3 / CoreS3 SE: firmware builds, untested – testers welcome. |
+| Phone | iPhone with the **Bluefy** app (Safari has no Bluetooth in the browser). Android/PC with Chrome should work but is not tested. |
+| Cloudflare account (free) | For the pages (generator, partner, camera) and the room for remote control. |
+| PC with Chrome or Edge, USB-C data cable | For flashing. |
+| Emergency stop | Mushroom switch in the power line or the plug within reach. |
+
+## 1. Flash the firmware
+The release contains one M5 file per model (`M5-core2_…`, `M5-cores3_…`) and one OSSM file per motor (`OSSM_V1-4MB_iHSV57_…` or `OSSM_V1-4MB_57AIM30-UNTESTED_…`). Flash the OSSM file that matches **your motor** – the wrong one gives wrong speeds and homing. After connecting, the test page shows `vm` (top speed of your OSSM): 1600 = iHSV57 build, 1000 = 57AIM30 build.
+1. Open https://espressif.github.io/esptool-js/ in Chrome/Edge.
+2. Connect the device via USB-C, **baud rate 115200** (faster often fails on the Core2), Connect.
+3. File at **address 0x0**, Program. If it fails: short cable directly at the PC, no hub, "Erase Flash" first if needed.
+4. Repeat for the second device.
+5. Do not change the DIP switches on the servo.
+
+## 2. Pages on Cloudflare
+1. Fork the repository on GitHub (your own copy).
+2. dash.cloudflare.com → Workers & Pages → Create → Worker → Connect to Git → your fork, branch `main`.
+3. Build command empty, deploy command `npx wrangler deploy`. Settings come from `wrangler.jsonc`.
+4. After deploying: link `https://<name>.<your-account>.workers.dev`. **Do not share it publicly** – anyone who knows it can create a room (rooms cannot control your machine without your host key; unused rooms are deleted after 7 days). Optional: add a Cloudflare rate-limiting rule or Cloudflare Access for `/api/room`.
+5. Make the generator your own (toys, announcements, language): see `CUSTOMIZE.md`.
+
+## 3. First start (without a body)
+1. Switch on the OSSM, nothing in front of the machine: it homes (drives to both ends).
+2. Switch on the M5 → **Verbinden** (connect; pairs with the OSSM).
+3. Phone, Bluefy: `<your-link>/` → **M5 verbinden** (connect M5) → **Freigabe holen** (request arming) → tap the red button on the M5.
+4. Set **Meine Grenzen** (my limits: Speed max, depth max inside the body). Start small.
+5. Check **„iPhone weg“** (phone lost): default is "soft to 30 BPM, pause after 60 s" (from `config.json`); "pause immediately" is fine too. "keep running" is not recommended.
+6. Test session without a body: short duration, hardness 1–2. Check: the M5 middle button pauses immediately, generator **Ende** (end) stops, closing Bluefy → the machine reacts as set.
+
+## 4. Entry point
+As described in `SAFETY.md`: in the generator press **Langsam auf Tiefe fahren** (move slowly to depth: 10 BPM, 0.5 cm stroke), then turn the depth on the M5 (0.5 cm per click) until the head of the toy is fully inside, then **Eintritt hier** (entry here). With several toys, mount each so the entry point is at the same M5 depth, or set it again.
+
+### Spot (optional, prostate / G-spot)
+Set the entry point first. Then press **Langsam auf Tiefe fahren** (move slowly to depth: 10 BPM, 0.5 cm stroke – the small movement helps you feel it) again and keep turning the depth on the M5 in small steps until it hits exactly the right point. Then press **Spot hier** (spot here): the **deepest point** of the stroke is saved, measured from the entry point. Next to it, enter the **Hub** (stroke) – how far it goes back from there – **not too small**: more stroke feels more intense, below 2 cm hardly anything (e.g. 3–5 cm; empty = 4.9 cm). Spot blocks move exactly like this: deepest point at the spot, stroke outwards. Check in a short session (profile "Spot-Fokus" or prostate/G-spot "öfter" = more often); if it is off, change the spot field by 0.5 cm.
+
+## 5. Partner, viewers, camera (optional)
+- Generator → "Fernbedienung empfangen" (receive remote) → **Raum anlegen** (create room). Share the partner link and the viewer link separately; **Link neu** (new link) disconnects everyone.
+- **Partner darf steuern** (partner may control) enables control – always only within your limits.
+- Cameras: open the camera link or QR code from the generator on a second device. Video goes directly between the devices (WebRTC), nothing is recorded. The camera page turns black after 10 s so nobody is dazzled; do not lock the phone (the camera stops otherwise).
+
+## 6. Cowgirl (riding yourself)
+When riding, the generator announces levels instead of centimetres:
+- **Depth** = how far the toy is inside at the lowest point, counted from the tip: only the head · a quarter in · halfway in · three quarters in · as deep as you can. All levels are allowed – you are in control.
+- **Strokes** = how far you come up from there: small strokes (stay down, just bounce a little) · half strokes (come halfway up, back all the way down) · long strokes (up until only the head is inside, back all the way down).
+- **Toy stays deep** (from ½): **Grinding** – sit deep, push your hips forward and back · **Humping** – like grinding, but strong and in rhythm · **Tilting** – slowly tilt your pelvis forward and back · **Circling** – slow, wide circles with your hips.
+- **Positions** (choose under "Cowgirl-Stellungen heute", with sketch): kneeling with knees wide (feet apart, toy between the shins; at the bottom you sit between your heels) · kneeling, leaning forward, hands in front · leaning back, hands behind · squat, feet flat (tiring, at most 90 s at a time) · sitting on a chair or stool · turned around (matters with curved toys).
+- The rhythm comes from the metronome. With "Bewegungen beim ersten Mal erklären" (explain movements the first time) the voice explains each movement once per session.
+
+## Problems
+| Problem | Fix |
+|---|---|
+| M5 not in the Bluefy list | Restart the M5, reopen Bluefy, move closer. |
+| Flashing fails | 115200 baud, other cable, no USB hub. |
+| Video/audio fails on one Wi-Fi | Some networks block direct connections; try mobile data. |
+| Settings gone (iPhone) | Safari/Bluefy delete website data after a longer time without use → **Backup speichern** (save backup) regularly. |

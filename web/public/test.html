@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<!--
+Testseite PoC (Testplan T2): iPhone -> M5 (Stock-Kette) -> OSSM.
+Nur fuer den Tisch-Test. Werte 1:1 in Prozent. Protokoll siehe firmware-m5/src/gen/gen_link.h
+Version: t21 (01.12.2026) – Anzeige sanfte Umkehr entfernt (verworfen, T111). t20 (01.12.2026) – Status zeigt vm und Weg (T112). t19 (29.11.2026) – Karte „Freier Befehl“ (für T99/T101: LIM:V, LIM:EM, SM:) mit Anzeige lv/bm/em/Punkte. t18 (24.11.2026) – Anzeige „verworfen (Rückstau)“ (M5 gen-s15c). t17 (23.11.2026) – Anzeige Streaming fein/grob, Punkte, verlängert (M5 gen-s15). t16 (22.11.2026) – nur ein Neuverbinde-Versuch gleichzeitig, Status-Rückfall per Abfrage. t15 (22.11.2026) – „fein“ ausgeblendet, nur Umkehrpunkte (OSSM ohne Fein-Patch). t14b (22.11.2026) – Kurven holen nach Hänger keine Punkte nach. t14 (22.11.2026) – feine Kurven 10/20 Punkte/s wählbar (für OSSM „Durchfahren + Puffer“). t13 (22.11.2026) – Streaming-Kurven nur mit Umkehrpunkten (weich statt Ruckeln). t12b (21.11.2026) – Verbindungstakte in Diagnose (gen-s12). t12 (21.11.2026) – iPhone-weg-Verhalten (LOST:W/S/P, gen-s11), nach Rückkehr M5-Stand übernehmen statt nachsenden. t11c (21.11.2026) – TEST:HANG mit TEST:ARM (gen-s8), Akku in Diagnose. t11b (21.11.2026) – Testprogramm mit Belastungsgrenzen (>120 BPM max 60 s, >180 max 30 s). t11: Langzeit-Testprogramm (30 min, Ablauf je 5 min). t10: Diagnose-Zeile (M5 gen-s7), Vorlauf/Absturz im Log, Log kopieren, LIM 240. Davor t9 (17.11.2026) – nur BPM (B:), LIM BPM, Schiene von OSSM, passt zu M5 gen-s5. Davor t7 (17.11.2026) – Wiederaufnahme nur per Knopf, BLE verbindet automatisch. t6: Wiederaufnahme wartet auf StrokeEngine (8–15 s) + Knopf. t5: Auto-Neuverbinden + Wiederaufnahme nach M5-Neustart (A). Vorher: t4 – passt zu M5 poc1/poc2 (ohne Freigabe) und gen-s1 (mit Freigabe)
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stock-Kette Test t12</title>
+<style>
+:root{--bg:#111;--fg:#eee;--mut:#888;--acc:#3a7bd5;--grn:#2e9e5b;--red:#c0392b;--card:#1c1c1c}
+*{box-sizing:border-box}body{margin:0;padding:12px;background:var(--bg);color:var(--fg);font:16px -apple-system,system-ui,sans-serif}
+h1{font-size:18px;margin:0 0 8px}.card{background:var(--card);border-radius:10px;padding:10px;margin-bottom:10px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 12px;font-size:15px;margin:3px}
+button.sec{background:#333}button:disabled{opacity:.4}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:4px}.row b{width:80px}
+input[type=number]{width:70px;padding:8px;font-size:15px;border-radius:6px;border:1px solid #444;background:#000;color:#fff}
+select{padding:8px;font-size:15px;background:#000;color:#fff;border-radius:6px}
+.pill{display:inline-block;padding:3px 8px;border-radius:10px;font-size:13px;background:#333;margin-right:4px}
+.ok{background:var(--grn)}.bad{background:var(--red)}
+#log{white-space:pre-wrap;font:12px ui-monospace,monospace;color:var(--mut);max-height:200px;overflow:auto}
+#stop{position:fixed;right:12px;bottom:12px;background:var(--red);font-size:20px;padding:16px 22px;border-radius:14px}
+table{border-collapse:collapse;font-size:14px}td{padding:2px 8px}
+#rec{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);color:#fff;z-index:9;align-items:center;justify-content:center;text-align:center;font-size:22px;padding:24px}
+#rec b{font-size:28px;display:block;margin-bottom:12px}
+</style>
+<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
+</head>
+<body>
+<h1>Stock-Kette Test (PoC) <small style="font-size:14px;opacity:.7">t21</small></h1>
+<div class="card"><a href="/formen.html" style="color:#8ab4f8">→ Formen-Labor (Streaming-Formen testen und bewerten)</a></div>
+
+<div class="card">
+  <span class="pill bad" id="pPhone">M5: getrennt</span>
+  <span class="pill" id="pOssm">OSSM: ?</span>
+  <span class="pill" id="pOn">aus</span>
+  <div style="margin-top:6px">
+    <button id="bConn">Verbinden</button>
+    <button class="sec" id="bDisc" disabled>Trennen</button>
+  </div>
+</div>
+
+<div class="card">
+  <b>Freigabe (ab gen-s1)</b><br>
+  <span class="pill" id="pG">Freigabe: –</span><span class="pill" id="pHold"></span><span class="pill" id="pOv"></span><br>
+  <button id="bArm">GEN:1 anfragen</button>
+  <button class="sec" id="bEnd">GEN:0 beenden</button>
+  <button class="sec" id="bBlk">BLK</button>
+  <div class="row"><b>iPhone weg</b><select id="lLost"><option value="W" selected>weiterlaufen (Hinweis am M5, Mitte = Pause)</option><option value="S">sanft auf 30 BPM, nach 60 s Pause</option><option value="P">sofort Pause</option></select><button id="bLost">Senden</button></div>
+  <div class="row"><b>LIM</b>BPM<input type="number" id="lS" value="240">Tiefe %<input type="number" id="lD" value="100">Hub %<input type="number" id="lH" value="100"><button id="bLim">Senden</button></div>
+  <small>Schienenlänge von Hand (OSSM V1 kann sie nicht melden), wird in der M5 gespeichert.</small><br>
+  <small>Nach GEN:1 auf der M5 „GENERATOR FREIGEBEN“ antippen (30 s). Ohne PING-Lebenszeichen 2 s: Generator aus, sanft runter.</small>
+</div>
+
+<div class="card">
+  <b>Schnelltest</b><br>
+  <button data-quick="10">Tiefe/Hub 10 %, 30 BPM</button>
+  <button id="bOn" style="background:var(--grn)">AN</button>
+  <button class="sec" id="bOff">AUS</button>
+</div>
+
+<div class="card">
+  <div class="row"><b>BPM</b><input type="number" id="iB" value="30" min="0" max="240" step="1"><button data-send="B">Senden</button></div>
+  <small>Tempo in BPM (unabhängig vom Hub). Grenze: min(LIM, 240, was der Hub erlaubt). AN/AUS bzw. Mitteltaste startet/pausiert.</small>
+  <div class="row"><b>Tiefe %</b><input type="number" id="iD" value="10" min="0" max="100"><button data-send="D">Senden</button></div>
+  <div class="row"><b>Hub %</b><input type="number" id="iH" value="10" min="0" max="100"><button data-send="H">Senden</button></div>
+  <div class="row"><b>Sensation</b><input type="number" id="iX" value="0" min="-100" max="100"><button data-send="X">Senden</button></div>
+  <div class="row"><b>Pattern</b>
+    <select id="iP">
+      <option value="0">0 Simple</option><option value="1">1 Teasing/Pounding</option><option value="2">2 Robo</option>
+      <option value="3">3 Half'n'Half</option><option value="4">4 Deeper</option><option value="5">5 Stop'n'Go</option><option value="6">6 Insist</option>
+    </select><button data-send="P">Senden</button></div>
+</div>
+
+<div class="card">
+  <b>Von der OSSM bestätigt</b>
+  <table><tr><td>Zustand</td><td id="vSt">–</td></tr>
+  <tr><td>Speed</td><td id="vS">–</td></tr><tr><td>Tiefe</td><td id="vD">–</td></tr>
+  <tr><td>Hub</td><td id="vH">–</td></tr><tr><td>Sensation</td><td id="vX">–</td></tr>
+  <tr><td>Pattern</td><td id="vP">–</td></tr><tr><td>Schiene</td><td id="vR">–</td></tr><tr><td>Befehle</td><td id="vN">–</td></tr>
+  <tr><td>Fehler</td><td id="vE">–</td></tr></table>
+</div>
+
+<div class="card">
+  <b>Streaming (ab gen-s2)</b> <span class="pill" id="pMode">Modus: –</span><br>
+  <button class="sec" id="bModeSt">→ Streaming</button>
+  <button class="sec" id="bModeSe">→ StrokeEngine</button><br>
+  <div class="row"><b>Kurve</b>
+    <select id="cv"><option value="sin">Sinus</option><option value="tri">Dreieck</option><option value="pulse">Zucken</option><option value="tease">Necken (flach, ab und zu tief)</option></select></div>
+  <div class="row"><b>BPM</b><input type="number" id="cvBpm" value="30" min="5" max="300"></div>
+  <input type="hidden" id="cvRes" value="turn">
+  <div class="row"><small>Es werden nur Umkehrpunkte gesendet (Stock-OSSM bremst an jedem Punkt). Feine Kurven sind geparkt (I14).</small></div>
+  <div class="row"><b>LIM A %</b><input type="number" id="lA" value="100"><button class="sec" id="bLimA">Senden</button></div>
+  <button id="bCvStart">Kurve starten</button>
+  <button class="sec" id="bCvStop">Kurve stoppen</button>
+  <small>Ablauf: GEN:1 + Touch → Werte (Tiefe/Hub) → „→ Streaming“ (Modus „st“ abwarten) → AN → Kurve starten. Im Streaming gibt die Kurve das Tempo vor (Speed 100 %).</small>
+</div>
+
+<div class="card">
+  <b>Langzeit-Testprogramm</b><br>
+  <small>Wiederholt einen 5-min-Ablauf: BPM-Treppe 60→150, Spitze max (30 s; über 120 BPM höchstens 60 s, über 180 höchstens 30 s am Stück), Pause + Hochlauf, Hub-/Tiefenwechsel, Muster/Sensation. Voraussetzung: Freigabe aktiv. Bildschirm-Sperre am iPhone aus und Bluefy im Vordergrund lassen (im Hintergrund pausiert die Seite). Fehlt Freigabe oder Verbindung, hält das Programm die Zeit an und läuft danach weiter. STOPP beendet es.</small>
+  <div class="row"><b>Dauer min</b><input type="number" id="tpMin" value="30" min="1" max="180"></div>
+  <div class="row"><b>max BPM</b><input type="number" id="tpB" value="240" min="30" max="240"><b>Tiefe %</b><input type="number" id="tpD" value="100" min="10" max="100"><b>Hub %</b><input type="number" id="tpH" value="80" min="10" max="100"></div>
+  <div class="row"><button id="tpGo">Testprogramm starten</button> <button class="sec" id="tpEnd">Beenden</button></div>
+  <div id="tpSt">–</div>
+</div>
+
+<div class="card">
+  <b>Test Hänger-Schutz</b><br>
+  <small>Blockiert die M5 8 s. Erwartet: nach ca. 2 s stoppt die OSSM (BLE getrennt), nach ca. 4 s startet die M5 neu.</small><br>
+  <button class="sec" id="bHang">TEST:HANG</button>
+</div>
+
+<div class="card"><b>Diagnose M5</b> <small>(ab gen-s7)</small><div id="vDg">–</div>
+  <button class="sec" id="bCopy">Log kopieren</button> <button class="sec" id="bDgClr">Absturz-Daten löschen</button></div>
+<div class="card"><b>Freier Befehl</b> <small>(Tests, ohne Körper)</small><br>
+  <input id="rawIn" placeholder="z. B. LIM:V=300 oder SM:120:100" style="width:100%;font-size:16px;margin:4px 0"> <button id="rawGo">Senden</button>
+  <div id="rawSt" class="mut" style="font-size:13px">–</div></div>
+<div class="card"><b>Log</b><div id="log"></div></div>
+<button id="stop">STOPP</button>
+<div id="rec"><div><b id="recT">M5 neu gestartet</b><span id="recS">Am M5 „GENERATOR FREIGEBEN“ antippen.<br>Danach geht es mit sanftem Hochlauf weiter.</span><br><br><button id="recArm">1. Freigabe anfragen</button> <button id="recGo">2. Werte senden + Start</button><br><br><button id="recX" class="sec">Schließen</button><br><small id="recDbg"></small></div></div>
+
+<script>
+const SVC='6f73736d-6765-6e00-8000-00805f9b0101',CMD='6f73736d-6765-6e00-8000-00805f9b0102',ST='6f73736d-6765-6e00-8000-00805f9b0103';
+const DG='6f73736d-6765-6e00-8000-00805f9b0104';
+let lastLc=0,dgPrevShown=false,lastHm=999,syncNext=false,lastGsync=undefined;
+const $=id=>document.getElementById(id);
+let dev=null,cmd=null,hb=null,lastStMs=0,busy=Promise.resolve(),stChr=null;
+// A (17.11.): Wiederaufnahme. Seite merkt sich Sollwerte + Lauf, verbindet nach Abriss selbst neu;
+// hat die M5 die Freigabe verloren (Neustart), wird GEN:1 neu angefragt -> Touch an M5 -> alles nachsenden.
+let want={},wantGen=false,wantRun=false,manualDisc=false,reconT=null,lastSt='',recDismiss=false,lastG=undefined,lastRR=undefined,lastUp=0;
+function remember(txt){
+  txt.split(';').forEach(c=>{c=c.trim();const u=c.toUpperCase();if(!u||u==='PING')return;
+    if(u==='GEN:1'){wantGen=true;recDismiss=false}else if(u.startsWith('B:'))want.B=c;else if(u==='GEN:0'){wantGen=false;wantRun=false}
+    else if(u==='ON')wantRun=true;else if(u==='OFF')wantRun=false;
+    else if(u.startsWith('LIM:'))want.LIM=c;
+    else if(u.startsWith('LOST:'))want.LOST=c;
+    else if(/^[SDHXP]:/.test(u))want[u[0]]=c;});
+}
+function showRec(on,t,sub){$('rec').style.display=on?'flex':'none';if(t)$('recT').textContent=t;if(sub)$('recS').innerHTML=sub}
+function log(t){const d=new Date().toTimeString().slice(0,8);$('log').textContent=d+'  '+t+'\n'+$('log').textContent.slice(0,4000)}
+function pill(id,txt,cls){const e=$(id);e.textContent=txt;e.className='pill '+cls}
+function write(txt){
+  remember(txt);
+  if(!cmd){log('nicht verbunden: '+txt);return Promise.resolve()}
+  busy=busy.then(()=>cmd.writeValueWithoutResponse(new TextEncoder().encode(txt))).then(()=>{if(txt!=='PING')log('→ '+txt)}).catch(e=>log('Fehler: '+e));
+  return busy;
+}
+function onStatus(ev){
+  lastStMs=Date.now();
+  let j;try{j=JSON.parse(new TextDecoder().decode(ev.target.value))}catch(e){return}
+  tpLastJ=j;
+  {const e=document.getElementById('rawSt');if(e)e.textContent='v '+(j.v||'?')+' · vm '+(j.vm!==undefined?j.vm:'–')+' mm/s · Weg '+(j.tr!==undefined?j.tr:'–')+' mm · lv '+(j.lv!==undefined?j.lv:'–')+' mm/s · bm '+(j.bm!==undefined?j.bm:'–')+' BPM · em '+(j.em!==undefined?j.em:'–')+' mm · Punkte '+(j.sp||0)+' · verlängert '+(j.sst||0)+' · verworfen '+(j.sdr||0)}
+  // t12: nach (Wieder-)Verbinden den aktuellen M5-Stand übernehmen statt alte Werte nachzuschicken
+  if(j.g&&lastGsync!==1)syncNext=true;lastGsync=j.g?1:0;
+  if(syncNext&&j.g){syncNext=false;
+    if(j.gs!==undefined){$('iB').value=Math.round(j.gs);want.B='B:'+Math.round(j.gs)}
+    if(j.sd>=0){$('iD').value=Math.round(j.sd);want.D='D:'+Math.round(j.sd)}
+    if(j.sh>=0){$('iH').value=Math.round(j.sh);want.H='H:'+Math.round(j.sh)}
+    if(j.sx!==undefined){$('iX').value=Math.round(j.sx);want.X='X:'+Math.round(j.sx)}
+    wantRun=!!j.run;
+    log('M5-Stand übernommen: '+(j.run?'läuft':'Pause')+', '+Math.round(j.gs)+' BPM, Tiefe '+Math.round(j.sd)+' %, Hub '+Math.round(j.sh)+' %');
+    sendRaw('LOST:'+$('lLost').value)}
+  pill('pOssm','OSSM: '+(j.c?'verbunden':'getrennt'),j.c?'ok':'bad');
+  if(j.run!==undefined)pill('pOn',j.run?('AN '+j.gs+' BPM'+(j.gb!==undefined&&Math.round(j.gb)!==Math.round(j.gs)?' ('+Math.round(j.gb)+')':'')):'aus',j.run?'ok':'');else pill('pOn',j.on?'AN':'aus',j.on?'ok':'');
+  if(j.mode!==undefined)pill('pMode','Modus: '+({se:'StrokeEngine',st:'Streaming',sw:'Wechsel…'}[j.mode]||j.mode),j.mode==='st'?'ok':'');
+  if(j.g!==undefined){pill('pG','Freigabe: '+(j.g?'aktiv':(j.arm?'Touch an M5!':'aus')),j.g?'ok':(j.arm?'bad':''));
+    pill('pHold',j.hold?'Pause an M5':'',j.hold?'bad':'');pill('pOv',j.ov?('Hand-Werte '+j.ov):'',j.ov?'bad':'');
+    if(j.soft)log('M5: sanft runter aktiv');}
+  // t7b: nur BLE verbindet automatisch neu. Freigabe + Werte nur per Knopf, beide immer bedienbar.
+  if(j.g!==undefined&&j.g!==lastG){log('Status: Freigabe '+(j.g?'aktiv':'aus')+(j.e?' ('+j.e+')':''));lastG=j.g}
+  if(j.g!==undefined&&wantGen&&!recDismiss&&!j.g)showRec(true,'M5 ohne Freigabe','1. Knopf drücken, am M5 antippen. 2. Wenn Freigabe aktiv: Werte senden.');
+  if($('rec').style.display==='flex'){$('recDbg').textContent='M5: Freigabe '+(j.g?'AKTIV':(j.arm?'wartet auf Touch':'aus'))+' · OSSM '+(j.c?'verbunden':'getrennt')+' · '+(j.st||'–')+(j.e?' · '+j.e:'');
+    $('recT').textContent=j.g?'Freigegeben – jetzt Werte senden':'M5 ohne Freigabe'}
+  if(j.rr!==undefined&&j.rr!==lastRR){const R={1:'Einschalten',3:'Software (Neustart/Guard)',4:'Absturz (Panic)',5:'Interrupt-Watchdog',6:'Task-Watchdog',7:'Watchdog',8:'Tiefschlaf',9:'Unterspannung (Brownout)'};
+    log('M5 Start-Grund: '+(R[j.rr]||('Code '+j.rr))+', läuft seit '+j.up+' s');lastRR=j.rr}
+  if(j.up!==undefined){if(lastUp>j.up+5)tpRestarts++;if(lastUp>j.up+5)log('⚠ M5 NEU GESTARTET ('+({3:'Software',4:'Absturz',5:'Watchdog',6:'Watchdog',7:'Watchdog',9:'Unterspannung'}[j.rr]||'Code '+j.rr)+')');lastUp=j.up}
+  lastSt=j.st||'';
+  $('vSt').textContent=j.st||'–';$('vS').textContent=j.s;$('vD').textContent=j.d;$('vH').textContent=j.h;
+  $('vX').textContent=j.x;$('vP').textContent=j.pt;$('vR').textContent=(j.rail>0?('OSSM '+j.rail+' mm, Abstand '+j.keep+' mm, nutzbar '+j.tr+' mm'):'unbekannt (Homing?)')+(j.bm!==undefined?' · max '+j.bm+' BPM · OSSM-BPM '+(j.ob>=0?j.ob:'–'):'')+(j.sp!==undefined?' · Streaming '+(j.spx?'fein':'grob (alte OSSM)')+', Punkte '+j.sp+', verlängert '+j.sst+(j.sdr!==undefined?', verworfen (Rückstau) '+j.sdr:''):'');$('vN').textContent=j.n;$('vE').textContent=j.e||'–';
+}
+function onDiag(ev){
+  let j;try{j=JSON.parse(new TextDecoder().decode(ev.target.value))}catch(e){return}
+  tpLastDg=j;
+  $('vDg').textContent='läuft '+j.up+' s · Speicher frei '+j.hf+' KB (min '+j.hm+' KB) · längste Schleife '+j.lp+' ms ('+j.lps+') · Hänger '+j.lc+' · jetzt '+j.st+(j.mk!=='-'?' / '+j.mk:'')+(j.bv!==undefined?' · Akku '+(j.bv/1000).toFixed(2)+' V'+(j.ch?' (lädt)':''):'')+(j.ci!==undefined?' · Takt iPhone '+j.ci+' ms / OSSM '+j.co+' ms':'');
+  if(!dgPrevShown){dgPrevShown=true;
+    if(j.pu!==undefined)log('Vorheriger Lauf: '+j.pu+' s, Stelle '+j.pg+' / '+j.pm+(j.pw?(', GUARD-Neustart nach '+j.pa+' ms Hänger'):'')+', längste Schleife '+j.pl+' ms');
+    if(j.cd)log('⚠ Absturz-Daten (Coredump): '+j.cd);}
+  if(j.ci!==undefined&&(j.ci+'/'+j.co)!==window._itv){window._itv=j.ci+'/'+j.co;log('Verbindungstakt: iPhone '+j.ci+' ms, OSSM '+j.co+' ms')}
+  if(j.lc>lastLc){log('M5-Hänger #'+j.lc+': längste Schleife '+j.lp+' ms bei '+j.lps);lastLc=j.lc}
+  if(j.hm<lastHm-5){log('M5 Speicher-Minimum '+j.hm+' KB');lastHm=j.hm}
+  if(j.bv!==undefined&&j.bv>0&&j.bv<3500&&!j.ch&&!window._bvWarn){window._bvWarn=1;log('⚠ M5-Akku niedrig: '+(j.bv/1000).toFixed(2)+' V')}
+}
+function sendRaw(txt){if(!cmd)return Promise.resolve();busy=busy.then(()=>cmd.writeValueWithoutResponse(new TextEncoder().encode(txt))).then(()=>log('→ '+txt+' (auto)')).catch(e=>log('Fehler: '+e));return busy}
+function resend(){
+  const l=[want.LOST||('LOST:'+$('lLost').value),want.LIM,want.D,want.H,want.X,want.P,want.B].filter(Boolean);
+  l.forEach(c=>sendRaw(c));if(wantRun)sendRaw('ON');
+  log('Wiederaufnahme: '+l.length+' Werte'+(wantRun?' + ON':''));
+}
+async function connect(){
+  try{
+    if(!navigator.bluetooth){log('Kein Web Bluetooth (Bluefy nutzen)');return}
+    dev=await navigator.bluetooth.requestDevice({filters:[{services:[SVC]}],optionalServices:[SVC]});
+    dev.addEventListener('gattserverdisconnected',onDisc);
+    await openGatt();
+  }catch(e){log('Verbinden fehlgeschlagen: '+e)}
+}
+let opening=false,reading=false;
+async function openGatt(){
+  // t16: nur ein Versuch gleichzeitig (parallele Versuche = keine Statusmeldungen mehr in Bluefy)
+  if(opening)return;opening=true;
+  try{await openGatt2()}finally{opening=false}
+}
+async function openGatt2(){
+  {
+    manualDisc=false;
+    const srv=await dev.gatt.connect();
+    const s=await srv.getPrimaryService(SVC);
+    cmd=await s.getCharacteristic(CMD);
+    const st=await s.getCharacteristic(ST);stChr=st;
+    await st.startNotifications();st.addEventListener('characteristicvaluechanged',onStatus);
+    try{const dg=await s.getCharacteristic(DG);await dg.startNotifications();dg.addEventListener('characteristicvaluechanged',onDiag);dgPrevShown=false;lastLc=0;lastHm=999}catch(e){$('vDg').textContent='nicht verfügbar (M5 älter als gen-s7)'}
+    syncNext=true;pill('pPhone','M5: verbunden','ok');$('bConn').disabled=true;$('bDisc').disabled=false;
+    hb=setInterval(()=>{write('PING');if(lastStMs&&Date.now()-lastStMs>3000){log('Achtung: seit 3 s kein Status');tpGaps++}
+      // t16: Rueckfall – nach 2,5 s ohne Status selbst lesen
+      if(stChr&&Date.now()-lastStMs>2500&&!reading){reading=true;stChr.readValue().then(v=>onStatus({target:{value:v}})).catch(()=>{}).finally(()=>{reading=false})}},1000);
+    log('verbunden: '+(dev.name||'?'));
+    if(reconT){clearInterval(reconT);reconT=null}
+  }
+}
+function onDisc(){cmd=null;if(hb)clearInterval(hb);hb=null;pill('pPhone','M5: getrennt','bad');$('bConn').disabled=false;$('bDisc').disabled=true;log('getrennt');
+  if(!manualDisc&&dev&&!reconT){log('verbinde automatisch neu…');reconT=setInterval(()=>{if(dev.gatt.connected||cmd)return;openGatt().catch(e=>log('Neuverbinden: '+e))},3000)}}
+$('bConn').onclick=connect;
+$('bCopy').onclick=()=>{const t=$('log').textContent;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>log('Log kopiert')).catch(()=>{const w=window.open('','_blank');if(w)w.document.write('<pre>'+t.replace(/</g,'&lt;')+'</pre>')})};
+$('bDgClr').onclick=()=>write('DIAG:CLR');
+$('bLost').onclick=()=>write('LOST:'+$('lLost').value);
+$('bDisc').onclick=()=>{manualDisc=true;if(reconT){clearInterval(reconT);reconT=null}if(dev&&dev.gatt.connected)dev.gatt.disconnect()};
+$('recArm').onclick=()=>sendRaw('GEN:1');
+$('recGo').onclick=()=>{showRec(false);resend()};
+$('recX').onclick=()=>{recDismiss=true;showRec(false)};
+$('bOn').onclick=()=>write('ON');
+$('bOff').onclick=()=>write('OFF');
+$('bArm').onclick=()=>write('GEN:1');
+$('bModeSt').onclick=()=>write('MODE:ST');
+$('bModeSe').onclick=()=>{cvStop();write('MODE:SE')};
+$('bLimA').onclick=()=>write('LIM:A='+$('lA').value);
+// Kurven: Position 0..100 im Fenster Tiefe/Hub, ein Punkt je Intervall
+let cvT=null,cvPhase=0,cvLast=-1;
+// t13: Kurven als Umkehrpunkte je Zyklus: [Phase 0..1 am Segmentende, Position 0..100].
+// Stock-Streaming plant jeden Punkt als eigene Bewegung (beschleunigen + bis Ziel abbremsen),
+// daher nur Richtungswechsel senden. Nie dieselbe Position zweimal hintereinander (Abstand 0).
+function cvFrames(kind,cycle){
+  if(kind==='sin'||kind==='tri')return [[0.5,100],[1,0]];
+  if(kind==='pulse')return [[0.075,100],[0.15,0],[1,0]];          // kurzer Stoß, dann Ruhe
+  if(kind==='tease'){const a=(cycle%4===3)?100:35;return [[0.5,a],[1,0]]}   // 3 flach, 1 tief
+  return [[0.5,100],[1,0]]}
+function cvPos(kind,ph,cycle){ // fein: echte Kurvenform, ph 0..1
+  if(kind==='sin')return 50-50*Math.cos(2*Math.PI*ph);
+  if(kind==='tri')return ph<0.5?ph*200:(1-ph)*200;
+  if(kind==='pulse')return ph<0.15?100*Math.sin(Math.PI*ph/0.15):0;
+  if(kind==='tease'){const a=(cycle%4===3)?100:35;return a*(0.5-0.5*Math.cos(2*Math.PI*ph))}
+  return 0}
+function cvStop(){if(cvT)clearTimeout(cvT);cvT=null}
+$('bCvStop').onclick=()=>{cvStop();log('Kurve gestoppt (Maschine hält Position)')};
+$('bCvStart').onclick=()=>{cvStop();
+  let cyc=0,i=0,next=performance.now();cvLast=-1;
+  const res=$('cvRes').value;
+  if(res!=='turn'){   // fein: Punkte im festen Takt entlang der Kurve
+    const hz=+res,dt=Math.round(1000/hz);let ph=0;
+    const stepF=()=>{const bpm=Math.max(5,Math.min(240,+$('cvBpm').value||30));
+      ph+=bpm/60/hz;const c=Math.floor(ph),p=Math.round(cvPos($('cv').value,ph-c,c));
+      if(p!==cvLast){write('ST:'+p+':'+dt);cvLast=p}   // nie doppelt
+      next+=dt;{const n=performance.now();if(next<n-dt)next=n}   // nach Haenger nicht nachholen
+      cvT=setTimeout(stepF,Math.max(0,next-performance.now()))};
+    stepF();log('Kurve '+$('cv').value+' '+$('cvBpm').value+' BPM, fein '+hz+'/s');return}
+  const step=()=>{
+    const bpm=Math.max(5,Math.min(240,+$('cvBpm').value||30)),fr=cvFrames($('cv').value,cyc);
+    const ph0=i?fr[i-1][0]:0,[ph1,pos]=fr[i],dur=Math.max(20,Math.round((ph1-ph0)*60000/bpm));
+    if(pos!==cvLast){write('ST:'+pos+':'+dur);cvLast=pos}   // gleiche Position = halten, nichts senden
+    i++;if(i>=fr.length){i=0;cyc++}
+    next+=dur;{const n=performance.now();if(next<n-dur)next=n}   // nach Haenger nicht nachholen
+    cvT=setTimeout(step,Math.max(0,next-performance.now()))};
+  step();
+  log('Kurve '+$('cv').value+' '+$('cvBpm').value+' BPM (nur Umkehrpunkte)')};
+$('bEnd').onclick=()=>write('GEN:0');
+$('bBlk').onclick=()=>write('BLK');
+$('bLim').onclick=()=>write(`LIM:S=${$('lS').value},D=${$('lD').value},H=${$('lH').value}`);
+$('bHang').onclick=()=>{if(confirm('M5 wirklich 8 s blockieren?')){write('TEST:ARM');write('TEST:HANG')}};   // ab gen-s8: HANG nur nach ARM
+$('stop').onclick=()=>{cvStop();tpStop('STOPP gedrückt');write('OFF')};
+// ---- Langzeit-Testprogramm (t11) ----
+let tp=null;   // {steps,i,t,last,end,gaps,restarts,lastMin}
+let tpLastJ={},tpLastDg={},tpGaps=0,tpRestarts=0;
+function tpCycle(B,D,H,c){
+  const b=v=>Math.round(Math.min(B,v)),h=v=>Math.round(H*v/80),d=v=>Math.round(D*v/100);
+  return [
+    [0,'D:'+d(100)],[0,'H:'+h(80)],[0,'X:0'],[0,'P:0'],[0,'B:'+b(60)],[1,'ON'],
+    // Belastung: ueber 120 BPM max. 60 s am Stueck, ueber 180 BPM max. 30 s
+    [30,'B:'+b(90)],[60,'B:'+b(120)],[90,'B:'+b(150)],[120,'B:'+b(240)],
+    [150,'B:'+b(90)],[180,'B:'+b(120)],[190,'OFF'],[205,'ON'],
+    [220,'H:'+h(40)],[220,'B:'+b(180)],[235,'H:'+h(60)],[235,'D:'+d(80)],[250,'D:'+d(100)],[250,'H:'+h(80)],[250,'B:'+b(100)],
+    [260,'P:'+(1+c%6)],[260,'X:50'],[260,'B:'+b(100)],[280,'X:-50'],[290,'P:0'],[290,'X:0'],[290,'B:'+b(60)]];
+}
+function tpStart(){
+  if(tp){log('Testprogramm läuft schon');return}
+  const B=+$('tpB').value||240,D=+$('tpD').value||100,H=+$('tpH').value||80,M=+$('tpMin').value||30;
+  if(!(tpLastJ.g)){log('Testprogramm: erst Freigabe holen');return}
+  const n=Math.ceil(M/5),steps=[];
+  for(let c=0;c<n;c++)tpCycle(B,D,H,c).forEach(([t,cmd])=>steps.push([c*300+t,cmd]));
+  tp={steps,i:0,t:0,last:Date.now(),end:M*60,gaps0:tpGaps,rs0:tpRestarts,lastMin:-1,lpMax:0,hold:false};
+  write('LIM:S='+B+',D='+D+',H='+H);
+  log('Testprogramm START: '+M+' min, max '+B+' BPM, Tiefe '+D+' %, Hub '+H+' %');
+  tp.timer=setInterval(tpTick,250);
+}
+function tpStop(why){
+  if(!tp)return;clearInterval(tp.timer);
+  log('Testprogramm ENDE ('+why+') nach '+Math.round(tp.t)+' s: Status-Lücken (s) '+(tpGaps-tp.gaps0)+', M5-Neustarts '+(tpRestarts-tp.rs0)+', längste M5-Schleife '+tp.lpMax+' ms, Speicher-Min '+(tpLastDg.hm??'–')+' KB');
+  tp=null;$('tpSt').textContent='–';
+}
+function tpTick(){
+  const now=Date.now(),dt=(now-tp.last)/1000;tp.last=now;
+  const ok=cmd&&tpLastJ.g&&tpLastJ.c&&(Date.now()-lastStMs<3000);
+  if(!ok){if(!tp.hold){tp.hold=true;log('Testprogramm angehalten (Verbindung/Freigabe fehlt) bei '+Math.round(tp.t)+' s')}
+    $('tpSt').textContent='ANGEHALTEN bei '+Math.round(tp.t)+' / '+tp.end+' s – Verbindung/Freigabe wiederherstellen';return}
+  if(tp.hold){tp.hold=false;log('Testprogramm läuft weiter bei '+Math.round(tp.t)+' s (M5-Stand übernommen, '+(tpLastJ.run?'läuft':'Pause – Mitte am M5 oder ON')+')')}
+  tp.t+=dt;
+  if(tpLastDg.lp>tp.lpMax)tp.lpMax=tpLastDg.lp;
+  while(tp.i<tp.steps.length&&tp.steps[tp.i][0]<=tp.t){write(tp.steps[tp.i][1]);tp.i++}
+  const m=Math.floor(tp.t/60);
+  if(m!==tp.lastMin){tp.lastMin=m;if(m>0)log('Test Minute '+m+': OSSM-BPM '+(tpLastJ.ob??'–')+', Lücken (s) '+(tpGaps-tp.gaps0)+', Neustarts '+(tpRestarts-tp.rs0)+', M5-Schleife max '+tp.lpMax+' ms, Speicher '+(tpLastDg.hf??'–')+'/'+(tpLastDg.hm??'–')+' KB')}
+  $('tpSt').textContent='läuft '+Math.round(tp.t)+' / '+tp.end+' s · Schritt '+tp.i+'/'+tp.steps.length+' · Lücken (s) '+(tpGaps-tp.gaps0)+' · Neustarts '+(tpRestarts-tp.rs0);
+  if(tp.t>=tp.end){write('OFF');tpStop('fertig')}
+}
+$('tpGo').onclick=tpStart;
+$('tpEnd').onclick=()=>{tpStop('beendet');write('OFF')};
+document.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>{const k=b.dataset.send;write(k+':'+$('i'+k).value)});
+document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>{const v=b.dataset.quick;['D','H'].forEach(k=>$('i'+k).value=v);$('iX').value=0;$('iB').value=30;write(`D:${v};H:${v};X:0;B:30`)});
+</script>
+<script>/* Etappe B: Offline-Speicher */
+(function(){const t=document.getElementById('offst');function sh(x){if(t)t.textContent=x}
+ if(!('serviceWorker' in navigator)){sh('Offline-Speicher: in diesem Browser nicht möglich – Seite nicht neu laden, solange kein Netz da ist.');return}
+ navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>sh('Offline-Speicher: aktiv – Seite lädt auch ohne Netz.')).catch(e=>sh('Offline-Speicher: Fehler ('+e.message+') – Seite nicht neu laden, solange kein Netz da ist.'))
+ addEventListener('offline',()=>sh('Kein Netz – Generator läuft weiter (Bluetooth braucht kein Internet).'));
+})();document.getElementById('rawGo').onclick=()=>{const t=document.getElementById('rawIn').value.trim();if(t)write(t)};
+</script>
+<script src="/ui-lang.js"></script>
+</body>
+</html>

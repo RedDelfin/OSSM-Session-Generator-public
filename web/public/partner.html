@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<!--
+Partner-/Zuschauer-Seite (Fernbedienung R0, Konzept interne Entwicklungsnotizen F1-F17).
+Aufruf: partner.html?r=<raum>&t=<token>  (Link erzeugt der Generator, Modus „Fernbedienung empfangen“).
+Mitspieler schickt nur Absichten (Tempo BPM, Tiefe im Körper cm, Hub cm, Muster, Gefühl, Start/Pause/STOPP);
+der Generator kappt auf seine Grenzen und fährt Erhöhungen sanft. Zuschauer: Anzeige, Reaktionen, Wünsche (nur an den Mitspieler).
+Version: r9k (28.11.2026) – Aufträge unten auf der Seite, immer alle Partner/Stellungen/Finishes (ohne Verbindung zum Generator). r9j (28.11.2026) – Aufträge: Dauer je Partner (mit Ausdauer) und gesamt. r9i (28.11.2026) – Bild-im-Bild wird in niedriger Auflösung angefordert (spart Upload). r9h (28.11.2026) – Bild-im-Bild verschiebbar (ziehen, rastet in der nächsten Ecke ein, wird gemerkt). r9g (27.11.2026) – Aufträge (Partnerliste erstellen auch ohne Raum, speichern, Code schicken/direkt senden), Schichtbericht anzeigen, Wunsch-Status für Zuschauer. r9f (27.11.2026) – Als App auf den Home-Bildschirm (ohne Browser-Leisten), Link einfügen/merken. r9e (27.11.2026) – iOS: Bild nach Auf-/Zuklappen eines Feldes neu anstoßen (war schwarz). r9d (27.11.2026) – Vollbild quer mit offenem Feld: Bild oben angelegt, Knöpfe darunter statt im Bild. r9c (27.11.2026) – Fix: Kamerabild im Vollbild wieder formatfüllend (seit r9). r9b (27.11.2026) – Vollbild: kein dunkler Balken hinter den Knöpfen; quer: STOPP rechts in der Knopf-Reihe (eine Zeile mehr Bild). r9a (27.11.2026) – Auswahl „Klein:“ (welche Kamera im Bild-im-Bild, oder aus). r9 (27.11.2026) – N24 mehrere Kameras: großes Bild + Bild-im-Bild (Tipp tauscht), Auswahl K1–K4, Regie (Mitspieler schaltet Zuschauer um), Kamera sendet nur, was angesehen wird. r8o (27.11.2026) – Vollbild Mitspieler: vorne Härter/Sanfter/Edge/Regler/Chat/K: (Partner-Warteschlange), Rest unter „⋯ mehr“ (K: = Partner in der Schlange). r8n (27.11.2026) – Hinweis „Dein Gegenüber sieht deine Reaktionen“ (Generator: nur Reaktionen vom Mitspieler). r8m (27.11.2026) – Diagnose (Kamera/Ton) ausgeblendet, Tipp auf die Versionsnummer zeigt sie. r8l (27.11.2026) – STOPP wird zu „Angehalten“, darüber Weiter (nach 2 s) und Abbruch – raus; Pause-Knöpfe entfallen. r8k (27.11.2026) – Vollbild im Querformat: offenes Feld rechts neben dem Bild (Bild wird kleiner), höchstens 2 Einblendungen. r8j (27.11.2026) – Reaktionen (👍 👎 😂 🔥 😈 😲 ❤️ 👏) für Mitspieler und Zuschauer, im Chat für alle sichtbar, Wiederholung als ×n. r8i (27.11.2026) – Ton-Diagnose, Knopf „Ton neu verbinden“. r8h (26.11.2026) – M5-Akku-Anzeige. r8g (26.11.2026) – eigener Zuschauer-Link. r8f (26.11.2026) – JGA-Hilfe. r8e (26.11.2026) – Finish „Tief rein und drin bleiben“. r8d (26.11.2026) – Finish immer konkret (Standard je Typ vorausgewählt). r8c (26.11.2026) – Hilfe gegliedert (aufklappbare Abschnitte, Listen). r8b (25.11.2026) – Partner bleibt länger +2 min, Block wieder +60 s. r8a (25.11.2026) – Partner/Block-Restzeit, +30 s bei Partner-Abend. r8 (25.11.2026) – R2 Partner-Abend: Schlange (Typ, Ausdauer, Stellung, Finish, Name), Zufallspartner, Er soll kommen, Happy Hour, Feierabend, Partner-Wünsche der Zuschauer. r7c (25.11.2026) – Kante heißt Edge. r7b (25.11.2026) – Lautstärke einklappbar. r7a (25.11.2026) – Lautstärke je Teilnehmer (0–200 %), auch im Vollbild. r7 (25.11.2026) – Sprechrunde: Zuschauer sprechen mit (Mikro), Mitspieler kann Zuschauer für alle stumm schalten. r6a (25.11.2026) – Zuschauer-Nummer + Name im Chat/Reaktionen, Hinweis „Dein Gegenüber liest mit“. r6 (25.11.2026) – Vollbild mit Overlay: Statuszeile, Meldungen, Knopfleiste, Regler/Chat von unten, „✕ Vollbild beenden“, STOPP immer. r5d (25.11.2026) – Ton/Mikro grün = an, rot = aus. r5c (25.11.2026) – Anzeige oben: Kamera keine/im Raum/Bild da, Version. r5b (25.11.2026) – Kamera-Diagnose. r5a (25.11.2026) – R3b Ton vom Generator-iPhone (eigene Audio-Verbindung, Mikro/Mute gelten für beide). r5 (25.11.2026) – R3 Kamera-Bild (WebRTC), Vollbild, Ton an/aus, Mitspieler-Mikro an/aus. r4a (25.11.2026) – Menü startet mit den Einstellungen des Gegenübers, Knopf „Wie Gegenüber“. r4 (25.11.2026) – R1b Einstellungen (Generator-Menü ohne Grenzen, E-Code senden/kopieren/laden, Vorlagen = Profile auf diesem Handy). r3b (25.11.2026) – wirksamer Bereich farbig, Doppeltippen = 0, „jetzt“-Wert, Vorschau nächster Block. r3a – Schieber für die Verschiebung mit Plan/Gesamtwert, Wartezeiten sichtbar. r3 (25.11.2026) – Modus Mitspielen (Knöpfe, Verschiebung, Block-Anzeige). r2a (24.11.2026) – Stellungs-Skizze. r2 (24.11.2026) – Stellung wählen (wird angesagt), Chat Mitspieler ↔ Zuschauer. r1a (24.11.2026) – Knopf „Raus und rein“ (gesteuerter Ablauf, langsam wieder rein). r1 (23.11.2026)
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="/partner.webmanifest"><link rel="apple-touch-icon" href="/partner-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Fernbedienung"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="theme-color" content="#111111">
+<meta name="robots" content="noindex,nofollow">
+<title>Fernbedienung</title>
+<style>
+:root{--bg:#111;--fg:#eee;--mut:#888;--acc:#3a7bd5;--grn:#2e9e5b;--red:#c0392b;--card:#1c1c1c}
+*{box-sizing:border-box}body{margin:0 auto;padding:12px 12px 110px;background:var(--bg);color:var(--fg);font:16px -apple-system,system-ui,sans-serif;max-width:560px}
+h1{font-size:18px;margin:0 0 8px}.card{background:var(--card);border-radius:10px;padding:12px;margin-bottom:10px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:12px 16px;font-size:16px;margin:3px;touch-action:manipulation}
+button.sec{background:#333}button:disabled{opacity:.4}
+.pill{display:inline-block;padding:3px 8px;border-radius:10px;font-size:13px;background:#333;margin:2px}
+.ok{background:var(--grn)}.bad{background:var(--red)}
+.mut{color:var(--mut);font-size:14px}
+.ctl{margin:12px 0 4px}.ctl .hd{display:flex;justify-content:space-between}.ctl .hd b{font-weight:600}.ctl .hd span{color:var(--mut)}
+.ctl .rw{display:flex;align-items:center;gap:6px}.ctl input[type=range]{flex:1}
+.ctl button{padding:10px 14px;font-size:20px;min-width:48px;margin:0}
+select{width:100%;padding:10px;font-size:16px;background:#000;color:#fff;border-radius:6px}
+#stop{position:fixed;left:12px;right:12px;bottom:12px;max-width:536px;margin:auto;background:var(--red);font-size:22px;padding:18px;display:none;z-index:5}
+#video{width:100%;background:#000;border-radius:8px;aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;color:var(--mut);text-align:center;padding:8px}
+.now{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center}.now div{background:#000;border-radius:8px;padding:8px}.now b{display:block;font-size:20px}
+#feed{max-height:140px;overflow:auto;font-size:15px}
+.react{display:flex;flex-wrap:wrap;gap:3px}.react button{font-size:20px;padding:5px 0;margin:0;flex:1 0 34px;min-width:0}   /* r8j: 8 Reaktionen in einer Reihe am iPhone */
+input.os{-webkit-appearance:none;appearance:none;height:10px;border-radius:5px;background:#333;outline:none}
+input.os::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #3a7bd5}
+input.os::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#fff;border:2px solid #3a7bd5}
+input[type=text]{width:100%;padding:10px;font-size:16px;background:#000;color:#fff;border:1px solid #444;border-radius:6px}
+#fs{position:fixed;inset:0;background:#000;z-index:8;display:none;flex-direction:column}
+#fsVid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}#fsVid #vWrap{position:absolute!important;inset:0;width:100%;height:100%;display:block!important}   /* r9c: inline position:relative ueberstimmte das – Bild war im Vollbild nicht formatfuellend */#fsVid #vid{width:100%;height:100%;object-fit:contain;aspect-ratio:auto;border-radius:0;display:block!important}#fsVid #vid2{width:26%}#fsVid #vLab{top:52px}
+#fsTop{position:absolute;top:0;left:0;right:0;padding-right:178px!important;padding:8px 10px;background:linear-gradient(#000c,#0000);white-space:pre-wrap;font-size:15px;pointer-events:none}
+#fsX{position:absolute;top:6px;right:6px;z-index:3;background:#000a;border:1px solid #666;padding:8px 12px}
+#fsBot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:75%}
+#fsTo{padding:0 8px 4px;max-width:75%;display:flex;flex-direction:column;gap:4px;pointer-events:none}
+.fsT{background:#000b;border-radius:8px;padding:6px 10px;font-size:15px}
+#fsPanel{max-height:50vh;overflow:auto;background:#111e;padding:8px;border-radius:10px 10px 0 0}
+#fsSp{height:6px}body.isP #fsSp{height:78px}
+#fsBar{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;padding:4px}   /* r9b: kein Balken ueber die ganze Breite – mehr Bild */
+#fs #fsBar button.sec{background:#333c}
+#fsBar button{padding:10px 12px;font-size:15px;margin:2px}
+#fs.dim #fsBar,#fs.dim #fsTop{opacity:.35}#fs.bare #fsBar,#fs.bare #fsTop,#fs.bare #fsTo,#fs.bare #fsPanel{display:none!important}
+body.fsOn #stop{z-index:20}body.fsOn{overflow:hidden}
+/* r8l: nach STOPP – Weiter / Abbruch ueber dem STOPP-Knopf (nie an derselben Stelle: Doppeltippen in Panik) */
+#stopX{position:fixed;left:12px;right:12px;bottom:86px;max-width:536px;margin:auto;display:none;gap:8px;z-index:5}
+#stopX button{flex:1;font-size:18px;padding:14px 8px;margin:0}#sWeiter{background:var(--grn)}#sAbbr{background:#333;border:2px solid var(--red)}
+body.held #stopX{display:flex}body.fsOn #stopX{z-index:20}body.held #stop{background:#7b241c}
+body.isP.held{padding-bottom:170px}body.isP.held #fsSp{height:140px}
+/* r8k: Querformat – offenes Feld (Regler, Chat, Partner, Lautstärke) rechts daneben statt über dem Bild; Bild wird kleiner */
+@media (orientation:landscape){
+#fs.pan{--pw:min(42vw,400px)}
+#fs.pan #fsVid,#fs.pan #fsTop,#fs.pan #fsBot{right:var(--pw)}
+#fs.pan #fsX{right:calc(var(--pw) + 6px)}
+#fs.pan #fsPanel{position:fixed;top:0;right:0;bottom:0;width:var(--pw);max-height:none;box-sizing:border-box;border-radius:0;background:#111;border-left:1px solid #333;z-index:2}
+body.isP #fs.pan #fsPanel{bottom:64px}body.isP.held #fs.pan #fsPanel{bottom:124px}
+/* r9b: Querformat – STOPP rechts in der Knopf-Reihe (ca. doppelt so breit wie „⋯ mehr“, mind. 52 px hoch), spart eine ganze Zeile */
+body.isP.fsOn #stop{left:auto;right:8px;bottom:6px;width:180px;max-width:none;margin:0;padding:12px 8px;font-size:20px;font-weight:bold;white-space:nowrap}
+body.isP #fsSp,body.isP.held #fsSp{height:6px}
+body.isP #fs #fsBar{padding-right:196px}body.isP #fs.pan #fsBar{padding-right:4px}
+body.isP.fsOn #stopX{left:auto;right:8px;bottom:64px;width:360px;max-width:none;margin:0}
+body.isP.fsOn #stopX button{padding:12px 8px}
+#fs.pan #fsBar button{padding:8px 9px;font-size:14px;margin:1px}
+#fs.pan #fsTo{max-width:100%}
+#fs.bare.pan #fsVid{right:0}
+#fs.pan #vid{object-position:center top}   /* r9d: mit offenem Feld Bild oben anlegen – Knopfreihe liegt dann im schwarzen Rand darunter, nicht im Bild */
+}
+#kqList select{width:auto;max-width:100%;padding:6px;font-size:14px;margin:2px}
+.hlp p{margin:8px 0 2px;font-size:15px}.hlp b{color:#fff}.hlp ul{margin:2px 0 6px;padding-left:20px}.hlp li{margin:3px 0;font-size:15px;line-height:1.35}.hlp details{margin:6px 0;border-top:1px solid #333;padding-top:6px}.hlp details summary{cursor:pointer}
+</style>
+</head>
+<body>
+<h1>Fernbedienung</h1>
+
+<div class="card">
+  <span class="pill bad" id="pConn">getrennt</span><span class="pill" id="pHost">Gegenüber: ?</span><span class="pill" id="pAllow">–</span><span class="pill" id="pRun">–</span><span class="pill" id="pCam">Kamera: keine</span><span class="pill" id="pBat" style="display:none">M5 –</span><span class="pill" id="pVer" style="opacity:.6;cursor:pointer" title="Diagnose ein/aus">r9k</span>
+  <div class="mut" id="info" style="margin-top:6px"></div>
+  <div class="mut" id="appHint" style="margin-top:6px;display:none;font-size:13px">Vollbild ohne Leisten: Teilen → „Zum Home-Bildschirm“, dann über das neue Symbol starten und den Link einmal einfügen.</div>
+  <button class="sec" id="lnkShow" style="padding:4px 10px;font-size:13px;margin-top:4px">Anderen Link einfügen</button>
+</div>
+
+<div class="card" id="lnk" style="display:none"><b>Link einfügen</b>
+  <div class="mut">Den Link von deinem Gegenüber hier einfügen. Die App merkt ihn sich, bis er abläuft oder ein neuer kommt.</div>
+  <input type="text" id="lnkIn" placeholder="https://…/partner.html?r=…&amp;t=…" style="margin:6px 0;width:100%"><button id="lnkGo">Übernehmen</button> <span class="mut" id="lnkErr"></span></div>
+
+<div class="card" id="choose">
+  <b>Wie möchtest du beitreten?</b><br>
+  <input type="text" id="myName" maxlength="20" placeholder="Dein Name (optional)" style="margin:6px 0">
+  <button id="bAsPartner" style="background:var(--grn)">Mitspielen (steuern)</button>
+  <button class="sec" id="bAsWatcher">Nur zuschauen</button>
+</div>
+
+<div class="card" id="vBox"><div id="video">Keine Kamera verbunden.<br>Video und Ton bis dahin über FaceTime oder Signal.</div>
+  <div id="vWrap" style="position:relative;display:none"><video id="vid" autoplay playsinline muted style="width:100%;background:#000;border-radius:8px;aspect-ratio:16/9"></video>
+    <video id="vid2" autoplay playsinline muted style="display:none;position:absolute;right:8px;top:8px;touch-action:none;width:32%;aspect-ratio:16/9;object-fit:cover;border:2px solid #fff8;border-radius:6px;background:#000;z-index:2;cursor:pointer"></video>
+    <span id="vLab" style="position:absolute;left:8px;top:6px;font-size:12px;background:#000a;padding:2px 6px;border-radius:6px;z-index:2"></span></div>
+  <div id="vSel" style="display:none;margin-top:4px"></div><audio id="camAud" autoplay playsinline></audio>
+  <div id="vBtn" style="display:none;margin-top:4px"><button class="sec" id="bFull">Vollbild</button><button class="sec" id="bMute">Ton an</button><button class="sec" id="bMic" style="display:none">Mikro aus</button><button class="sec" id="bAudRe" style="display:none">Ton neu verbinden</button>
+  <span class="mut" id="vSt"></span></div>
+  <div id="mutedNote" class="mut" style="display:none;color:#e67e22">Du wurdest stumm geschaltet.</div>
+  <div id="wMute" class="mut" style="display:none;margin-top:4px"></div>
+  <div id="aVol" class="mut" style="display:none;margin-top:4px;font-size:14px"></div>
+  <div class="mut" id="vDg" style="font-size:12px;white-space:pre-wrap;margin-top:4px;display:none"></div></div>
+
+<div class="card">
+  <div class="now"><div><span class="mut">Tempo</span><b id="nB">–</b></div><div><span class="mut">Tiefe</span><b id="nD">–</b></div><div><span class="mut">Hub</span><b id="nH">–</b></div></div>
+  <div class="mut" id="nInfo" style="margin-top:6px">–</div>
+  <div id="nSk" style="text-align:center;margin-top:6px"></div>
+</div>
+
+<div class="card" id="ctl" style="display:none">
+  <div class="ctl"><div class="hd"><b>Tempo</b><span id="vB">30 BPM</span></div>
+    <div class="rw"><button class="sec" data-k="bpm" data-d="-1">−</button><input type="range" id="bpm" min="5" max="120" step="1" value="30"><button class="sec" data-k="bpm" data-d="1">+</button></div></div>
+  <div class="ctl"><div class="hd"><b>Tiefe</b><span id="vD">3 cm</span></div>
+    <div class="rw"><button class="sec" data-k="depth" data-d="-0.25">−</button><input type="range" id="depth" min="0" max="10" step="0.25" value="3"><button class="sec" data-k="depth" data-d="0.25">+</button></div></div>
+  <div class="ctl"><div class="hd"><b>Hub</b><span id="vH">2 cm</span></div>
+    <div class="rw"><button class="sec" data-k="stroke" data-d="-0.5">−</button><input type="range" id="stroke" min="0.5" max="10" step="0.5" value="2"><button class="sec" data-k="stroke" data-d="0.5">+</button></div></div>
+  <div class="ctl"><div class="hd"><b>Gefühl</b><span id="vX">0</span></div>
+    <div class="rw"><input type="range" id="sensation" min="-100" max="100" step="5" value="0"></div></div>
+  <div class="ctl"><b>Stellung</b> <span class="mut">(wird angesagt)</span>
+    <select id="pos"><option value="">– Liste kommt vom Gegenüber –</option></select></div>
+  <div class="ctl"><b>Muster</b>
+    <select id="pattern"><option value="0">Gleichmäßig</option><option value="1">Necken / Stoßen</option><option value="2">Robo</option><option value="3">Halb und halb</option><option value="4">Tiefer</option><option value="5">Stop und Go</option><option value="6">Drängen</option></select></div>
+  <div style="margin-top:12px"><button id="bStart" style="background:var(--grn)">Start</button><button class="sec" id="bPause" style="display:none">Pause</button><button class="sec" id="bRaus">Raus und rein</button></div>
+  <div class="mut">Tempo-Knöpfe: lang drücken = 5 BPM. Erhöhungen fährt die Maschine sanft hoch. Grenzen setzt dein Gegenüber.</div>
+</div>
+
+<div class="card" id="mit" style="display:none">
+  <b>Mitspielen</b> <span class="mut">– der Generator plant, du greifst ein</span>
+  <div class="mut" id="mInfo" style="margin:6px 0">–</div>
+  <div id="mHart" style="margin:4px 0;font-size:17px"></div>
+  <div><button id="mHarder" style="background:#c0392b">Härter</button><button class="sec" id="mSofter">Sanfter</button><button id="mKante" class="sec">Edge jetzt</button></div>
+  <div><button class="sec" id="mExt">+60 s</button><button class="sec" id="mNext">Nächster Block</button><button class="sec" id="mForm">Andere Form</button></div>
+  <div><button class="sec" id="mPause" style="display:none">Pause / Weiter</button><button class="sec" id="mFin" style="display:none">Finale</button></div>
+  <div class="ctl"><div class="hd"><b>Tempo</b><span id="vOP">±0 %</span></div>
+    <div class="rw"><input class="os" type="range" id="oP" min="-30" max="30" step="5" value="0" data-o="offP"></div><div class="mut" id="pP" style="text-align:center">Plan –</div></div>
+  <div class="ctl"><div class="hd"><b>Tiefe</b><span id="vOD">±0 cm</span></div>
+    <div class="rw"><input class="os" type="range" id="oD" min="-5" max="5" step="0.25" value="0" data-o="offD"></div><div class="mut" id="pD" style="text-align:center">Plan –</div></div>
+  <div class="ctl"><div class="hd"><b>Hub</b><span id="vOH">±0 cm</span></div>
+    <div class="rw"><input class="os" type="range" id="oH" min="-5" max="5" step="0.5" value="0" data-o="offH"></div><div class="mut" id="pH" style="text-align:center">Plan –</div></div>
+  <div class="mut" id="mNxt" style="font-size:14px;margin-top:4px"></div>
+  <div class="mut" id="mWait" style="color:#e67e22;font-size:14px"></div>
+  <div><button class="sec" id="mReset">Verschiebung zurück</button></div>
+  <div class="mut" style="font-size:13px">Blau = wirksamer Bereich (grau bringt wegen der Grenzen nichts). Doppeltippen = zurück auf 0. Schieber = Verschiebung zum Plan des Generators, gilt für alle folgenden Blöcke. In Klammern: was dann tatsächlich gefahren wird (gekappt auf die Grenzen deines Gegenübers). Erhöhungen kommen sanft. Härter/Sanfter gilt für den Rest der Session (höchstens alle 30 s).</div>
+</div>
+
+<div class="card" id="kqC" style="display:none"><b>Partner-Abend</b> <span class="mut" id="kqSub">– du bist Türsteher</span>
+  <div id="kqCur" style="margin:6px 0"></div>
+  <div id="kqBtns"><button id="kqCome" style="background:#c0392b">Er soll kommen</button><button class="sec" id="kqStay">Partner bleibt länger +2 min</button><button class="sec" id="kqHH">Happy Hour (10 min)</button><button class="sec" id="kqFA">Feierabend</button></div>
+  <div class="mut" id="kqInfo" style="color:#e67e22"></div>
+  <div style="margin-top:8px"><b>Schlange</b> <span class="mut" id="kqN"></span></div><div id="kqList" class="mut"></div>
+  <div id="kqAddBox" style="margin-top:6px"><select id="kqT"></select><select id="kqK"></select><input type="text" id="kqNm" maxlength="20" placeholder="Name (optional)" style="margin:4px 0">
+   <button id="kqAdd">In die Schlange</button><button class="sec" id="kqRnd">Zufallspartner</button>
+   <div class="mut" style="font-size:13px">Stellung und Finish plant der Generator passend – danach in der Liste änderbar.</div></div>
+  <div id="kqWish" style="display:none;margin-top:6px"><select id="kqWT"></select><button class="sec" id="kqWB">Partner wünschen</button><div id="myW" class="mut" style="font-size:14px"></div></div>
+</div>
+
+<div class="card" id="berC" style="display:none"><b>Bericht deines Gegenübers</b> <button class="sec" id="berCp" style="padding:4px 10px;font-size:13px">Kopieren</button>
+  <pre id="berT" style="white-space:pre-wrap;font:14px/1.4 -apple-system,system-ui,sans-serif;margin:6px 0 0"></pre></div>
+
+<div class="card" id="psC" style="display:none"><b>Einstellungen für die nächste Session</b>
+  <div class="mut" id="psAllow" style="margin:4px 0">Warte auf dein Gegenüber …</div>
+  <button id="psOpen">Einstellungen öffnen</button>
+  <div class="mut" id="psSt" style="margin-top:4px"></div></div>
+<div id="psOv" style="display:none;position:fixed;inset:0;background:#111;z-index:9;flex-direction:column">
+  <div style="padding:6px;background:#1c1c1c;display:flex;flex-wrap:wrap;gap:4px;align-items:center">
+    <button class="sec" id="psClose">Schließen</button><button id="psSend" style="background:var(--grn)">An Gegenüber senden</button><button class="sec" id="psCopy">Code kopieren</button><button class="sec" id="psSame">Wie Gegenüber</button>
+    <input type="text" id="psCode" placeholder="E-Code einfügen" style="flex:1;min-width:140px"><button class="sec" id="psLoad">Laden</button>
+    <div class="mut" id="psMsg" style="width:100%;padding:2px 4px"></div></div>
+  <iframe id="psF" style="flex:1;border:0;width:100%;background:#fff"></iframe></div>
+
+<div class="card" id="fb" style="display:none"><b>Wünsche der Zuschauer</b><div id="feed" class="mut">noch nichts</div></div>
+
+<div class="card" id="chatC" style="display:none"><b>Chat</b> <span class="mut">(Mitspieler und Zuschauer)</span> <span id="chatHost" style="display:none;color:#e67e22;font-size:14px">· Dein Gegenüber liest mit</span><span id="reactHost" style="display:none;color:#e67e22;font-size:14px">· Dein Gegenüber sieht deine Reaktionen</span>
+  <div id="chat" class="mut" style="max-height:180px;overflow:auto;font-size:15px;margin:6px 0">noch nichts</div>
+  <div style="display:flex;gap:6px"><input type="text" id="chatIn" maxlength="200" placeholder="Nachricht"><button id="bChat">Senden</button></div>
+  <div class="react" id="rBar" style="margin-top:6px"><button class="sec" data-r="👍">👍</button><button class="sec" data-r="👎">👎</button><button class="sec" data-r="😂">😂</button><button class="sec" data-r="🔥">🔥</button><button class="sec" data-r="😈">😈</button><button class="sec" data-r="😲">😲</button><button class="sec" data-r="❤️">❤️</button><button class="sec" data-r="👏">👏</button></div></div>
+
+
+<div id="fs"><div id="fsVid"></div><div id="fsTop"></div><button id="fsX">✕ Vollbild beenden</button><div id="fsBot"><div id="fsTo"></div><div id="fsPanel" style="display:none"></div><div id="fsBar"></div><div id="fsSp"></div></div></div>
+<details class="card hlp" id="help"><summary><b>Hilfe</b> <span class="mut">– was macht welcher Knopf?</span></summary>
+<details><summary><b>Grundsätzliches</b></summary><ul>
+<li><b>Mitspieler</b> steuert, <b>Zuschauer</b> schauen zu, reagieren und schreiben.</li>
+<li>Dein Gegenüber behält die Kontrolle: seine Grenzen gelten immer, „Partner aus“ und die Mitte an der Fernbedienung gehen vor.</li>
+<li><b>STOPP</b> hält die Maschine sofort an (geht immer, auch ohne Freigabe). Danach: <b>▶ Weiter</b> (nach 2 s) oder <b>Abbruch – raus</b>: Maschine fährt langsam raus, die Session endet.</li>
+<li><b>Tempo</b> = Stöße pro Minute (BPM), <b>Tiefe</b> = wie tief (cm), <b>Hub</b> = Länge eines Stoßes (cm).</li></ul></details>
+<details><summary><b>Direkt</b></summary><ul>
+<li>Du stellst Tempo, Tiefe und Hub selbst ein.</li><li>Erhöhungen fährt die Maschine sanft hoch, Senkungen sofort.</li></ul></details>
+<details><summary><b>Mitspielen</b></summary><ul>
+<li>Der Generator plant die Session, du greifst ein.</li>
+<li><b>Härter / Sanfter</b>: Rest der Session eine Stufe (1–5), höchstens alle 30 s.</li>
+<li><b>Edge</b>: kurz härter (Überraschung), dann Stopp – kurz vor dem Kommen anhalten.</li>
+<li><b>+60 s</b>: laufenden Block verlängern (bei Burst/Extrem +10 s).</li>
+<li><b>Nächster Block</b>: weiter im Plan. <b>Andere Form</b>: anderes Bewegungsmuster.</li>
+<li><b>Schieber</b>: Tempo/Tiefe/Hub gegenüber dem Plan verschieben. Blau = wirkt, grau = Grenze, doppelt tippen = 0.</li></ul></details>
+<details><summary><b>Partner-Abend – du bist Türsteher</b></summary>
+<p><b>Ablauf</b></p><ul>
+<li>Du füllst die Schlange, der Generator plant jeden Partner, wenn er dran ist.</li>
+<li>Dein Gegenüber sieht nur den aktuellen Partner und beim Wechsel eine Karte mit Stellung und Toy.</li>
+<li>Schlange leer → dein Gegenüber wartet ohne Toy, bis du jemanden einträgst.</li></ul>
+<p><b>Knöpfe</b></p><ul>
+<li><b>Er soll kommen</b>: aktueller Partner beginnt jetzt sein Finish.</li>
+<li><b>Partner bleibt länger</b>: +2 min in seinem Stil vor dem Finish (höchstens 3×).</li>
+<li><b>Happy Hour</b>: 10 min gleiche Stellung, kurze Pausen.</li>
+<li><b>Feierabend</b>: nach dem aktuellen Partner ist Schluss.</li>
+<li><b>Zufallspartner</b>: der Generator würfelt.</li></ul>
+<p><b>Partner-Typen</b></p><ul>
+<li><b>Der Schnelle</b>: kurz und hart.</li><li><b>Der Genießer</b>: langsam, tief, lange Stöße.</li>
+<li><b>Der Stürmische</b> / <b>Der Rammler</b>: hart, Pounding.</li><li><b>Der Unsichere</b>: stockend, mal schnell, mal Pause.</li>
+<li><b>Der Vertraute</b>: kennt sich aus, gleichmäßig steigernd.</li><li><b>Der Ausdauernde</b>: lange, intensiv.</li>
+<li><b>Der gut Bestückte</b>: größtes Toy, erst langsam dehnen.</li><li><b>Der Kontrolleur</b>: baut auf und stoppt (Edge).</li>
+<li><b>Der Tiefgänger</b>: tiefe, lange Stöße.</li><li><b>Der Prostata-Kenner</b>: gezielt auf die Prostata.</li>
+<li><b>Der Entspannte</b>: dein Gegenüber reitet (Cowgirl).</li><li><b>Der Betrunkene</b>: chaotisch, verliert den Faden.</li>
+<li><b>Der Romantiker</b>: sanft und langsam.</li><li><b>Der VIP</b>: lang, mehrere Stellungen.</li>
+<li><b>Doppelpack</b>: zwei hintereinander. <b>Junggesellenabschied</b>: 3–4 Männer gemischt (Schneller, Unsicherer, Betrunkener, mal ein Rammler oder Grober), kurz hintereinander; der Letzte ist der Bräutigam, für ihn gilt dein Finish.</li></ul>
+<p><b>Ausdauer</b> (≈ Minuten stehen dabei)</p><ul>
+<li>Quickie ×0,6 · realistisch ×1 · Porno ×1,4 · Marathon ×2</li></ul>
+<p><b>Finish</b></p><ul>
+<li><b>Tief und fest</b>: Pounding, dann tief drin.</li><li><b>Tief rein und drin bleiben</b>: Pounding, dann ~10 s lange, harte tiefe Stöße, er kommt ganz tief und bleibt drin.</li><li><b>Schnell und kurz</b>: zügig hoch, plötzlich.</li>
+<li><b>Langsam und tief</b>: wenige lange, volle Stöße.</li><li><b>Hart bis zum Ende</b>: Hammer bis zum Schluss.</li>
+<li><b>Zucken</b>: zuckt in der Tiefe, dann still.</li><li><b>Er darf nicht kommen</b>: hört kurz davor auf und geht.</li></ul>
+<p>Stellung und Finish plant der Generator passend – du kannst beides ändern.</p></details>
+<details><summary><b>Einstellungen vor der Session</b></summary><ul>
+<li>Alles wie im Generator einstellen (ohne Grenzen) und senden; dein Gegenüber übernimmt oder lehnt ab.</li>
+<li><b>Code kopieren</b> = Vorlage, z. B. per Messenger. Eigene Profile bleiben auf deinem Handy.</li></ul></details>
+<details><summary><b>Bild und Ton</b></summary><ul>
+<li><b>Vollbild</b> mit Leiste, „✕ Vollbild beenden“ geht immer.</li>
+<li><b>Ton</b> grün = du hörst. <b>Mikro</b> grün = man hört dich.</li>
+<li><b>Lautstärke</b> je Teilnehmer 0–200 %.</li>
+<li>Mitspieler kann Zuschauer für alle stumm schalten.</li></ul></details>
+<details><summary><b>Zuschauer</b></summary><ul>
+<li>Reaktionen und Wünsche sieht nur der Mitspieler.</li>
+<li>Partner-Wünsche übernimmt er mit einem Tipp in die Schlange.</li>
+<li>Chat: Mitspieler und Zuschauer; dein Gegenüber nur, wenn „liest mit“ angezeigt wird.</li></ul></details>
+</details>
+
+<div class="card" id="aufC" style="display:none"><b>Aufträge</b> <span class="mut">Partnerliste für dein Gegenüber – auch ohne Raum erstellen, als Code schicken</span>
+  <div id="aufL" style="margin:6px 0"></div><div id="aufE" style="display:none"></div>
+  <button id="aufNew" class="sec">+ Neuer Auftrag</button> <span class="mut" id="aufMsg"></span></div>
+
+<div id="stopX"><button id="sWeiter">▶ Weiter</button><button id="sAbbr">Abbruch – raus</button></div>
+<button id="stop">STOPP</button>
+
+<script>
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+// r9f: als App vom Home-Bildschirm startet die Seite ohne ?r=&t= -> zuletzt eingefuegten/geoeffneten Link nehmen
+let room=q.get('r'),token=q.get('t');
+if(room&&token){try{localStorage.setItem('fern_link',JSON.stringify({r:room,t:token,d:Date.now()}))}catch(e){}}
+else{try{const L=JSON.parse(localStorage.getItem('fern_link')||'null');if(L&&L.r&&L.t){room=L.r;token=L.t}}catch(e){}}
+function lnkShow(msg){$('lnk').style.display='';$('lnkErr').textContent=msg||''}
+$('lnkShow').onclick=()=>{lnkShow();$('lnkIn').focus()};
+$('lnkGo').onclick=()=>{const v=$('lnkIn').value.trim(),r=(v.match(/[?&]r=([0-9a-f]{32})/)||[])[1],t=(v.match(/[?&]t=([0-9a-f]{16,})/)||[])[1];
+  if(!r||!t){$('lnkErr').textContent='Kein gültiger Link (r= und t= fehlen).';return}
+  try{localStorage.setItem('fern_link',JSON.stringify({r,t,d:Date.now()}))}catch(e){}location.replace(location.pathname+'?r='+r+'&t='+t)};
+if(!room||!token){$('choose').style.display='none';lnkShow()}
+if(!(navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches))&&/iPhone|iPod/.test(navigator.userAgent))$('appHint').style.display='';
+let wsOpened=false;
+// ===== N2 (r9g): Aufträge – Partnerliste erstellen (auch ohne Raum), speichern, als Code schicken =====
+const AUFKD={schnell:[180,300],geniesser:[480,720],grob:[300,480],unsicher:[180,360],stamm:[480,600],ausdauer:[720,900],bestueckt:[360,600],kontrolleur:[480,720],tief:[360,540],rammler:[360,480],prostata:[360,480],entspannt:[300,600],betrunken:[240,480],romantiker:[360,600],vip:[900,1200],doppel:[480,840],jga:[480,840]};   // Sekunden je Partner bei Ausdauer x1 (wie im Generator)
+const AUFPOS={"g": {"b": "Boden / Kissen", "d": "Doggy auf der Unterlage", "k": "Küchenzeile", "s": "Stuhl", "t": "Stehend frei"}, "p": [["b", ["Rückenlage + Kissen, Beine hoch, Becken mittel (weiches Kissen)", "Rückenlage + Kissen, Beine hoch, Becken hoch (festes Kissen)"]], ["b", ["Rückenlage + Kissen, Kniekehlen mit den Händen gehalten, Becken mittel (weiches Kissen)", "Rückenlage + Kissen, Kniekehlen mit den Händen gehalten, Becken hoch (festes Kissen)"]], ["b", ["Rückenlage + Kissen, Beine weit gespreizt, Becken mittel (weiches Kissen)", "Rückenlage + Kissen, Beine weit gespreizt, Becken hoch (festes Kissen)"]], ["b", ["Rückenlage + Kissen, Beine zusammen angezogen (eng)"]], ["b", ["Mating Press (Tiefe ≤12, Hub kurz)"]], ["b", ["Seitlage, Knie zur Brust"]], ["b", ["Löffelchen (Seitlage, oberes Bein angewinkelt)"]], ["b", ["Seitlage, oberes Bein hochgehalten"]], ["b", ["Prone, Kissen unter Becken, Beine breit", "Prone, Kissen unter Becken, Beine geschlossen"]], ["d", ["Vierfüßler, Knie breit", "Vierfüßler, Knie zusammen"]], ["d", ["Doggy, Hohlkreuz, Kopf hoch, Knie breit", "Doggy, Hohlkreuz, Kopf hoch, Knie zusammen"]], ["d", ["Kniend, Oberkörper aufliegend, Knie breit", "Kniend, Oberkörper aufliegend, Knie zusammen"]], ["d", ["Face down, Schultern am Boden, Arme flach neben den Knien, Knie breit", "Face down, Schultern am Boden, Arme flach neben den Knien, Knie zusammen"]], ["d", ["Knie-Brust, Knie breit", "Knie-Brust, Knie zusammen"]], ["k", ["Küchenzeile: Oberkörper aufgelegt, Beine breit"]], ["k", ["Küchenzeile: Oberkörper aufgelegt, Beine zusammen"]], ["k", ["Küchenzeile: stehend gebeugt, Hände abgestützt, Beine breit", "Küchenzeile: stehend gebeugt, Hände abgestützt, Beine zusammen"]], ["s", ["Verkehrt auf dem Stuhl, Po über der Sitzkante"]], ["t", ["Stehend, leicht vorgebeugt, Hände an der Wand, Beine breit", "Stehend, leicht vorgebeugt, Hände an der Wand, Beine zusammen"]], ["d", ["Vierfüßler, Oberkörper auf dem Hocker abgelegt, Knie breit", "Vierfüßler, Oberkörper auf dem Hocker abgelegt, Knie zusammen"]], ["d", ["Frosch kniend: Knie weit auseinander, Po tief, Oberkörper flach"]], ["k", ["Küchenzeile: kniend aufrecht, Hände an der Küchenzeile, Knie breit", "Küchenzeile: kniend aufrecht, Hände an der Küchenzeile, Knie zusammen"]]]};   // r9k: alle Stellungen des Generators (ohne „aus“), bei Aenderung im Generator hier mitpflegen
+const AUFD={types:Object.entries({schnell:'Der Schnelle',geniesser:'Der Genießer',grob:'Der Stürmische',unsicher:'Der Unsichere',stamm:'Der Vertraute',ausdauer:'Der Ausdauernde',bestueckt:'Der gut Bestückte',kontrolleur:'Der Kontrolleur',tief:'Der Tiefgänger',rammler:'Der Rammler',prostata:'Der Prostata-Kenner',entspannt:'Der Entspannte (Cowgirl)',betrunken:'Der Betrunkene',romantiker:'Der Romantiker',vip:'Der VIP',doppel:'Doppelpack (zwei hintereinander)',jga:'Junggesellenabschied (3–4 Männer, Bräutigam zuletzt)'}).map(([k,n])=>[k,n]),fins:{auto:'je nach Partner (Doppelpack)',ride:'Reiten bis zum Ende',tief:'Tief und fest (Pounding)',tiefdrin:'Tief rein und drin bleiben',schnell:'Schnell und kurz',langsam:'Langsam und tief',hart:'Hart bis zum Ende',zucken:'Zucken, dann still',abbruch:'Er darf nicht kommen'},kfs:[[.6,'Quickie ×0,6'],[1,'realistisch'],[1.4,'Porno ×1,4'],[2,'Marathon ×2']],posL:[]};
+function aufLists(k){if(!k||!k.types)return;try{localStorage.setItem('fern_kqlists',JSON.stringify({types:k.types.map(t=>[t[0],t[1],t[2]]),fins:k.fins,kfs:k.kfs,posL:k.posL||[]}))}catch(e){}}
+function aufLst(){return AUFD}   // r9k: Aufträge immer mit allen Typen/Finishes/Stellungen – unabhängig von den Einstellungen deines Gegenübers
+function aufAll(){try{return JSON.parse(localStorage.getItem('fern_auftraege')||'[]')||[]}catch(e){return[]}}
+function aufSave(L){try{localStorage.setItem('fern_auftraege',JSON.stringify(L.slice(-30)))}catch(e){}aufRender()}
+function aufCode(a){const o={v:1,n:a.n,f:a.f||myName||'',h:a.h||0,d:Date.now(),k:a.k.map(x=>[x.tp,x.kf||0,x.pos||'',x.fin||'',x.nm||''])};
+  const u=new TextEncoder().encode(JSON.stringify(o));let b='';u.forEach(c=>b+=String.fromCharCode(c));return 'A1.'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+let AUFED=null;
+function aufRender(){const L=aufAll(),box=$('aufL');
+  box.innerHTML=!L.length?'<span class="mut">Noch keine Aufträge.</span>':L.map((a,i)=>'<div style="border-top:1px solid #333;padding:5px 0"><b>'+kqE(a.n)+'</b> · '+a.k.length+' Partner · '+(()=>{const d=a.k.map(x=>aufDur(x.tp,x.kf)).filter(Boolean);return aufMin([d.reduce((s,x)=>s+x[0],0)+a.k.length,d.reduce((s,x)=>s+x[1],0)+a.k.length])})()+(a.h?' · Härte '+a.h:'')+
+    '<br><button class="sec" data-e="'+i+'" style="padding:6px 10px">Bearbeiten</button><button data-s="'+i+'" style="padding:6px 10px">Code schicken</button>'+(ws&&ws.readyState===1&&role==='partner'?'<button data-r="'+i+'" style="padding:6px 10px;background:var(--grn)">Direkt senden</button>':'')+'<button class="sec" data-x="'+i+'" style="padding:6px 10px">✕</button></div>').join('');
+  box.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>aufEdit(+b.dataset.e));
+  box.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{if(confirm('Auftrag „'+L[+b.dataset.x].n+'“ löschen?')){L.splice(+b.dataset.x,1);aufSave(L)}});
+  box.querySelectorAll('[data-s]').forEach(b=>b.onclick=async()=>{const a=L[+b.dataset.s],c=aufCode(a),t='Auftrag „'+a.n+'“ ('+a.k.length+' Partner). Im Generator unter „Aufträge“ einfügen:\n'+c;
+    try{if(navigator.share){await navigator.share({text:t});$('aufMsg').textContent='Geteilt.';return}}catch(e){if(e&&e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(t);$('aufMsg').textContent='Code kopiert – per Nachricht schicken.'}catch(e){prompt('Code kopieren:',c)}});
+  box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{wsSend({t:'auftrag',code:aufCode(L[+b.dataset.r])});$('aufMsg').textContent='Gesendet …'})}
+function aufEdit(i){const L=aufAll();AUFED=i>=0?JSON.parse(JSON.stringify(L[i])):{n:'Auftrag '+(L.length+1),h:0,k:[]};AUFED.i=i;aufEdR()}
+// r9j: Dauer je Partner (Ausdauer multipliziert) und gesamt – zur Planung
+function aufPosHtml(sel){const G={};AUFPOS.p.forEach(x=>{(G[x[0]]=G[x[0]]||[]).push(...x[1])});return '<option value="">Stellung: Generator plant</option>'+Object.keys(G).map(g=>'<optgroup label="'+kqE(AUFPOS.g[g]||g)+'">'+G[g].map(n=>'<option value="'+kqE(n)+'"'+(n===sel?' selected':'')+'>'+kqE(n)+'</option>').join('')+'</optgroup>').join('')}
+function aufMin(m){return m?(m[0]===m[1]?'≈ '+m[0]+' min':'≈ '+m[0]+'–'+m[1]+' min'):''}   // eigene Kopie (kqMin ist beim Laden noch nicht da)
+function aufDur(tp,kf){const t=(aufLst().types||[]).find(x=>x[0]===tp);let m=t&&t[2]?t[2]:null;if(!m&&AUFKD[tp])m=[Math.round(AUFKD[tp][0]/60),Math.round(AUFKD[tp][1]/60)];if(!m)return null;const f=+kf||1;return [Math.round(m[0]*f),Math.round(m[1]*f)]}
+function aufEdR(){const E=$('aufE'),a=AUFED,K=aufLst();if(!a){E.style.display='none';return}E.style.display='';
+  const durs=a.k.map(x=>aufDur(x.tp,x.kf)),lo=durs.reduce((s,d)=>s+(d?d[0]:0),0),hi=durs.reduce((s,d)=>s+(d?d[1]:0),0);
+  const fins=Object.entries(K.fins).filter(x=>x[0]!=='auto'&&x[0]!=='ride');
+  E.innerHTML='<div style="border:1px solid #444;border-radius:8px;padding:8px;margin:6px 0"><input type="text" id="aeN" maxlength="40" value="'+kqE(a.n)+'" placeholder="Name des Auftrags" style="width:100%;margin-bottom:4px">'+
+   'Härte <select id="aeH">'+kqOpt([[0,'wie dein Gegenüber'],[1,'1 sanft'],[2,'2'],[3,'3 normal'],[4,'4'],[5,'5 sehr hart']],a.h||0)+'</select>'+
+   a.k.map((x,j)=>'<div style="border-top:1px solid #333;padding:4px 0"><b>'+(j+1)+'.</b> <span class="mut">'+aufMin(durs[j])+'</span> <select data-j="'+j+'" data-f="tp">'+kqOpt(K.types.map(t=>[t[0],t[1]+(aufDur(t[0],1)?' ('+aufMin(aufDur(t[0],1))+')':'')]),x.tp)+'</select><select data-j="'+j+'" data-f="kf">'+kqOpt(K.kfs.map(y=>[y[0],'Ausdauer: '+y[1]]),x.kf||1)+'</select>'+
+     (x.tp==='entspannt'?'':'<select data-j="'+j+'" data-f="pos">'+aufPosHtml(x.pos||'')+'</select><select data-j="'+j+'" data-f="fin">'+kqOpt([['','Finish: passend']].concat(fins.map(y=>[y[0],'Finish: '+y[1]])),x.fin||'')+'</select>')+
+     '<input type="text" data-j="'+j+'" data-f="nm" maxlength="20" value="'+kqE(x.nm||'')+'" placeholder="Name (optional)" style="width:140px">'+
+     '<button class="sec" data-m="'+j+'" data-d="-1">↑</button><button class="sec" data-m="'+j+'" data-d="1">↓</button><button class="sec" data-del="'+j+'">✕</button></div>').join('')+
+   (a.k.length?'<div style="margin-top:6px"><b>Gesamt '+aufMin([lo,hi])+'</b> <span class="mut">+ ca. '+a.k.length+' min für Wechsel/Umbau</span></div>':'')+
+   '<div style="margin-top:6px"><button class="sec" id="aeAdd">+ Partner</button><button id="aeOk" style="background:var(--grn)">Speichern</button><button class="sec" id="aeX">Abbrechen</button></div>'+
+   '<div class="mut" style="font-size:13px">Reihenfolge bleibt so. Dein Gegenüber sieht die Liste nicht, nur den jeweiligen Partner. Im Auftrag ist alles erlaubt (auch Partner/Stellungen, die er sonst ausgeschaltet hat); seine Grenzen (Tempo, Tiefe, Hub) und Toys gelten immer.</div></div>';
+  E.querySelectorAll('[data-f]').forEach(x=>x.onchange=x.oninput=()=>{const c=a.k[+x.dataset.j];c[x.dataset.f]=x.dataset.f==='kf'?+x.value:x.value;if((x.dataset.f==='tp'||x.dataset.f==='kf')&&x.tagName==='SELECT')aufEdR()});
+  E.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const j=+b.dataset.m,t=j+(+b.dataset.d);if(t<0||t>=a.k.length)return;[a.k[j],a.k[t]]=[a.k[t],a.k[j]];aufEdR()});
+  E.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{a.k.splice(+b.dataset.del,1);aufEdR()});
+  $('aeN').oninput=()=>{a.n=$('aeN').value};$('aeH').onchange=()=>{a.h=+$('aeH').value};
+  $('aeAdd').onclick=()=>{if(a.k.length>=20)return;a.k.push({tp:(K.types[0]||[''])[0],kf:1,pos:'',fin:'',nm:''});aufEdR()};
+  $('aeX').onclick=()=>{AUFED=null;aufEdR()};
+  $('aeOk').onclick=()=>{if(!a.k.length){alert('Mindestens ein Partner.');return}const L=aufAll(),o={n:(a.n||'Auftrag').trim().slice(0,40),h:a.h||0,k:a.k};if(a.i>=0)L[a.i]=o;else L.push(o);AUFED=null;aufEdR();aufSave(L);$('aufMsg').textContent='Gespeichert.'}}
+$('aufNew').onclick=()=>aufEdit(-1);
+$('berCp').onclick=()=>{try{navigator.clipboard.writeText($('berT').textContent);$('berCp').textContent='Kopiert ✓'}catch(e){}};
+function aufShow(on){$('aufC').style.display=on?'':'none';if(on)aufRender()}
+if(!room||!token)aufShow(true);   // ohne Raum: Aufträge trotzdem erstellen
+
+let ws=null,ping=null,allowed=false,run=false,role=null,retry=null,lastSend=0,sendT=null,dirty=false;
+function pill(id,txt,cls){const e=$(id);e.textContent=txt;e.className='pill '+(cls||'')}
+const fmtCm=v=>(+v).toFixed(2).replace(/0$/,'').replace(/\.$/,'').replace('.',',')+' cm';
+function labels(){$('vB').textContent=$('bpm').value+' BPM';$('vD').textContent=fmtCm($('depth').value);$('vH').textContent=fmtCm($('stroke').value);$('vX').textContent=$('sensation').value}
+function wsSend(o){if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}
+function intent(extra){lastSend=Date.now();dirty=false;
+  wsSend(Object.assign({t:'intent',mode:'direkt',bpm:+$('bpm').value,depth:+$('depth').value,stroke:+$('stroke').value,sensation:+$('sensation').value,pattern:+$('pattern').value,run},extra||{}))}
+// hoechstens 5x/s, letzter Wert kommt immer an
+function intentSoon(){labels();dirty=true;clearTimeout(sendT);const w=Math.max(0,200-(Date.now()-lastSend));sendT=setTimeout(()=>{if(dirty)intent()},w)}
+['bpm','depth','stroke','sensation','pattern'].forEach(id=>$(id).addEventListener('input',intentSoon));
+['bpm','depth','stroke','sensation'].forEach(id=>$(id).addEventListener('change',()=>{labels();intent()}));
+// +/- Knoepfe (Tempo lang druecken = 5)
+document.querySelectorAll('[data-k]').forEach(b=>{let t=null,long=false;
+  const step=m=>{const e=$(b.dataset.k);const d=+b.dataset.d*m;e.value=Math.min(+e.max,Math.max(+e.min,+e.value+d));intentSoon()};
+  b.addEventListener('pointerdown',()=>{long=false;if(b.dataset.k==='bpm')t=setTimeout(()=>{long=true;step(5)},500)});
+  b.addEventListener('pointerup',()=>{clearTimeout(t);if(!long)step(1)});
+  b.addEventListener('pointerleave',()=>clearTimeout(t))});
+$('bStart').onclick=()=>{run=true;intent()};
+$('bPause').onclick=()=>{run=false;intent()};
+$('bRaus').onclick=()=>wsSend({t:'intent',act:'raus'});
+// r8l (27.11.): STOPP -> angehalten; darueber Weiter (erst nach 2 s) und Abbruch (raus + Session endet). Pause-Knoepfe entfallen.
+const STP={held:false,t0:0,ab:false,hold:false};
+function stpSet(h){if(h&&!STP.held)STP.t0=Date.now();if(!h){STP.ab=false}STP.held=h;stpUi()}
+function stpUi(){document.body.classList.toggle('held',STP.held&&role==='partner');$('stop').textContent=STP.held?(FS.on?'⏸ Angehalten':'⏸ Angehalten – STOPP'):'STOPP';
+  const w=$('sWeiter'),wait=2000-(Date.now()-STP.t0);
+  w.disabled=STP.ab||STP.hold||wait>0;w.textContent=STP.ab?'Abbruch läuft …':STP.hold?'Pause an der M5':wait>0?'▶ Weiter ('+Math.ceil(wait/1000)+')':'▶ Weiter';
+  $('sAbbr').disabled=STP.ab;if(typeof fsBar==='function'&&FS.on&&!FS.panel)fsBar()}
+setInterval(()=>{if(STP.held&&Date.now()-STP.t0<3000)stpUi()},250);
+$('stop').onclick=()=>{run=false;intent({stop:true});stpSet(true)};
+$('pVer').onclick=()=>{const d=$('vDg');d.style.display=d.style.display==='none'?'':'none'};   // r8m: Diagnose nur bei Bedarf
+$('sWeiter').onclick=()=>{if($('sWeiter').disabled)return;if(curMode==='direkt'){run=true;intent()}else wsSend({t:'intent',mode:'mitspielen',act:'weiter'});STP.t0=Date.now();stpSet(false)};
+$('sAbbr').onclick=()=>{wsSend({t:'intent',act:'abbruch'});STP.ab=true;stpUi()};
+function stpState(m){if(m.abort===2){STP.ab=false;STP.hold=false;stpSet(false);return}
+  if(m.abort){STP.ab=true;if(!STP.held)stpSet(true);else stpUi();return}
+  if(m.mode==='mitspielen'&&m.phase!==undefined){STP.hold=!!m.hold;stpSet(!!m.paused&&!m.gate)}
+  else if(m.mode==='direkt'){STP.hold=!!m.hold;if(m.on&&STP.held)stpSet(false);else stpUi()}
+  else if(m.mode==='aus'){STP.hold=false;stpSet(false)}}
+function feed(txt){const f=$('feed');if(f.dataset.e!=='1'){f.textContent='';f.dataset.e='1'}const d=document.createElement('div');d.textContent=new Date().toTimeString().slice(0,5)+'  '+txt;f.prepend(d)}
+let rLast=0;document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{const n=Date.now();if(n-rLast<1000)return;rLast=n;wsSend({t:'react',r:b.dataset.r})});   // 27.11.: Reaktion in den Chat (Worker: max. 1/s)
+function who(m){if(m.role==='host')return 'Gegenüber';if(m.role==='partner')return m.nm||'Mitspieler';return m.nm?m.nm+' (Z'+(m.no||'?')+')':'Zuschauer '+(m.no||'')}
+let chR=null;   // 27.11.: gleiche Reaktion vom gleichen Absender direkt hintereinander -> "🔥 ×3"
+function chatAdd(m){const c=$('chat');if(c.dataset.e!=='1'){c.textContent='';c.dataset.e='1'}
+  if(m.r&&chR&&chR.from===m.from&&chR.txt===m.txt&&c.lastChild===chR.el){chR.n++;chR.el.textContent=chR.head+' ×'+chR.n;return}
+  const d=document.createElement('div'),head=new Date().toTimeString().slice(0,5)+'  '+who(m)+(m.mine?' (du)':'')+': '+m.txt;
+  d.textContent=head;c.appendChild(d);c.scrollTop=c.scrollHeight;chR=m.r?{from:m.from,txt:m.txt,el:d,head,n:1}:null}
+let myId='';
+$('bChat').onclick=()=>{const t=$('chatIn').value.trim();if(!t)return;wsSend({t:'chat',txt:t});$('chatIn').value=''};
+$('chatIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('bChat').click()});
+const OFF={offP:0,offD:0,offH:0},OLIM={offP:30,offD:5,offH:5};
+function offLab(){$('vOP').textContent=(OFF.offP>0?'+':OFF.offP<0?'':'±')+OFF.offP+' %';$('vOD').textContent=(OFF.offD>0?'+':OFF.offD<0?'':'±')+fmtCm(OFF.offD).replace(' cm','')+' cm';$('vOH').textContent=(OFF.offH>0?'+':OFF.offH<0?'':'±')+fmtCm(OFF.offH).replace(' cm','')+' cm'}
+let offT=null;function offSend(){clearTimeout(offT);offT=setTimeout(()=>wsSend(Object.assign({t:'intent',mode:'mitspielen'},OFF)),200)}
+let offDrag=0;const OID={offP:'oP',offD:'oD',offH:'oH'};
+// Doppeltippen = 0
+document.querySelectorAll('input[data-o]').forEach(r=>{let lt=0;const z=()=>{r.value=0;OFF[r.dataset.o]=0;offDrag=Date.now();offLab();offSend()};
+  r.addEventListener('dblclick',z);r.addEventListener('touchend',()=>{const n=Date.now();if(n-lt<350)z();lt=n})});
+// wirksamer Bereich farbig, Rest grau
+function band(id,lo,hi,min,max){const e=$(id),a=(lo-min)/(max-min)*100,b=(hi-min)/(max-min)*100;e.style.background='linear-gradient(to right,#333 0%,#333 '+a+'%,#3a7bd5 '+a+'%,#3a7bd5 '+b+'%,#333 '+b+'%,#333 100%)'}
+document.querySelectorAll('input[data-o]').forEach(r=>{r.addEventListener('input',()=>{offDrag=Date.now();OFF[r.dataset.o]=+r.value;offLab();offSend()});
+  r.addEventListener('change',()=>{offDrag=Date.now();OFF[r.dataset.o]=+r.value;offLab();offSend()})});
+const act=a=>()=>wsSend({t:'intent',mode:'mitspielen',act:a});
+$('mHarder').onclick=act('harder');$('mSofter').onclick=act('softer');$('mKante').onclick=act('kante');$('mExt').onclick=act('ext');
+$('mNext').onclick=act('next');$('mForm').onclick=act('form');$('mPause').onclick=act('pause');$('mFin').onclick=()=>{if(confirm('Session jetzt mit dem Finale beenden?'))wsSend({t:'intent',mode:'mitspielen',act:'fin'})};
+$('mReset').onclick=()=>{OFF.offP=OFF.offD=OFF.offH=0;['oP','oD','oH'].forEach(i=>$(i).value=0);offDrag=Date.now();offLab();wsSend({t:'intent',mode:'mitspielen',act:'reset'})};
+$('pos').onchange=()=>{if($('pos').value)wsSend({t:'intent',mode:'direkt',pos:$('pos').value})};
+
+// R1b: Einstellungen (Generator im Partner-Modus im iframe), E-Code senden/kopieren/laden
+let PCFG=null;
+function psW(){const f=$('psF');return f&&f.contentWindow&&f.contentWindow.pmApply?f.contentWindow:null}
+function psAllowTxt(P){if(!P)return 'Warte auf dein Gegenüber …';if(!P.allow)return 'Dein Gegenüber erlaubt gerade keine Einstellungen.';
+  return 'Erlaubt: Härte bis '+P.maxH+' · Dauer bis '+P.maxDur+' min'+(P.endl?' · endlos':'')+(P.bur?' · Burst':'')+(P.ext?' · Extrem':'')+(P.rhide?' · Überraschung':'')+(P.kund?' · Partner-Abend':'')+(P.run?' · Session läuft gerade (danach senden)':'')}
+function onPcfg(m){PCFG=m;$('psAllow').textContent=psAllowTxt(m);$('psSend').disabled=!m.allow;const w=psW();if(w)w.pmApply(m)}
+$('psOpen').onclick=()=>{$('psOv').style.display='flex';const f=$('psF');if(!f.src){f.onload=()=>{const w=psW();if(w&&PCFG)w.pmApply(PCFG)};f.src='/index.html?pm=1'}};
+$('psClose').onclick=()=>{$('psOv').style.display='none'};
+$('psSend').onclick=()=>{const w=psW();if(!w){$('psMsg').textContent='Lädt noch …';return}if(!PCFG||!PCFG.allow){$('psMsg').textContent='Dein Gegenüber erlaubt gerade keine Einstellungen.';return}
+  const code=w.pmExport();wsSend({t:'ecode',code,name:w.pmName()});$('psMsg').textContent='Gesendet: '+code;$('psCode').value=code};
+$('psCopy').onclick=()=>{const w=psW();if(!w)return;const code=w.pmExport();$('psCode').value=code;try{navigator.clipboard.writeText(code)}catch(e){}$('psMsg').textContent='Kopiert: '+code};
+$('psSame').onclick=()=>{const w=psW();if(!w)return;const r=w.pmSame();$('psMsg').textContent=r||'Auf den Stand deines Gegenübers gesetzt.'};
+$('psLoad').onclick=()=>{const w=psW();if(!w)return;const r=w.pmImport($('psCode').value);$('psMsg').textContent=r||'Geladen.'};
+function onPres(m){const t='Gegenüber: '+m.st+(m.notes&&m.notes.length?' ('+m.notes.join('; ')+')':'');$('psSt').textContent=t;$('psMsg').textContent=t}
+// R3: Kamera-Bild (WebRTC, Kamera bietet an, wir antworten). Mitspieler: Mikro selbst an/aus, Ton an/aus.
+const ICE=[{urls:'stun:stun.cloudflare.com:3478'}];
+const CV={mic:null,muted:false,micOn:false,aS:null};
+const VDG=[];function vdg(t){VDG.unshift(new Date().toTimeString().slice(0,8)+' '+t);VDG.length=Math.min(VDG.length,10);$('vDg').textContent='Diagnose (Kamera/Ton):\n'+VDG.join('\n')}
+function vUi(){const L=camLive(),on=L.length>0,inRoom=PEERS.filter(p=>p.role==='camera').length;
+  pill('pCam','Kamera: '+(on?(L.length>1?L.length+' Bilder':'Bild da'):inRoom?'im Raum':'keine'),on?'ok':'');$('vWrap').style.display=on?'':'none';$('video').style.display=on?'none':'';$('vBtn').style.display=on||Object.keys(CAMS).length||Object.keys(AM).length?'':'none';
+  $('bMute').textContent=CV.muted?'Ton aus':'Ton an';$('bMute').style.background=CV.muted?'var(--red)':'var(--grn)';
+  $('bMic').textContent=CV.micOn?'Mikro an':'Mikro aus';$('bMic').style.background=CV.micOn?'var(--grn)':'var(--red)';
+  const bad=Object.values(CAMS).find(c=>c.pc&&c.pc.connectionState!=='connected');
+  $('vSt').textContent=bad&&!on?({connecting:'verbinde …',new:'verbinde …',failed:'Verbindung klappt nicht (Netz) – neuer Versuch …',disconnected:'unterbrochen …'}[bad.pc.connectionState]||''):''}
+// ===== N24 (r9): mehrere Kameras – großes Bild + Bild-im-Bild, jeder wählt selbst, Mitspieler kann „Regie“ (alle Zuschauer umschalten) =====
+const CAMS={};const VS={big:0,pip:0,pipOn:true};
+function camN(id){const p=PEERS.find(x=>x.id===id);return (p&&p.no)||0}
+function camLive(){return Object.entries(CAMS).filter(([id,c])=>c.pc&&c.pc.connectionState==='connected'&&c.ms.getVideoTracks().length).map(([id,c])=>({id,n:c.n,c})).sort((a,b)=>a.n-b.n)}
+function camByN(n){return camLive().find(x=>x.n===n)}
+function vShow(){const L=camLive(),ns=L.map(x=>x.n);if(!ns.includes(VS.big))VS.big=ns[0]||0;if(!ns.includes(VS.pip)||VS.pip===VS.big)VS.pip=ns.find(x=>x!==VS.big)||0;
+  const b=camByN(VS.big),p=VS.pipOn?camByN(VS.pip):null,v=$('vid'),v2=$('vid2');
+  if(b){if(v.srcObject!==b.c.ms){v.srcObject=b.c.ms;v.play().catch(()=>{})}}else v.srcObject=null;
+  if(p){if(v2.srcObject!==p.c.ms){v2.srcObject=p.c.ms;v2.play().catch(()=>{})}v2.style.display=''}else{v2.srcObject=null;v2.style.display='none'}
+  $('vLab').textContent=b&&L.length>1?'K'+b.n:'';
+  for(const [id,c] of Object.entries(CAMS)){const w=c.n===VS.big?'big':(!!p&&c.n===VS.pip)?'small':'off';if(c.want!==w&&c.pc&&c.pc.connectionState==='connected'){c.want=w;wsSend({t:'sig',to:id,data:{type:'want',on:w!=='off',small:w==='small'}})}}   // Kamera sendet nur, was angesehen wird; klein = niedrige Aufloesung (r9i)
+  vSelUi();vUi()}
+setInterval(()=>{for(const [id,c] of Object.entries(CAMS))if(c.want&&c.pc&&c.pc.connectionState==='connected')wsSend({t:'sig',to:id,data:{type:'want',on:c.want!=='off',small:c.want==='small'}})},4000);   // r9i: Stand regelmaessig erneuern (Nachrichten koennen beim Aufbau gedrosselt werden)
+function vSelUi(){const L=camLive(),box=$('vSel');if(L.length<2){box.style.display='none';box.dataset.k='';return}box.style.display='';
+  const k=JSON.stringify([L.map(x=>x.n),VS.big,VS.pip,VS.pipOn,role]);if(box.dataset.k===k)return;box.dataset.k=k;
+  box.innerHTML='<span class="mut">Bild:</span> '+L.map(x=>'<button class="'+(x.n===VS.big?'':'sec')+'" data-n="'+x.n+'" style="padding:6px 12px">K'+x.n+'</button>').join('')+
+    ' <span class="mut">Klein:</span> <select id="selPip" style="font-size:15px;padding:5px;background:#000;color:#fff;border-radius:6px"><option value="0">aus</option>'+L.filter(x=>x.n!==VS.big).map(x=>'<option value="'+x.n+'"'+(VS.pipOn&&x.n===VS.pip?' selected':'')+'>K'+x.n+'</option>').join('')+'</select>'+(role==='partner'?'<button class="sec" id="bRegie" style="padding:6px 10px">Regie: Zuschauer auf K'+VS.big+'</button>':'');
+  box.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>vBig(+b.dataset.n));
+  $('selPip').onchange=e=>{const v=+e.target.value;if(!v)VS.pipOn=false;else{VS.pipOn=true;VS.pip=v}vShow()};if($('bRegie'))$('bRegie').onclick=()=>{wsSend({t:'regie',n:VS.big});$('vSt').textContent='Zuschauer sehen jetzt K'+VS.big}}
+// r9a: „Klein:“ – jeder wählt selbst, was im Bild-im-Bild zu sehen ist (oder aus)
+function vKick(){setTimeout(()=>{for(const id of ['vid','vid2']){const v=$(id);if(v&&v.srcObject)v.play().catch(()=>{})}},50)}   // r9e: iOS zeigt nach Layout-Wechsel sonst manchmal schwarz
+function vBig(n){if(n===VS.big)return;if(n===VS.pip)VS.pip=VS.big;VS.big=n;vShow()}
+// r9h: kleines Bild ziehen -> rastet in der naechsten Ecke ein (gemerkt je Geraet); kurzer Tipp = tauschen
+const PIP={c:(()=>{try{return localStorage.getItem('fern_pip')||'tr'}catch(e){return 'tr'}})(),d:null};
+function pipPos(){const v=$('vid2');v.style.top=v.style.bottom=v.style.left=v.style.right='';v.style.transform='';
+  const m='8px';if(PIP.c[0]==='t')v.style.top=FS.on?'48px':m;else v.style.bottom=FS.on?'64px':m;if(PIP.c[1]==='r')v.style.right=m;else v.style.left=m}
+$('vid2').addEventListener('pointerdown',e=>{e.stopPropagation();PIP.d={x:e.clientX,y:e.clientY,mv:false};try{$('vid2').setPointerCapture(e.pointerId)}catch(x){}});
+$('vid2').addEventListener('pointermove',e=>{const d=PIP.d;if(!d)return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(!d.mv&&Math.hypot(dx,dy)<8)return;d.mv=true;$('vid2').style.transform='translate('+dx+'px,'+dy+'px)'});
+$('vid2').addEventListener('pointerup',e=>{e.stopPropagation();const d=PIP.d;PIP.d=null;if(!d)return;
+  if(!d.mv){vBig(VS.pip);return}
+  const W=$('vWrap').getBoundingClientRect(),r=$('vid2').getBoundingClientRect(),cx=r.left+r.width/2-W.left,cy=r.top+r.height/2-W.top;
+  PIP.c=(cy<W.height/2?'t':'b')+(cx<W.width/2?'l':'r');try{localStorage.setItem('fern_pip',PIP.c)}catch(x){}pipPos()});
+$('vid2').addEventListener('pointercancel',()=>{PIP.d=null;pipPos()});
+$('vid2').addEventListener('click',e=>e.stopPropagation());
+function waitIce(pc){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})}
+// 25.11.: Sprechrunde (nur Ton) zwischen Gegenüber-iPhone, Mitspieler und Zuschauern. Wer anbietet: Gegenüber -> alle; Mitspieler -> Zuschauer; Zuschauer -> Zuschauer mit größerer Kennung.
+const AM={};let PEERS=[];
+// 25.11.: Lautstaerke je Teilnehmer (0–200 %, Web Audio); Rueckfall ohne Regler
+const AV={ctx:null,ok:null};
+function avP(id){return PEERS.find(x=>x.id===id)||{}}
+function avKey(p){return p.role==='host'?'h':p.role==='partner'?'p:'+(p.nm||''):'w:'+(p.nm||'Z'+(p.no||'?'))}
+function avName(p){return p.role==='host'?'Gegenüber':p.role==='partner'?(p.nm||'Mitspieler'):(p.nm?p.nm+' (Z'+p.no+')':'Zuschauer '+(p.no||'?'))}
+function avVols(){try{return JSON.parse(localStorage.getItem('fern_vol')||'{}')||{}}catch(e){return{}}}
+function avGet(p){const v=avVols()[avKey(p)];return v===undefined?100:+v}
+function avCtx(){if(AV.ok===false)return null;try{if(!AV.ctx){const AC=window.AudioContext||window.webkitAudioContext;AV.ctx=new AC()}if(AV.ctx.state!=='running')AV.ctx.resume().catch(()=>{});return AV.ctx}catch(e){AV.ok=false;return null}}
+function avAttach(c,stream){const ctx=avCtx();if(!ctx)return;try{if(c.src)try{c.src.disconnect()}catch(e){}c.src=ctx.createMediaStreamSource(stream);c.g=ctx.createGain();c.src.connect(c.g);c.g.connect(ctx.destination);AV.ok=true}catch(e){AV.ok=false;c.g=null}}
+function avApply(id){const c=AM[id];if(!c)return;const p=avP(id),on=!CV.muted&&!p.muted;if(c.g){c.g.gain.value=on?avGet(p)/100:0;if(c.aud)c.aud.muted=true}else if(c.aud)c.aud.muted=!on}
+function avRender(){const ids=Object.keys(AM).filter(id=>AM[id].aud),box=$('aVol');if(!box)return;box.style.display=ids.length?'':'none';
+  const html=!ids.length?'':(AV.ok===false?' <span>hier nicht möglich</span>':ids.map(id=>{const p=avP(id);return '<label style="display:flex;align-items:center;gap:6px">'+avName(p).replace(/[<>&]/g,'')+' <input type="range" min="0" max="200" step="10" value="'+avGet(p)+'" data-k="'+avKey(p)+'" style="flex:1"> <span>'+avGet(p)+' %</span></label>'}).join(''));
+  if(box.dataset.k===html)return;box.dataset.k=html;const open=!!(box.firstChild&&box.firstChild.open)||FS.panel==='vol';   // einklappbar, Zustand bleibt
+  box.innerHTML='<details'+(open?' open':'')+'><summary><b>Lautstärke</b></summary>'+html+'</details>';
+  box.querySelectorAll('input').forEach(r=>r.oninput=()=>{const o=avVols();o[r.dataset.k]=+r.value;try{localStorage.setItem('fern_vol',JSON.stringify(o))}catch(e){}r.nextElementSibling.textContent=r.value+' %';for(const id in AM)avApply(id)})}
+['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(AV.ctx&&AV.ctx.state!=='running')AV.ctx.resume().catch(()=>{});for(const id in AM){const a=AM[id].aud;if(a&&a.srcObject&&a.paused)a.play().catch(()=>{})}},true));
+
+function amMe(){return PEERS.find(p=>p.id===myId)||{}}
+function amMuted(){return role==='watcher'&&!!amMe().muted}
+function amTrack(){return CV.mic&&CV.micOn&&!amMuted()?CV.mic.getAudioTracks()[0]:null}
+function amSet(){const t=amTrack();for(const id in AM){const c=AM[id];if(c.aS)c.aS.replaceTrack(t);avApply(id)}avRender();
+  if(CV.aS)CV.aS.replaceTrack(role==='partner'?amTrack():null)}
+function amDrop(id){const c=AM[id];if(!c)return;try{c.pc.close()}catch(e){}if(c.src)try{c.src.disconnect()}catch(e){}if(c.aud){c.aud.srcObject=null;c.aud.remove()}delete AM[id]}
+function amNew(id){amDrop(id);const pc=new RTCPeerConnection({iceServers:ICE}),c={pc,aS:null,aud:null};AM[id]=c;
+  pc.ontrack=e=>{if(!c.aud){c.aud=document.createElement('audio');c.aud.autoplay=true;c.aud.setAttribute('playsinline','');document.body.appendChild(c.aud)}const ms=new MediaStream([e.track]);c.aud.srcObject=ms;avAttach(c,ms);amSet();c.aud.play().catch(()=>{})};
+  pc.onconnectionstatechange=()=>{vUi();vdg('Ton '+who(avP(id))+': '+pc.connectionState);if(pc.connectionState==='failed'&&AM[id]===c)setTimeout(()=>{if(AM[id]===c){if(c.mine)amOffer(id);else wsSend({t:'sig',to:id,data:{ch:'aud',type:'again'}})}},3000)};
+  return c}
+async function amOffer(id){const c=amNew(id);c.mine=true;const tr=c.pc.addTransceiver('audio',{direction:'sendrecv'});c.aS=tr.sender;amSet();
+  await c.pc.setLocalDescription(await c.pc.createOffer());await waitIce(c.pc);if(AM[id]!==c)return;
+  wsSend({t:'sig',to:id,data:{ch:'aud',type:'offer',sdp:c.pc.localDescription.sdp}})}
+async function amSig(m){const d=m.data;
+  if(d.type==='offer'){vdg('Ton-Angebot von '+who(avP(m.from)));const c=amNew(m.from);await c.pc.setRemoteDescription({type:'offer',sdp:d.sdp});const a=c.pc.getTransceivers()[0];if(a){a.direction='sendrecv';c.aS=a.sender}amSet();
+    await c.pc.setLocalDescription(await c.pc.createAnswer());await waitIce(c.pc);wsSend({t:'sig',to:m.from,data:{ch:'aud',type:'answer',sdp:c.pc.localDescription.sdp}});vdg('Ton-Antwort gesendet');vUi()}
+  else if(d.type==='answer'&&AM[m.from]){try{await AM[m.from].pc.setRemoteDescription({type:'answer',sdp:d.sdp})}catch(e){}}
+  else if(d.type==='again'&&AM[m.from]&&AM[m.from].mine)amOffer(m.from)}
+function amTick(){if(!role||!myId)return;const others=PEERS.filter(p=>p.id!==myId&&(p.role==='host'||p.role==='partner'||p.role==='watcher'));
+  for(const id in AM)if(!others.some(p=>p.id===id))amDrop(id);
+  for(const p of others){const iOffer=(role==='partner'&&p.role==='watcher')||(role==='watcher'&&p.role==='watcher'&&myId<p.id);if(iOffer&&!AM[p.id])amOffer(p.id).catch(e=>vdg('FEHLER Ton: '+e.message))}
+  amSet();amUi()}
+setInterval(amTick,2000);
+function amUi(){const me=amMe();$('bMic').style.display=role?'':'none';$('bAudRe').style.display=role?'':'none';$('mutedNote').style.display=amMuted()?'':'none';$('bMic').disabled=amMuted();
+  // Zuschauer-Liste mit stumm/frei (nur Mitspieler)
+  const W=PEERS.filter(p=>p.role==='watcher'),box=$('wMute');if(role!=='partner'||!W.length){box.style.display='none';return}box.style.display='';
+  const k=JSON.stringify(W.map(w=>[w.no,w.nm,w.muted]));if(box.dataset.k===k)return;box.dataset.k=k;
+  box.innerHTML='<b>Zuschauer im Ton</b> '+W.map(w=>'<span style="margin-right:8px">'+(w.nm?w.nm.replace(/[<>&]/g,'')+' (Z'+w.no+')':'Zuschauer '+w.no)+' <button class="sec" data-no="'+w.no+'" data-m="'+(w.muted?0:1)+'" style="padding:6px 10px;background:'+(w.muted?'var(--red)':'var(--grn)')+'">'+(w.muted?'stumm':'spricht')+'</button></span>').join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=()=>wsSend({t:'mute',no:+b.dataset.no,on:b.dataset.m==='1'}))}
+async function onCamSig(m){if(m.data&&m.data.ch==='aud'){amSig(m).catch(e=>vdg('FEHLER Ton: '+e.message));return}
+  if(!m.data||m.data.type!=='offer')return;vdg('Angebot von der Kamera erhalten');try{await camAns(m)}catch(e){vdg('FEHLER: '+(e.name||'')+' '+e.message)}}
+async function camAns(m){const id=m.from,n=camN(id)||(m.data&&m.data.cam)||1;
+  {const o=CAMS[id];if(o)try{o.pc.close()}catch(e){}}
+  const pc=new RTCPeerConnection({iceServers:ICE}),c={pc,n,ms:new MediaStream(),want:undefined};CAMS[id]=c;
+  pc.ontrack=e=>{if(e.track.kind==='audio'){const a=$('camAud');a.srcObject=new MediaStream([e.track]);a.muted=CV.muted;a.play().catch(()=>{CV.muted=true;a.muted=true;vUi()})}
+    else{c.ms.getVideoTracks().forEach(t=>c.ms.removeTrack(t));c.ms.addTrack(e.track);vShow()}};
+  pc.oniceconnectionstatechange=()=>vdg('K'+n+' ICE: '+pc.iceConnectionState);
+  pc.onconnectionstatechange=()=>{vdg('K'+n+': '+pc.connectionState);vShow();if(pc.connectionState==='failed'&&CAMS[id]===c)setTimeout(()=>{if(CAMS[id]===c)wsSend({t:'sig',to:id,data:{type:'again'}})},3000)};
+  await pc.setRemoteDescription({type:'offer',sdp:m.data.sdp});
+  if(role==='partner'&&n===1){const a=pc.getTransceivers().find(t=>t.receiver.track&&t.receiver.track.kind==='audio');if(a){a.direction='sendrecv';CV.aS=a.sender;amSet()}}
+  await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);
+  wsSend({t:'sig',to:id,data:{type:'answer',sdp:pc.localDescription.sdp}});vdg('K'+n+': Antwort gesendet');vShow()}
+$('bMute').onclick=()=>{CV.muted=!CV.muted;$('camAud').muted=CV.muted;amSet();if(!CV.muted)for(const id in AM)if(AM[id].aud)AM[id].aud.play().catch(()=>{});if(!CV.muted)$('camAud').play().catch(()=>{});vUi()};
+$('bFull').onclick=()=>fsEnter();   // r6: eigenes Vollbild mit Overlay
+$('bMic').onclick=async()=>{if(!CV.micOn){try{if(!CV.mic)CV.mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+      CV.micOn=true}catch(e){$('vSt').textContent='Mikro nicht erlaubt'}}
+  else CV.micOn=false;amSet();vUi()};
+function camPeers(m){const cams=(m.list||[]).filter(p=>p.role==='camera'),vis=m.camVis||{1:true};
+  for(const id in CAMS){const p=cams.find(x=>x.id===id);if(!p||(role==='watcher'&&vis[p.no||1]!==true)){try{CAMS[id].pc.close()}catch(e){}delete CAMS[id];vdg('Kamera weg/gesperrt')}else CAMS[id].n=p.no||1}
+  vShow()}
+// ===== r6 (25.11.2026): Vollbild mit Overlay (Statuszeile, Meldungen, Knopfleiste, Regler/Chat als Feld von unten) =====
+const FS={on:false,ph:[],panel:'',hide:false,idle:0,st:null,more:false,moreT:0};
+pipPos();   // r9h: gemerkte Ecke
+function fsEl(){return $('fs')}
+function fsToast(t){if(!FS.on)return;const d=document.createElement('div');d.className='fsT';d.textContent=t;$('fsTo').prepend(d);setTimeout(()=>d.remove(),4000);while($('fsTo').children.length>(FS.panel?2:3))$('fsTo').lastChild.remove()}
+function fsPark(nodes){for(const n of nodes){if(!n)continue;const c=document.createComment('fs');n.parentNode.insertBefore(c,n);FS.ph.push([c,n]);$('fsPanel').appendChild(n)}}
+function fsUnpark(){for(const [c,n] of FS.ph){c.parentNode.insertBefore(n,c);c.remove()}FS.ph=[];$('fsPanel').style.display='none';FS.panel='';$('fs').classList.remove('pan');fsBar();vKick()}
+function fsOpen(which){const same=FS.panel===which;fsUnpark();if(same)return;FS.panel=which;
+  if(which==='regler'){if(curMode==='mitspielen')fsPark([...$('mit').querySelectorAll('.ctl'),$('mNxt'),$('mWait'),$('mReset').parentNode]);else if(curMode==='direkt')fsPark([$('ctl')]);else{FS.panel='';fsToast('Keine Regler in diesem Modus');return}}
+  else if(which==='chat')fsPark([$('chatC')]);
+  else if(which==='kq')fsPark([$('kqC')]);
+  else if(which==='vol'){fsPark([$('aVol')]);const d=$('aVol').querySelector('details');if(d)d.open=true}
+  $('fsPanel').style.display='';$('fs').classList.add('pan');fsBar();vKick()}
+function fsBtn(t,fn,cls){const b=document.createElement('button');b.textContent=t;b.className=cls||'sec';b.onclick=e=>{e.stopPropagation();fn();fsWake()};return b}
+function fsBar(){const b=$('fsBar');b.innerHTML='';const P=role==='partner',click=id=>()=>{const e=$(id);if(e&&!e.disabled)e.click()};
+  const pb=(id,lab)=>fsBtn((FS.panel===id?'▼ ':'▲ ')+lab,()=>fsOpen(id),FS.panel===id?'':'sec');
+  const tonB=()=>{const tb=fsBtn(CV.muted?'Ton aus':'Ton an',()=>{$('bMute').click();fsBar()});tb.style.background=CV.muted?'var(--red)':'var(--grn)';return tb};
+  const micB=()=>{const mb=fsBtn(amMuted()?'stumm':CV.micOn?'Mikro an':'Mikro aus',async()=>{if(!amMuted()){await $('bMic').onclick();fsBar()}});mb.style.background=CV.micOn&&!amMuted()?'var(--grn)':'var(--red)';return mb};
+  if(!P){   // Zuschauer: wie bisher
+    document.querySelectorAll('#rBar button').forEach(r=>b.append(fsBtn(r.textContent,()=>r.click())));
+    if(KQ&&KQ.on)b.append(pb('kq','Partner'));b.append(pb('chat','Chat'));if(Object.keys(AM).length)b.append(pb('vol','Lautstärke'));b.append(tonB(),micB());return}
+  // r8o: Mitspieler – vorne nur das Wichtigste, Rest unter „⋯ mehr“ (klappt nach 5 s oder nach einem Tipp wieder zu)
+  if(FS.more&&Date.now()-(FS.moreT||0)>5000)FS.more=false;
+  if(curMode==='mitspielen'){const h=fsBtn($('mHarder').textContent,click('mHarder'),'');h.style.background='#c0392b';h.disabled=$('mHarder').disabled;
+    const so=fsBtn($('mSofter').textContent,click('mSofter'));so.disabled=$('mSofter').disabled;b.append(h,so,fsBtn('Edge',click('mKante')))}
+  if(curMode==='direkt'&&!STP.held)b.append(fsBtn('Start',click('bStart'),''));
+  b.append(pb('regler','Regler'),pb('chat','Chat'));
+  if(KQ&&KQ.on){const n=(KQ.q||[]).length,w=pb('kq','K: '+n);if(!n)w.style.background='#b9770e';b.append(w)}   // Warteschlange: Anzahl, leer = orange
+  b.append(fsBtn(FS.more?'⋯ weniger':'⋯ mehr',()=>{FS.more=!FS.more;FS.moreT=Date.now();fsBar()},FS.more?'':'sec'));
+  if(!FS.more)return;
+  const r=document.createElement('div');r.style.cssText='flex-basis:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:2px';b.append(r);
+  const add=x=>{const f=x.onclick;x.onclick=e=>{f(e);FS.more=false;fsBar()};r.append(x)};
+  if(curMode==='mitspielen'){const e=fsBtn($('mExt').textContent,click('mExt'));e.disabled=$('mExt').disabled;add(e)}
+  if(Object.keys(AM).length)add(pb('vol','Lautstärke'));
+  add(tonB());add(micB())}
+function fsTop(){if(!FS.on)return;const S=FS.st||{},E=t=>String(t).replace(/[<>&]/g,'');
+  const l1=[$('nB').textContent,'Tiefe '+$('nD').textContent,'Hub '+$('nH').textContent].join(' · ');
+  const hd=S.hart?'Härte '+S.hart+' '+[1,2,3,4,5].map(i=>'<span style="color:'+(i<=S.hart?'#e74c3c':'#777')+'">●</span>').join(''):'';
+  const K=S.kq,kq=K&&K.on?(K.cur?'Partner: '+E(K.cur.lab.replace(/^Partner \d+: /,''))+' noch '+kqT(K.cur.left):'kein Partner')+' · Schlange '+K.q.length+(K.hh?' · Happy Hour':'')+(K.fa?' · Feierabend':''):'';
+  const l2=[E(S.phase||''),S.left?'noch '+E(S.left):'',hd,kq||(S.next?'Danach: '+E(S.next):'')].filter(Boolean).join(' · ');
+  // R2 (spaeter): hier Partner-Warteschlange / „Nächster“ einblenden (S.queue)
+  $('fsTop').innerHTML=E(l1)+(l2?'<br>'+l2:'')}
+function fsWake(){FS.idle=Date.now();$('fs').classList.remove('dim')}
+function fsEnter(){if(FS.on)return;FS.on=true;const f=$('fs');f.style.display='flex';$('fsVid').appendChild($('vWrap'));$('vid').play().catch(()=>{});
+  f.appendChild($('stopX'));f.appendChild($('stop'));   // echtes Vollbild zeigt nur #fs -> STOPP (und Weiter/Abbruch) mit hinein
+  document.body.classList.add('fsOn');fsBar();fsTop();fsWake();try{stpUi()}catch(e){}try{pipPos()}catch(e){}
+  if(f.requestFullscreen&&!/iPhone|iPod/.test(navigator.userAgent))f.requestFullscreen().catch(()=>{})}
+function fsExit(){if(!FS.on)return;FS.on=false;fsUnpark();$('vBox').insertBefore($('vWrap'),$('vSel'));$('vid').play().catch(()=>{});$('fs').style.display='none';document.body.appendChild($('stopX'));document.body.appendChild($('stop'));document.body.classList.remove('fsOn');try{stpUi()}catch(e){}try{pipPos()}catch(e){}
+  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&FS.on)fsExit()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&FS.on)fsExit()});
+$('fsX').onclick=e=>{e.stopPropagation();fsExit()};
+$('fsVid').onclick=()=>{FS.hide=!FS.hide;$('fs').classList.toggle('bare',FS.hide);fsWake()};
+$('fs').addEventListener('touchstart',fsWake,{passive:true});$('fs').addEventListener('mousemove',fsWake);
+setInterval(()=>{if(!FS.on)return;fsTop();if(Date.now()-FS.idle>5000&&!FS.panel)$('fs').classList.add('dim')},500);
+setInterval(()=>{if(FS.on&&!FS.panel)fsBar()},2000);
+setInterval(()=>{if(FS.on&&FS.more&&Date.now()-FS.moreT>5000){FS.more=false;fsBar()}},500);   // r8o: „⋯ mehr“ klappt nach 5 s zu
+{const oc=chatAdd;chatAdd=function(m){oc(m);if(!m.mine&&FS.panel!=='chat')fsToast((m.r?'':'💬 ')+who(m)+': '+(m.txt||''))}}
+{const of=feed;feed=function(t){of(t);fsToast(t)}}
+{const os=onState;onState=function(m){try{stpState(m)}catch(e){}if(m.mode==='mitspielen'&&m.phase===undefined&&m.note)fsToast(m.note);else{FS.st=m;if(m.lock&&!(FS.lk))fsToast('Gegenüber: zu hart – '+Math.ceil(m.lock/60)+' min keine Erhöhung');FS.lk=!!m.lock}return os(m)}}
+{const op=onPres;onPres=function(m){op(m);fsToast('Gegenüber: '+m.st)}}
+
+// ===== R2 Partner-Abend (Partner bestimmt): Schlange, Er soll kommen, Happy Hour, Feierabend =====
+let KQ=null,kqKey='';
+const kqSend=o=>wsSend({t:'intent',mode:'mitspielen',act:'kq',kq:o});
+const kqAct=a=>wsSend({t:'intent',mode:'mitspielen',act:a});
+const kqE=t=>String(t==null?'':t).replace(/[<>&"]/g,'');
+const kqMin=m=>m?(m[0]===m[1]?'≈ '+m[0]+' min':'≈ '+m[0]+'–'+m[1]+' min'):'';
+const kqT=s=>{s=Math.max(0,Math.round(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function kqOpt(list,val){return list.map(o=>'<option value="'+kqE(o[0])+'"'+(String(o[0])===String(val)?' selected':'')+'>'+kqE(o[1])+'</option>').join('')}
+function onKq(k){KQ=k;try{myWState(k);aufLists(k)}catch(e){}const C=$('kqC');if(!k){C.style.display='none';return}C.style.display='';const P=role==='partner';
+  $('kqBtns').style.display=P&&!k.pre?'':'none';$('kqAddBox').style.display=P?'':'none';$('kqWish').style.display=role==='watcher'?'':'none';
+  $('kqSub').textContent=P?(k.pre?'– Schlange schon vor dem Start füllen':'– du bist Türsteher'):'– Schlange (bestimmt der Mitspieler)';
+  const c=k.cur;
+  const S0=FS.st||{},bl=S0.left?' · Block noch '+kqE(S0.left)+(S0.bdur?' von '+kqT(S0.bdur):''):'';
+  $('kqCur').innerHTML=c?('<b>Jetzt: '+kqE(c.lab)+'</b> · Partner noch '+kqT(c.left)+bl+(c.kom?' · <span style="color:#e67e22">kommt gerade</span>':'')+
+    (P&&!c.kom&&c.tp!=='entspannt'?'<br>Finish: <select id="kqCF">'+kqOpt(Object.entries(k.fins).filter(x=>x[0]!=='auto'&&x[0]!=='ride'),c.fin)+'</select>':' · Finish: '+kqE(k.fins[c.fin]||c.fin))):(k.pre?'Session noch nicht gestartet.':'Gerade kein Partner.');
+  if($('kqCF'))$('kqCF').onchange=e=>kqSend({op:'cur',fin:e.target.value});
+  $('kqCome').disabled=!c||c.kom;$('kqStay').disabled=!c||c.kom||(c.more||0)>=3;$('kqStay').textContent='Partner bleibt länger +2 min'+(c&&c.more?' ('+c.more+'/3)':'');
+  $('kqInfo').textContent=[k.hh?'Happy Hour noch '+kqT(k.hh)+' (gleiche Stellung, kurze Pausen)':'',k.fa?'Feierabend: nach dem aktuellen Partner ist Schluss':'',k.away>30&&role!=='partner'?'':''].filter(Boolean).join(' · ');
+  $('kqFA').disabled=!!k.fa;$('kqHH').disabled=k.hh>0;
+  const key=JSON.stringify([k.q,k.types,k.posL,role]);if(key!==kqKey){kqKey=key;
+   if(!$('kqT').options.length||$('kqT').dataset.k!==JSON.stringify(k.types)){$('kqT').dataset.k=JSON.stringify(k.types);$('kqT').innerHTML=kqOpt(k.types.map(t=>[t[0],t[1]+' ('+kqMin(t[2])+')']),'');
+     $('kqWT').innerHTML=kqOpt(k.types.map(t=>[t[0],t[1]]),'');$('kqK').innerHTML=kqOpt(k.kfs.map(x=>[x[0],'Ausdauer: '+x[1]]),k.kf0)}
+   $('kqN').textContent=k.q.length?k.q.length+' wartend':'leer';
+   $('kqList').innerHTML=!k.q.length?'Niemand wartet'+(k.pre?'':' – dein Gegenüber wartet ohne Toy, bis du jemanden einträgst.'):k.q.map((e,i)=>'<div style="border-top:1px solid #333;padding:4px 0"><b>'+(i+1)+'. '+kqE(e.n)+(e.nm?' „'+kqE(e.nm)+'“':'')+'</b> '+kqMin(e.min)+(e.rnd?' (Zufall)':'')+
+     (P?'<br><select data-id="'+e.id+'" data-f="kf">'+kqOpt(k.kfs,e.kf)+'</select>'+(e.tp==='entspannt'?' Cowgirl':'<select data-id="'+e.id+'" data-f="pos">'+kqOpt([['','Stellung: Generator plant']].concat(k.posL.map(x=>[x,x])),e.pos)+'</select>')+
+      (e.tp==='entspannt'?' · Reiten bis zum Ende':'<select data-id="'+e.id+'" data-f="fin">'+kqOpt((e.fin==='auto'?[['auto',k.fins.auto]]:[]).concat(Object.entries(k.fins).filter(x=>x[0]!=='auto'&&x[0]!=='ride').map(x=>[x[0],'Finish: '+x[1]])),e.fin)+'</select>')+
+      '<button class="sec" data-id="'+e.id+'" data-op="up">↑</button><button class="sec" data-id="'+e.id+'" data-op="down">↓</button><button class="sec" data-id="'+e.id+'" data-op="del">✕</button>':
+      '<br><span>'+(e.pos?kqE(e.pos):'Stellung offen')+' · '+kqE(k.fins[e.fin]||'Finish passend')+'</span>')+'</div>').join('');
+   $('kqList').querySelectorAll('select').forEach(x=>x.onchange=()=>{const o={op:'upd',id:+x.dataset.id};o[x.dataset.f]=x.dataset.f==='kf'?+x.value:x.value;kqSend(o)});
+   $('kqList').querySelectorAll('button').forEach(x=>x.onclick=()=>kqSend({op:x.dataset.op,id:+x.dataset.id}))}}
+$('kqAdd').onclick=()=>{kqSend({op:'add',tp:$('kqT').value,kf:+$('kqK').value,nm:$('kqNm').value.trim()});$('kqNm').value=''};
+$('kqRnd').onclick=()=>kqSend({op:'rnd'});
+$('kqCome').onclick=()=>kqAct('kcome');
+$('kqStay').onclick=()=>kqAct('kstay');
+$('kqHH').onclick=()=>kqAct('hh');
+$('kqFA').onclick=()=>{if(confirm('Feierabend? Nach dem aktuellen Partner ist Schluss.'))kqAct('fa')};
+// N3 (r9g): eigene Wünsche mit Status – angekommen / in der Schlange / dran / erledigt
+const MYW=[];
+$('kqWB').onclick=()=>{const o=$('kqWT').selectedOptions[0];if(!o)return;const wid=Date.now().toString(36).slice(-8);MYW.push({wid,txt:o.textContent,st:'gesendet'});
+  wsSend({t:'wish',txt:'Partner-Wunsch: '+o.textContent,tp:o.value,wid});myWUi()};
+function myWUi(){const b=$('myW');if(!b)return;const L={gesendet:'gesendet …',an:'angekommen',kein:'kein Mitspieler da',schlange:'in der Schlange',dran:'ist jetzt dran',fertig:'erledigt'};
+  b.innerHTML=MYW.slice(-5).map(w=>kqE(w.txt)+': <b style="color:'+(w.st==='dran'?'#2e9e5b':w.st==='kein'?'#c0392b':'inherit')+'">'+(L[w.st]||w.st)+'</b>').join('<br>')}
+function myWState(k){if(!k||!MYW.length)return;for(const w of MYW){if(k.cur&&k.cur.wid===w.wid)w.st='dran';else if((k.q||[]).some(e=>e.wid===w.wid))w.st='schlange';else if(w.st==='dran')w.st='fertig'}myWUi()}
+function setMax(id,mx){const e=$(id);if(!(mx>0))return;if(+e.max!==mx){e.max=mx;if(+e.value>mx)e.value=mx;labels()}}
+let curMode='';
+function setMode(mo){if(mo===curMode||role!=='partner')return;curMode=mo;$('ctl').style.display=mo==='direkt'?'':'none';$('mit').style.display=mo==='mitspielen'?'':'none'}
+function onState(m){{const e=$('pBat');if(e&&m.bat!==undefined){if(m.bat>=0){e.style.display='';e.textContent='M5-Akku '+m.bat+' %';e.className='pill'+(m.bat<20?' bad':'')}else e.style.display='none'}}   // 26.11.: M5-Akku
+ if(m.mode==='mitspielen'&&m.phase!==undefined)onKq(m.kq||null);
+  if(m.mode==='mitspielen'&&m.phase===undefined&&m.note){$('info').textContent=m.note;return}
+  if(m.mode)setMode(m.mode);
+  if(m.mode==='mitspielen'){const l=[m.phase+(m.form?' · Form: '+m.form:''),'Block noch '+m.left+' · Session '+(m.sess==='endlos'?'endlos':'noch '+m.sess),'Danach: '+m.next];
+    if(m.lock)l.push('Gegenüber hat „zu hart“ gedrückt – '+Math.ceil(m.lock/60)+' min keine Erhöhung');if(m.gate)l.push('Wechsel – dein Gegenüber drückt Weiter');if(m.paused)l.push('Pause');
+    $('mInfo').textContent=l.join(' · ');$('mExt').textContent=m.ext10?'+10 s':'+60 s';$('mExt').disabled=!m.canExt;$('mNext').disabled=!m.canNext;$('mForm').disabled=!m.canForm;$('mFin').style.display=m.fin?'':'none';
+    const H=m.hart||0;$('mHart').innerHTML=H?'<b>Härte '+H+'</b> '+[1,2,3,4,5].map(i=>'<span style="color:'+(i<=H?'#c0392b':'#bbb')+'">●</span>').join('')+' <span class="mut" style="font-size:13px">(Start '+m.hart0+')</span>':'';
+    $('mHarder').disabled=!!m.lock||m.cool>0||H>=5;$('mSofter').disabled=m.cool>0||(H&&H<=1);
+    $('mHarder').textContent=m.cool>0?'Härter ('+m.cool+' s)':'Härter';$('mSofter').textContent=m.cool>0?'Sanfter ('+m.cool+' s)':'Sanfter';
+    if(m.off&&Date.now()-offDrag>1500){for(const k of ['p','d','h']){const K='off'+k.toUpperCase();OFF[K]=m.off[k];$(OID[K]).value=m.off[k]}offLab()}
+    const P=m.plan||{},T=m.tot||{},cap=(t,want)=>t!==null&&want!==null&&Math.abs(t-want)>.01?' · Grenze':'';
+    const C=m.cur||{},now=(v,f)=>v!==null&&v!==undefined?' · jetzt '+f(v):'';
+    if(m.rng){band('oP',m.rng.p[0],m.rng.p[1],-30,30);band('oD',m.rng.d[0],m.rng.d[1],-5,5);band('oH',m.rng.h[0],m.rng.h[1],-5,5)}
+    const N=m.nxt;$('mNxt').textContent=N?'Danach ('+N.label+'): Plan '+N.b+' BPM (→ '+N.tb+'), Tiefe '+fmtCm(N.d)+' (→ '+fmtCm(N.td)+'), Hub '+fmtCm(N.h)+' (→ '+fmtCm(N.th)+')':'';
+    $('pP').textContent='Plan '+(P.b!==null&&P.b!==undefined?P.b+' BPM':'–')+(T.b!==null&&T.b!==undefined?' (→ '+T.b+' BPM'+cap(T.b,P.b!==null?Math.round(P.b*(1+OFF.offP/100)):null)+')':'')+now(C.b,v=>v+' BPM');
+    $('pD').textContent='Plan '+(P.d!==null&&P.d!==undefined?fmtCm(P.d):'–')+(T.d!==null&&T.d!==undefined?' (→ '+fmtCm(T.d)+cap(T.d,P.d!==null?P.d+OFF.offD:null)+')':'')+now(C.d,fmtCm);
+    $('pH').textContent='Plan '+(P.h!==null&&P.h!==undefined?fmtCm(P.h):'–')+(T.h!==null&&T.h!==undefined?' (→ '+fmtCm(T.h)+(m.h140&&Math.abs(T.h-m.h140)<.01?' · Grenze ab 140 BPM':cap(T.h,P.h!==null?P.h+OFF.offH:null))+')':'')+now(C.h,fmtCm);
+    const w=[];if(m.lock)w.push('Gegenüber hat „zu hart“ gedrückt: noch '+Math.ceil(m.lock/60)+' min keine Erhöhung (nur weniger geht).');
+    if(m.cool>0)w.push('Härter/Sanfter wieder in '+m.cool+' s.');if(m.ramp)w.push('Werte laufen sanft auf die neue Einstellung …');
+    $('mWait').textContent=w.join(' ')}
+  pill('pRun',m.hold?'Pause am Gerät':m.on?'läuft':'steht',m.on&&!m.hold?'ok':(m.hold?'bad':''));
+  $('nB').textContent=m.bpm>0?Math.round(m.bpm)+' BPM':'–';$('nD').textContent=m.depth>=0?fmtCm(m.depth):'–';$('nH').textContent=m.hub>0?fmtCm(m.hub):'–';
+  const s=[];if(m.phase)s.push(m.phase);if(m.form)s.push('Form: '+m.form);if(m.left)s.push('noch '+m.left);if(m.note)s.push(m.note);
+  if(m.lim)s.push('Grenzen: ≤ '+m.lim.bpm+' BPM, Tiefe ≤ '+fmtCm(m.lim.d)+', Hub ≤ '+fmtCm(m.lim.h));
+  if(m.pos)s.unshift('Stellung: '+m.pos);
+  if(m.posSvg!==undefined){$('nSk').innerHTML=m.posSvg&&/^<svg[\s>]/.test(m.posSvg)?'<img alt="Stellung" style="max-width:200px;background:#000;border-radius:8px" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(m.posSvg)+'">':''}
+  $('nInfo').textContent=s.join(' · ')||'–';
+  if(role==='partner'&&m.lim){setMax('bpm',m.lim.bpm);setMax('depth',m.lim.d);setMax('stroke',m.lim.h)}
+  if(m.posL&&m.posL.length){const sel=$('pos'),cur=m.pos||sel.value;sel.innerHTML='<option value="">– wählen –</option>'+m.posL.map(p=>'<option>'+p.replace(/</g,'&lt;')+'</option>').join('');sel.value=cur}
+  if(m.pos&&role==='partner'&&$('pos').value!==m.pos)$('pos').value=m.pos;
+
+}
+function connect(){
+  if(!room||!token){$('info').textContent='Link unvollständig.';return}
+  const proto=location.protocol==='https:'?'wss':'ws';
+  ws=new WebSocket(proto+'://'+location.host+'/api/room/'+room+'/ws?role='+role+'&token='+token+(myName?'&name='+encodeURIComponent(myName):''));
+  ws.onopen=()=>{wsOpened=true;setTimeout(()=>{if($('aufC').style.display!=='none')aufRender()},300);$('lnk').style.display='none';pill('pConn','verbunden','ok');$('info').textContent='';clearInterval(ping);ping=setInterval(()=>wsSend({t:'ping'}),1000)};
+  ws.onclose=e=>{clearInterval(ping);pill('pConn','getrennt','bad');
+    const why={4001:'Dein Gegenüber hat dich getrennt.',4002:'Der Link gilt nicht mehr.'}[e.code];
+    $('info').textContent=why||'Verbindung weg, neuer Versuch …';if(!why){clearTimeout(retry);retry=setTimeout(connect,3000)}};
+  ws.onerror=()=>{if(!wsOpened)lnkShow('Link abgelaufen oder ungültig? Neuen Link einfügen.');$('info').textContent=role==='partner'?'Abgelehnt: Link abgelaufen oder Mitspieler-Platz belegt („Nur zuschauen“ geht evtl.).':'Abgelehnt: Link abgelaufen oder schon 2 Zuschauer.'};
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(_){return}
+    if(m.t==='peers'){PEERS=m.list||[];pill('pHost','Gegenüber: '+(m.host?'da':'weg'),m.host?'ok':'bad');camPeers(m);amTick();$('chatHost').style.display=m.chatHost?'':'none';$('reactHost').style.display=m.reactHost&&role==='partner'?'':'none';
+      if(role==='partner'){allowed=m.allowed;pill('pAllow','Steuerung: '+(allowed?'frei':'gesperrt'),allowed?'ok':'bad');$('ctl').style.opacity=allowed?1:.5}
+      else pill('pAllow','Zuschauer'+(m.watchers>1?' ('+m.watchers+')':''),'')}
+    else if(m.t==='state')onState(m);
+    else if(m.t==='pcfg'){onPcfg(m);if(m.kq&&m.kq.pre)onKq(m.kq);else if(!m.kq&&KQ&&KQ.pre)onKq(null)}
+    else if(m.t==='sig')onCamSig(m);
+    else if(m.t==='pres')onPres(m);
+    else if(m.t==='wish'){feed('Wunsch von '+who(m)+': '+m.txt);if(m.tp&&role==='partner'){const f=$('feed'),bt=document.createElement('button');bt.className='sec';bt.textContent='+ in die Schlange';bt.style.padding='4px 8px';bt.onclick=()=>{kqSend({op:'add',tp:m.tp,wid:m.wid||''});bt.disabled=true};f.firstChild&&f.firstChild.appendChild(bt)}}
+    else if(m.t==='hello')myId=m.id;
+    else if(m.t==='wishst'){const w=MYW.find(x=>x.wid===m.wid);if(w&&w.st==='gesendet'){w.st=m.st;myWUi()}}   // N3
+    else if(m.t==='bericht'){$('berC').style.display='';$('berT').textContent=m.txt;fsToast('Bericht ist da');try{$('berC').scrollIntoView({behavior:'smooth'})}catch(e){}}   // N1
+    else if(m.t==='auftragAck'){$('aufMsg').textContent=m.ok?'Auftrag ist bei deinem Gegenüber angekommen.':'Auftrag wurde nicht angenommen.'}
+    else if(m.t==='regie'&&role==='watcher'){if(camByN(m.n)){vBig(m.n);fsToast('Mitspieler zeigt Kamera '+m.n)}}   // N24
+    else if(m.t==='chat'){m.mine=m.from===myId;chatAdd(m)}
+    else if(m.t==='err')$('info').textContent={nicht_freigegeben:'Steuerung ist gesperrt.',host_nicht_da:'Dein Gegenüber ist nicht verbunden.'}[m.e]||m.e};
+}
+let myName='';try{myName=localStorage.getItem('fern_name')||''}catch(e){}$('myName').value=myName;
+function join(r){myName=$('myName').value.trim().slice(0,20);try{localStorage.setItem('fern_name',myName)}catch(e){}role=r;document.body.classList.toggle('isP',r==='partner');$('choose').style.display='none';const p=r==='partner';
+  $('ctl').style.display='none';$('stop').style.display=p?'block':'none';$('fb').style.display=p?'':'none';$('psC').style.display=p?'':'none';$('chatC').style.display='';aufShow(p);connect()}
+// 27.11.: Ton neu verbinden – eigene Angebote neu, bei fremden um ein neues Angebot bitten
+$('bAudRe').onclick=()=>{vdg('Ton neu verbinden (Knopf)');for(const id of Object.keys(AM)){const c=AM[id];if(c.mine){amOffer(id).catch(e=>vdg('FEHLER Ton: '+e.message))}else{amDrop(id);wsSend({t:'sig',to:id,data:{ch:'aud',type:'again'}})}}
+  for(const p of PEERS)if(p.role==='host'&&!AM[p.id])wsSend({t:'sig',to:p.id,data:{ch:'aud',type:'again'}});for(const id in AM)if(AM[id].aud)AM[id].aud.play().catch(()=>{})};
+$('bAsPartner').onclick=()=>join('partner');$('bAsWatcher').onclick=()=>join('watcher');
+if(q.get('w')==='1'){$('bAsPartner').style.display='none';$('bAsWatcher').textContent='Zuschauen';}   // 26.11.: Zuschauer-Link (kann nicht mitspielen)
+labels();
+</script>
+<script src="/ui-lang.js"></script>
+</body>
+</html>

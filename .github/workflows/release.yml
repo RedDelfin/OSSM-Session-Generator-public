@@ -1,0 +1,113 @@
+name: Release (manual)
+
+# Builds everything and publishes a GitHub release:
+#   1. safety check of the generator (web/tools/check_generator.py, ~2000 generated sessions)
+#   2. OSSM firmware: stock V1 (1.0.39, 4 MB board) + patches from firmware-ossm/,
+#      one file per motor (iHSV57 tested, 57AIM30 untested)
+#   3. M5 firmware: Core2 (tested) and CoreS3 (untested)
+#   4. release with all .bin files, md5 sums and the notes from RELEASE_NOTES.md
+# Start: Actions → "Release (manual)" → Run workflow → enter the tag (e.g. v1.0.0).
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v1.0.0"
+        required: true
+      prerelease:
+        description: "Mark as pre-release"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ inputs.tag }}               # used only as "$TAG" (never ${{ }} inside run:), checked in job "check"
+  PRERELEASE: ${{ inputs.prerelease }}
+  STOCK_REPO: KinkyMakers/OSSM-hardware
+  MAIN_SHORT: 6a1093d                                  # provides the script for the combined image
+  V1_SHA: 065c1c70d8be0b6ebe3edf536051ca542b793d70     # stock firmware V1 1.0.39 (4 MB boards)
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check tag format
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "Invalid tag: $TAG (expected e.g. v1.0.0)"; exit 1; }
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Playwright
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Generator safety check
+        run: python web/tools/check_generator.py web/public
+
+  build:
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: own
+      - name: Get stock firmware (main + V1)
+        run: |
+          git clone --filter=blob:none https://github.com/${STOCK_REPO}.git stock
+          git -C stock checkout -q "${MAIN_SHORT}"
+          git clone --filter=blob:none https://github.com/${STOCK_REPO}.git legacy
+          git -C legacy checkout -q "${V1_SHA}"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-release-${{ runner.os }}-${{ hashFiles('own/firmware-m5/platformio.ini', 'own/firmware-ossm/*') }}
+      - name: Install PlatformIO
+        run: python -m pip install --upgrade platformio
+      - name: "Build OSSM: one firmware per motor"
+        run: |
+          mkdir -p out
+          # motor  maxRPM  homing threshold ("stock" = unchanged 6.0)
+          #   iHSV57   2400  1.5    tested
+          #   57AIM30  1500  stock  standard OSSM motor, UNTESTED
+          for V in "iHSV57 2400 1.5 tested" "57AIM30 1500 stock UNTESTED"; do
+            set -- $V; MOTOR=$1; RPM=$2; LIM=$3; ST=$4
+            rm -rf build-$MOTOR && cp -r legacy build-$MOTOR
+            S=build-$MOTOR/Software
+            sed -i 's#fastled/FastLED@^3.6.0#fastled/FastLED@3.10.3#' $S/platformio.ini
+            sed -i 's#^platform = espressif32$#platform = espressif32@6.12.0#' $S/platformio.ini
+            if [ "$LIM" != "stock" ]; then
+              sed -i -E "s/(constexpr float sensorlessCurrentLimit = )[0-9.]+f;/\\1${LIM}f;/" $S/src/constants/Config.h
+              grep -q "sensorlessCurrentLimit = ${LIM}f;" $S/src/constants/Config.h
+            fi
+            sed -i -E "s/(constexpr float maxRPM = )[0-9.]+f;/\\1${RPM}.0f;/" $S/src/constants/Config.h
+            grep -q "maxRPM = ${RPM}.0f;" $S/src/constants/Config.h
+            bash own/firmware-ossm/ossm_gen1_patches.sh $S $MOTOR
+            pio run --project-dir $S -e production -t buildprog
+            grep -qx 'CONFIG_ESPTOOLPY_FLASHSIZE="4MB"' $S/sdkconfig.production
+            python stock/.github/scripts/build_web_installer.py --flash-size 4MB \
+              --build-dir $S/.pio/build/production --output $S/.pio/build/production/web-installer.bin
+            n="OSSM_V1-4MB_${MOTOR}"; [ "$ST" = "UNTESTED" ] && n="${n}-UNTESTED"
+            cp $S/.pio/build/production/web-installer.bin "out/${n}_${TAG}_FLASH-AT-0x0.bin"
+          done
+      - name: Build M5 (Core2, CoreS3)
+        working-directory: own/firmware-m5
+        run: |
+          for e in m5stack-core2 m5stack-cores3; do
+            pio run -e $e
+            s=${e#m5stack-}
+            cp .pio/build/$e/merged-flash.bin "../../out/M5-${s}_${TAG}_FLASH-AT-0x0.bin"
+          done
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: own
+        run: |
+          (cd ../out && md5sum *.bin > md5.txt && cat md5.txt)
+          pre=""; [ "$PRERELEASE" = "true" ] && pre="--prerelease"
+          gh release create "$TAG" ../out/*.bin ../out/md5.txt --target "$GITHUB_SHA" $pre \
+            --title "OSSM Session Generator $TAG" --notes-file RELEASE_NOTES.md

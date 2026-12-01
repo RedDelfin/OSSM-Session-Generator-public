@@ -1,0 +1,44 @@
+{
+ "_hinweis": "Vorlage für ein eigenes Ansagen-Paket. Kopieren, Texte ersetzen, dann entweder in content/index.json eintragen (eigener Fork) oder auf der Seite unter „Sprachansagen → Eigenes Paket“ laden (bleibt nur im Browser). Felder, die fehlen oder leer sind, behalten die eingebauten Texte. Je Liste 1–60 Einträge, je Eintrag max. 200 Zeichen, keine < >. Platzhalter: {name}, {kosename} (aus config.json). Sicherheitsansagen (Gleitmittel, Pause, Stopp, Grenzen) stehen NICHT hier und lassen sich nicht ändern.",
+ "id": "mein-paket",
+ "name": "Mein Paket",
+ "sprache": "de",
+ "angesprochen": "neutral",
+ "sprecher": "erzaehler",
+ "stimme": "w",
+ "_koerper": "penis/cage: false = Texte ohne Penis bzw. Cage (z. B. „Hände weg.“ statt „Hände weg vom Penis.“). Fehlt das Feld: wie Original (true). spot: Name für Prostata-Blöcke, z. B. „Prostata“, „G-Punkt“ oder „Spot“.",
+ "koerper": {
+  "penis": false,
+  "cage": false,
+  "spot": "Spot"
+ },
+ "_mantra": "Kurze Sätze, die zwischen den Abschnitten gesprochen werden (Stil „neutral“ und als Ergänzung).",
+ "mantra": [
+  "Ausatmen, ganz weich werden.",
+  "Nur spüren, nicht festhalten.",
+  "Gut so, {kosename}."
+ ],
+ "_mantraHart": "Zusätzlich bei hohen Härte-Stufen.",
+ "mantraHart": [
+  "Halten. Nicht wegziehen.",
+  "Weiter atmen."
+ ],
+ "_aufgaben": "Kleine Aufgaben für längere Abschnitte (Option „Aufgaben“).",
+ "aufgaben": [
+  "Augen schließen, nur spüren",
+  "Kiefer und Schultern lösen",
+  "Langsam bis zehn zählen, dabei tief atmen"
+ ],
+ "_stil": "s = sanft, d = streng, x = dreckig. x ist hier absichtlich leer: eigene Texte eintragen oder leer lassen (dann bleiben die eingebauten; in der öffentlichen Version sind die leer, dann gilt „streng“).",
+ "stil": {
+  "s": [
+   "Atmen und genießen.",
+   "Du darfst dich fallen lassen."
+  ],
+  "d": [
+   "Still halten.",
+   "Kein Wort. Nur aufnehmen."
+  ],
+  "x": []
+ }
+}

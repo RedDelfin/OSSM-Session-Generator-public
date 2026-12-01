@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<!--
+Kamera-Seite (Fernbedienung R3 / N24, Konzept interne Entwicklungsnotizen).
+Aufruf: camera.html?r=<raum>&k=<kamera-schluessel>&n=<1..4>  (Link kommt aus dem Generator, Karte „Fernbedienung empfangen“).
+N24: mehrere Kameras – je Kamera eine Nummer 1–4 und eine eigene Raum-Verbindung. Am PC mehrere Webcams aus EINEM Tab („+ weitere Kamera“).
+Bild geht direkt (WebRTC P2P, nur STUN) an Mitspieler und – nur wenn im Generator freigegeben – an Zuschauer; der Raum reicht nur die Verbindungsdaten weiter.
+Bandbreite: Bild nur an die, die diese Kamera gerade ansehen (Nachricht „want“). Vorschau für den Generator (klein, auf Anfrage, „prev“).
+Ton: nur Kamera 1 und nur ohne „Ton am iPhone“ (sonst läuft der Ton über das Generator-iPhone). Keine Aufnahme.
+Version: c2b (28.11.2026) – Schwarz-Modus: 10 s nach Start (ohne Tippen) wird die Seite schwarz, Vorschau pausiert, Bild wird weiter gesendet; Tippen zeigt sie 10 s; winziger dunkler Punkt zeigt „läuft“ (abwählbar). c2a (28.11.2026) – Bild-im-Bild in 1/3 Auflösung (max. 350 kbit/s) senden, spart Upload. c2 (27.11.2026) – N24 mehrere Kameras (Nummer, mehrere Webcams in einem Tab, Freigabe für Zuschauer, nur senden wenn angesehen, Vorschau für den Generator). c1c (25.11.2026) – Diagnose-Zeile, Fehler sichtbar + neuer Versuch. c1b (25.11.2026) – Kamerawechsel iPhone. c1a (25.11.2026) – Ton am iPhone: Kamera sendet dann nur Bild. c1 (25.11.2026)
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kamera</title>
+<style>
+:root{--bg:#111;--fg:#eee;--mut:#888;--acc:#3a7bd5;--grn:#2e9e5b;--red:#c0392b;--card:#1c1c1c}
+*{box-sizing:border-box}body{margin:0 auto;padding:12px;background:var(--bg);color:var(--fg);font:16px -apple-system,system-ui,sans-serif;max-width:1200px}
+h1{font-size:18px;margin:0 0 8px}h2{font-size:16px;margin:0 0 6px}.card{background:var(--card);border-radius:10px;padding:12px;margin-bottom:10px}
+button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:10px 14px;font-size:16px;margin:3px}
+button.sec{background:#333}button.off{background:var(--red)}button:disabled{opacity:.4}
+select{padding:8px;font-size:15px;background:#000;color:#fff;border-radius:6px;max-width:100%}
+.mut{color:var(--mut);font-size:14px}.pill{display:inline-block;padding:3px 8px;border-radius:10px;font-size:13px;background:#333;margin:2px}
+.ok{background:var(--grn)}.bad{background:var(--red)}
+video{width:100%;background:#000;border-radius:8px;aspect-ratio:16/9}
+#blk{position:fixed;inset:0;background:#000;z-index:999;display:none}#dot{position:absolute;right:10px;bottom:10px;width:6px;height:6px;border-radius:50%;background:#300}
+#slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:10px}
+</style>
+</head>
+<body>
+<h1>Kamera</h1>
+<div class="card"><span class="mut" id="info"></span>
+  <button class="sec" id="bAdd">+ weitere Kamera (z. B. zweite Webcam)</button>
+  <div style="margin-top:6px"><label><input type="checkbox" id="cBlk"> Schwarz nach Start</label> <label style="margin-left:8px"><input type="checkbox" id="cDot"> Punkt „läuft“</label></div>
+  <div class="mut">Seite wird 10 s nach dem Start schwarz, damit niemand geblendet wird – das Bild wird weiter gesendet. Tippen zeigt sie wieder. Tipp: Helligkeit am Handy von Hand ganz runter, Handy nicht sperren (sonst stoppt die Kamera).</div></div>
+<div id="blk"><div id="dot"></div></div>
+<div id="slots"></div>
+<div class="card"><details><summary class="mut">Diagnose</summary><div class="mut" id="diag" style="white-space:pre-wrap;font-size:12px"></div></details>
+  <div class="mut" style="margin-top:6px">Nichts wird aufgenommen. Bild und Ton gehen direkt an die Geräte (ohne Umweg), der Raum vermittelt nur die Verbindung.</div></div>
+<script>
+const $=id=>document.getElementById(id);
+const Q=new URLSearchParams(location.search),room=Q.get('r'),key=Q.get('k'),N0=Math.max(1,Math.min(4,parseInt(Q.get('n')||'1',10)||1));
+const ICE=[{urls:'stun:stun.cloudflare.com:3478'}];
+const DG=[];function dg(t){DG.unshift(new Date().toTimeString().slice(0,8)+' '+t);DG.length=Math.min(DG.length,20);$('diag').textContent=DG.join('\n')}
+dg('Browser: '+navigator.userAgent.replace(/^Mozilla\/5.0 /,'').slice(0,120));
+function waitIce(pc){return new Promise(r=>{if(pc.iceGatheringState==='complete')return r();const t=setTimeout(r,2500);pc.addEventListener('icegatheringstatechange',()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);r()}})})}
+let DEVS=[];
+async function devs(){try{DEVS=await navigator.mediaDevices.enumerateDevices()}catch(e){DEVS=[]}for(const s of SL)s.fillDevs()}
+const SL=[];   // Kamera-Slots in diesem Tab
+let ROOMCAMS=[];   // Kamera-Nummern, die gerade im Raum sind (auch von anderen Geraeten)
+// ---------------------------------------------------------------- ein Slot = eine Kamera-Nummer = eine Raum-Verbindung
+function Slot(n){
+  const S={n,ws:null,retry:null,ping:null,stream:null,vidOn:true,micOn:true,outOn:true,IPH:false,PC:{},LAST:[],vis:false,stMs:0,stK:''};
+  const d=document.createElement('div');d.className='card';d.innerHTML=
+   '<h2>Kamera '+n+' <span class="pill bad" data-k="conn">getrennt</span><span class="pill" data-k="cam">Kamera aus</span><span class="pill" data-k="view">niemand sieht zu</span><span class="pill" data-k="vis">–</span></h2>'+
+   '<div class="mut" data-k="info"></div>'+
+   '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">'+
+   '<select data-k="selF"><option value="">Kamera wie gewählt</option><option value="environment">Hinten</option><option value="user">Vorne</option></select><select data-k="selV"><option value="">Kamera …</option></select>'+
+   (n===1?'<select data-k="selA"><option value="">Mikrofon …</option></select>':'')+
+   '<select data-k="selQ"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select>'+
+   '<button data-k="bStart" style="background:var(--grn)">Kamera starten</button>'+(n!==N0?'<button class="sec" data-k="bDel">✕</button>':'')+'</div>'+
+   '<video data-k="prev" autoplay playsinline muted style="margin-top:8px"></video>'+
+   '<div style="margin-top:6px"><button class="sec" data-k="bVid">Bild an</button>'+
+   (n===1?'<button class="sec" data-k="bMic">Mikro an</button><button class="sec" data-k="bOut">Partner-Ton an</button><label style="margin-left:6px"><input type="checkbox" data-k="cWat"> Zuschauer hören Ton</label>':'')+'</div>'+
+   '<div class="mut" data-k="who" style="margin-top:6px"></div><audio data-k="pAud" autoplay></audio>';
+  $('slots').appendChild(d);
+  const E=k=>d.querySelector('[data-k="'+k+'"]');S.E=E;S.el=d;
+  const pill=(k,t,c)=>{const e=E(k);e.textContent=t;e.className='pill'+(c?' '+c:'')};
+  const send=o=>{if(S.ws&&S.ws.readyState===1)S.ws.send(JSON.stringify(o))};
+  const L=t=>dg('K'+n+': '+t);
+  S.fillDevs=()=>{const fill=(k,kind,lab)=>{const sel=E(k);if(!sel)return;const v=sel.value;sel.innerHTML=DEVS.filter(x=>x.kind===kind).map((x,i)=>'<option value="'+x.deviceId+'">'+(x.label||lab+' '+(i+1))+'</option>').join('');if(v)sel.value=v};fill('selV','videoinput','Kamera');fill('selA','audioinput','Mikrofon')};
+  S.fillDevs();
+  function connect(){
+    if(!room||!key){E('info').textContent='Link unvollständig – Kamera-Link im Generator kopieren.';return}
+    S.ws=new WebSocket((location.protocol==='https:'?'wss':'ws')+'://'+location.host+'/api/room/'+room+'/ws?role=camera&key='+key+'&n='+n);
+    S.ws.onopen=()=>{pill('conn','verbunden','ok');E('info').textContent='';clearInterval(S.ping);S.ping=setInterval(()=>send({t:'ping'}),1000);status()};
+    S.ws.onclose=e=>{clearInterval(S.ping);pill('conn','getrennt','bad');if(S.dead)return;
+      const why={4000:'Kamera '+n+' wurde an einem anderen Gerät/Tab geöffnet.',4002:'Kamera-Link wurde erneuert – neuen Link im Generator holen.'}[e.code];
+      E('info').textContent=why||'Verbindung weg, neuer Versuch …';if(!why){clearTimeout(S.retry);S.retry=setTimeout(connect,3000)}};
+    S.ws.onerror=()=>{E('info').textContent='Abgelehnt: Kamera-Link ungültig oder Raum weg.'};
+    S.ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(_){return}
+      if(m.t==='peers')onPeers(m);else if(m.t==='sig')onSig(m);
+      else if(m.t==='camcfg'&&m.iph!==S.IPH){S.IPH=m.iph;for(const id in S.PC)setAudio(S.PC[id]);apply()}}}
+  async function startCam(){
+    const h=+E('selQ').value,w=Math.round(h*16/9);
+    if(S.stream){S.stream.getTracks().forEach(t=>t.stop());S.stream=null}   // iOS: alte Kamera zuerst schliessen
+    const f=E('selF').value,vc={width:{ideal:w},height:{ideal:h},frameRate:{ideal:30}};
+    if(f)vc.facingMode={exact:f};else if(E('selV').value)vc.deviceId={exact:E('selV').value};
+    const au=n===1?{deviceId:E('selA')&&E('selA').value?{exact:E('selA').value}:undefined,echoCancellation:true,noiseSuppression:true,autoGainControl:true}:false;
+    try{let ns;try{ns=await navigator.mediaDevices.getUserMedia({video:vc,audio:au})}
+      catch(e){if(f){vc.facingMode=f;ns=await navigator.mediaDevices.getUserMedia({video:vc,audio:n===1})}else throw e}
+      S.stream=ns;E('prev').srcObject=ns;apply();await devs();
+      for(const id in S.PC){const c=S.PC[id];if(c.vS)c.vS.replaceTrack(c.want===false?null:ns.getVideoTracks()[0]);setAudio(c)}
+      const st=ns.getVideoTracks()[0].getSettings();L('läuft ('+(st.width||'?')+'×'+(st.height||'?')+')');
+      for(const p of S.LAST)ensure(p);E('bStart').textContent='Kamera neu starten';status();bkTouch()}
+    catch(e){E('info').textContent='Kamera nicht erlaubt, belegt oder nicht da: '+e.message+(n>1?' (am PC: andere Webcam wählen)':'')}}
+  function apply(){if(!S.stream)return;S.stream.getVideoTracks().forEach(t=>t.enabled=S.vidOn);S.stream.getAudioTracks().forEach(t=>t.enabled=S.micOn);
+    E('bVid').textContent=S.vidOn?'Bild an':'Bild aus';E('bVid').className=S.vidOn?'sec':'off';
+    if(n===1){E('bMic').textContent=S.micOn?'Mikro an':'Mikro aus';E('bMic').className=S.micOn?'sec':'off';
+      E('bOut').textContent=S.outOn?'Partner-Ton an':'Partner-Ton aus';E('bOut').className=S.outOn?'sec':'off';E('pAud').muted=!S.outOn||S.IPH;E('bMic').disabled=S.IPH;E('bOut').disabled=S.IPH;
+      E('info').textContent=S.IPH?'Ton läuft über das Generator-iPhone – hier nur Bild.':(E('info').textContent.startsWith('Ton läuft')?'':E('info').textContent)}
+    status()}
+  E('bVid').onclick=()=>{S.vidOn=!S.vidOn;apply()};
+  if(n===1){E('bMic').onclick=()=>{S.micOn=!S.micOn;apply()};E('bOut').onclick=()=>{S.outOn=!S.outOn;apply()};E('cWat').onchange=()=>{for(const id in S.PC)setAudio(S.PC[id])}}
+  E('bStart').onclick=startCam;
+  ['selF','selV','selA','selQ'].forEach(k=>{const e=E(k);if(e)e.onchange=()=>{if(k==='selV'&&e.value)E('selF').value='';if(S.stream)startCam()}});
+  if(E('bDel'))E('bDel').onclick=()=>{S.dead=true;clearTimeout(S.retry);clearInterval(S.ping);for(const id in S.PC)drop(id);if(S.stream)S.stream.getTracks().forEach(t=>t.stop());try{S.ws&&S.ws.close()}catch(e){}d.remove();SL.splice(SL.indexOf(S),1)};
+  // --- Verbindungen ---
+  function setAudio(c){if(!c.aS)return;const t=S.stream&&S.stream.getAudioTracks()[0];c.aS.replaceTrack(n===1&&!S.IPH&&(c.role==='partner'||(E('cWat')&&E('cWat').checked))?(t||null):null)}
+  function onPeers(m){ROOMCAMS=(m.list||[]).filter(p=>p.role==='camera').map(p=>p.no||1);S.vis=!!(m.camVis&&m.camVis[n]);pill('vis',S.vis?'Zuschauer: ja':'Zuschauer: nein',S.vis?'':'');
+    const list=m.list||[];S.LAST=list.filter(p=>p.role==='partner'||(p.role==='watcher'&&S.vis));S.hostId=(list.find(p=>p.role==='host')||{}).id||'';
+    for(const id in S.PC){const c=S.PC[id];if(c.role==='host'?id!==S.hostId:!S.LAST.some(p=>p.id===id))drop(id)}   // gesperrt/weg -> Verbindung zu
+    for(const p of S.LAST)ensure(p);status()}
+  function drop(id){const c=S.PC[id];if(!c)return;try{c.pc&&c.pc.close()}catch(e){}delete S.PC[id];if(c.role==='partner'&&E('pAud'))E('pAud').srcObject=null;status()}
+  async function ensure(p,small){if(!S.stream||S.PC[p.id])return;L('verbinde '+p.role);
+    const c={role:p.role,st:'verbinde',want:true};S.PC[p.id]=c;
+    try{const pc=new RTCPeerConnection({iceServers:ICE});c.pc=pc;
+      const vt=pc.addTransceiver(S.stream.getVideoTracks()[0],{direction:'sendonly',streams:[S.stream]});c.vS=vt.sender;
+      if(small){try{const P=vt.sender.getParameters();P.encodings=P.encodings&&P.encodings.length?P.encodings:[{}];P.encodings[0].scaleResolutionDownBy=4;P.encodings[0].maxBitrate=250000;await vt.sender.setParameters(P)}catch(e){}}   // Vorschau klein
+      if(n===1&&p.role!=='host'){const at=pc.addTransceiver('audio',{direction:p.role==='partner'?'sendrecv':'sendonly',streams:[S.stream]});c.aS=at.sender;setAudio(c)}
+      pc.ontrack=e=>{if(e.track.kind==='audio'&&c.role==='partner'&&E('pAud')){E('pAud').srcObject=new MediaStream([e.track]);E('pAud').muted=!S.outOn||S.IPH;E('pAud').play().catch(()=>{})}};
+      pc.onconnectionstatechange=()=>{c.st=pc.connectionState;L(p.role+': '+pc.connectionState);status();
+        if(pc.connectionState==='failed'&&c.role!=='host'){drop(p.id);setTimeout(()=>{const q=S.LAST.find(x=>x.id===p.id);if(q)ensure(q)},3000)}};
+      await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);
+      const sdp=pc.localDescription.sdp;if(sdp.length>30000)L('WARNUNG: Angebot zu groß für den Raum');
+      send({t:'sig',to:p.id,data:{sdp,type:'offer',cam:n}})}
+    catch(e){c.st='Fehler';L('FEHLER '+p.role+': '+(e.name||'')+' '+(e.message||e));status();
+      setTimeout(()=>{if(S.PC[p.id]===c){try{c.pc&&c.pc.close()}catch(x){}delete S.PC[p.id];const q=S.LAST.find(x=>x.id===p.id);if(q)ensure(q)}},6000)}}
+  async function onSig(m){const d=m.data||{};
+    if(d.type==='prev'&&m.role==='host'){if(d.on){if(!S.PC[m.from])ensure({id:m.from,role:'host'},true)}else drop(m.from);return}   // Vorschau im Generator
+    const c=S.PC[m.from];if(!c)return;
+    if(d.type==='answer'){try{await c.pc.setRemoteDescription({type:'answer',sdp:d.sdp})}catch(e){L('FEHLER Antwort: '+e.message)}}
+    else if(d.type==='again'){drop(m.from);const q=S.LAST.find(x=>x.id===m.from);if(q)ensure(q)}
+    else if(d.type==='want'){c.want=d.on!==false;if(c.vS&&S.stream)c.vS.replaceTrack(c.want?S.stream.getVideoTracks()[0]:null);
+      const sm=c.want&&d.small===true;if(c.vS&&c.small!==sm){c.small=sm;try{const P=c.vS.getParameters();P.encodings=P.encodings&&P.encodings.length?P.encodings:[{}];
+        P.encodings[0].scaleResolutionDownBy=sm?3:1;if(sm)P.encodings[0].maxBitrate=350000;else delete P.encodings[0].maxBitrate;await c.vS.setParameters(P)}catch(e){L('Auflösung: '+e.message)}}
+      status()}}   // nur senden, wenn angesehen; c2a: kleines Bild in 1/3 Auflösung (spart Upload)
+  function status(){const live=Object.values(S.PC).filter(c=>c.st==='connected'&&c.role!=='host'),sending=live.filter(c=>c.want!==false);
+    pill('cam',S.stream?(S.vidOn?'Kamera an':'Bild aus'):'Kamera aus',S.stream&&S.vidOn?'ok':'');
+    pill('view',sending.length?'sendet an '+sending.length:'niemand sieht zu',sending.length?'ok':'');
+    E('who').textContent=Object.values(S.PC).map(c=>({partner:'Mitspieler',watcher:'Zuschauer',host:'Generator-Vorschau'}[c.role])+': '+({connected:c.want===false?'verbunden (sieht gerade nicht hin)':c.small?'verbunden (kleines Bild)':'verbunden',connecting:'verbinde',new:'verbinde',verbinde:'verbinde',failed:'fehlgeschlagen',disconnected:'unterbrochen'}[c.st]||c.st)).join(' · ');
+    const hostPrev=Object.values(S.PC).some(c=>c.role==='host'&&c.st==='connected');
+    const k=JSON.stringify([sending.length,!!S.stream&&S.vidOn,!!S.stream&&S.micOn,hostPrev]);const now=Date.now();
+    if(k!==S.stK||now-S.stMs>10000){send({t:'camst',n:sending.length,video:!!S.stream&&S.vidOn,mic:n===1&&!!S.stream&&S.micOn,host:hostPrev});S.stK=k;S.stMs=now}}
+  S.status=status;connect();return S}
+// ---------------------------------------------------------------- Start
+$('bAdd').onclick=()=>{const used=SL.map(s=>s.n).concat(ROOMCAMS);   // nie eine Nummer nehmen, die schon ein anderes Geraet nutzt
+  let n=1;while(used.includes(n)&&n<=4)n++;if(n>4){$('info').textContent='Höchstens 4 Kameras.';return}SL.push(Slot(n))};
+setInterval(()=>{for(const s of SL)s.status()},5000);
+(async()=>{await devs();SL.push(Slot(N0));
+  $('info').textContent='Kamera '+N0+'. Am PC mit mehreren Webcams: „+ weitere Kamera“, je Kamera eine andere Webcam wählen.'})();
+function wl(){try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}}
+wl();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wl()});   // iOS gibt die Sperre beim Wegschalten frei
+// ---------------------------------------------------------------- c2b: Schwarz-Modus (keine Blendung)
+const BK={t:0,on:false};const lsg=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v==='1'}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,v?'1':'0')}catch(e){}};
+$('cBlk').checked=lsg('cam_blk',true);$('cDot').checked=lsg('cam_dot',true);
+$('cBlk').onchange=()=>{lss('cam_blk',$('cBlk').checked);bkTouch()};$('cDot').onchange=()=>{lss('cam_dot',$('cDot').checked);bkDot()};
+function bkRun(){return SL.some(s=>s.stream)}
+function bkDot(){const d=$('dot');d.style.display=$('cDot').checked?'':'none';d.style.background=SL.some(s=>s.el&&s.E('view').classList.contains('ok'))?'#300':'#151515'}   // dunkelrot = sendet, grau = niemand sieht zu
+function bkSet(on){if(BK.on===on)return;BK.on=on;$('blk').style.display=on?'block':'none';
+  document.querySelectorAll('video[data-k="prev"]').forEach(v=>{try{on?v.pause():v.play().catch(()=>{})}catch(e){}});bkDot()}   // Vorschau pausiert, Senden laeuft weiter
+function bkTouch(){BK.t=Date.now()}
+['pointerdown','keydown','touchstart'].forEach(ev=>document.addEventListener(ev,()=>{if(!BK.on)bkTouch()},{passive:true,capture:true}));
+$('blk').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();bkSet(false);bkTouch()});   // Tippen weckt nur, loest nichts darunter aus
+setInterval(()=>{if(!$('cBlk').checked||!bkRun()){bkSet(false);return}if(!BK.on&&Date.now()-BK.t>=10000)bkSet(true);if(BK.on)bkDot()},500);
+</script>
+<script src="/ui-lang.js"></script>
+</body>
+</html>

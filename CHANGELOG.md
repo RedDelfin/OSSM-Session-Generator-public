@@ -1,0 +1,35 @@
+# Changelog
+
+All notable changes of the public version. Dates are YYYY-MM-DD.
+
+## Unreleased – first public release
+### Generator (web)
+- Plans complete sessions: duration (quickie, 20–60 min, endless with finale button), hardness 1–5, courses (build-up, random, taken hard, partner night role play, cowgirl only), warm-up, finale, cool-down.
+- Profiles (varied, spot focus, gentle, quickie, surprise me …) and a "Mistress" button that rolls all settings from your allowed toys.
+- Position catalogue with stick-figure sketches, grouped by setup; setup changes get their own card.
+- Toys from `toys.json` (insertable length, tip to widest point, diameter, type machine/riding/both, may come fully out, spot); depth never beyond the toy; session codes carry a checksum of the toy list.
+- Spot focus (prostate / G-spot): set depth and stroke once, spot blocks hit exactly that point, optional edging at the spot.
+- Extras (spot, edge, hammer, out-and-in, deep inserts) on a shared rhythm: now and then every 10–12 min, more often every 6–8 min, fair rotation, never in the finale.
+- Cowgirl coaching: depth levels, stroke types, movements (grinding, humping, tilting, circling), positions with depth gauge, metronome.
+- Voice announcements with swappable packs (woman/master, gay/bottom, sissy/mistress; German and English), own pack loadable from a file (stays in the browser).
+- 24 streaming shapes; shape lab to try and rate them – ratings are used by the generator (👎 never, 👍 twice as often).
+- "Too hard" lowers the rest of the session one level; "Almost coming" inserts a 2-minute cool-down.
+- Report with hardness feedback (next session adapts), session codes, backup/restore, offline storage.
+- User interface in German and English.
+
+### Safety
+- OSSM reports motor and top speed (`mo`, `vm`); the M5 computes its speed limits from it, the generator follows the M5's max. BPM. Firmware per motor: iHSV57 (tested), 57AIM30 (untested).
+- Limits for speed, depth inside the body and stroke always win (also against partner, profiles, Mistress).
+- Entry point: all depths count from where the head of the toy has passed the entrance; slow (20 mm/s) re-entry after every stop card and every "out" moment.
+- Stroke speed limit (stroke × BPM) per block, checked again on the M5 (max. 750 mm/s).
+- Load limits above 120 BPM (60 s) and 180 BPM (30 s), adjustable at your own risk.
+- Phone lost → gently to 30 BPM, pause after 60 s (or pause immediately).
+- Automatic safety check of the generator (`web/tools/check_generator.py`, rules R1–R10).
+
+### Remote control and cameras
+- Partner page (play along or direct control within your limits), viewers with chat and reactions, up to 4 cameras via WebRTC (nothing recorded).
+- Rooms on your own Cloudflare Worker; unused rooms are deleted after 7 days.
+
+### Firmware
+- M5 (Core2, CoreS3 untested): BLE bridge phone ↔ OSSM, arming on the device, middle button = pause, own safety limits, slow re-entry in streaming.
+- OSSM: patches on stock V1 1.0.39 for 4 MB boards (BPM mode, mm values, streaming in mm, stroke homing, motor info). One file per motor: iHSV57 (2400 rpm, tested), 57AIM30 (1500 rpm, untested). Library versions pinned.

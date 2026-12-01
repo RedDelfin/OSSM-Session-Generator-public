@@ -1,0 +1,35 @@
+{
+ "_hinweis": "Liste der Ansagen-Pakete. Eigenes Paket: Datei kopieren, Texte ändern, hier eintragen.",
+ "pakete": [
+  {
+   "id": "de-sissy-mistress",
+   "name": "Sissy · Mistress (Original)",
+   "sprache": "de",
+   "datei": "de/sissy-mistress.json"
+  },
+  {
+   "id": "de-frau-master",
+   "name": "Frau · Master (good girl)",
+   "sprache": "de",
+   "datei": "de/frau-master.json"
+  },
+  {
+   "id": "de-schwul-master",
+   "name": "Schwul/Bottom · Master (guter Junge)",
+   "sprache": "de",
+   "datei": "de/schwul-master.json"
+  },
+  {
+   "id": "en-woman-master",
+   "name": "Woman · Master (good girl)",
+   "sprache": "en",
+   "datei": "en/woman-master.json"
+  },
+  {
+   "id": "en-gay-master",
+   "name": "Gay/Bottom · Master (good boy)",
+   "sprache": "en",
+   "datei": "en/gay-master.json"
+  }
+ ]
+}

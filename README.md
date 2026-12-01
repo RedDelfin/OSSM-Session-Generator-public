@@ -1,0 +1,94 @@
+# OSSM Session Generator
+
+Automatic, varied sessions for the **OSSM** (stock firmware V1 + patches), driven from a phone through an **M5Stack Core2** as a Bluetooth bridge and safety link.
+Instead of setting speed, depth and stroke by hand, the generator plans a whole session – warm-up, build-up, peaks, pauses, position changes, finale and cool-down – and drives the machine block by block, always inside the limits you set.
+
+> **Adults only. Use at your own risk.** A machine like this can cause real injuries. Read [`docs/en/SAFETY.md`](docs/en/SAFETY.md) before the first start, and keep an emergency stop within reach.
+
+> **English and German.** The generator switches to English when you pick an English announcement pack ("Sprachansagen" → language English); the partner, camera and shape-lab pages have a small EN/DE button. A few rare texts may still appear in German – please report them.
+
+<p>
+<img src="docs/img/generator-home.png" width="230" alt="Generator: start screen">
+<img src="docs/img/generator-session.png" width="230" alt="Generator: running session">
+<img src="docs/img/generator-cowgirl.png" width="230" alt="Generator: riding block with depth gauge">
+</p>
+
+## What it can do
+
+**Session generator (web page on the phone)**
+- **Plans complete sessions** from a few choices: duration (quickie to 60 min or endless with a finale button), hardness 1–5, course (steady build-up, random, "taken hard", role play with several partners in a row, riding only), warm-up, finale.
+- **Profiles** (e.g. *Abwechslungsreich* = varied, *Spot-Fokus*, *Sanft* = gentle, *Quickie*, *Überrasch mich* = surprise me) and a **"Mistress" button** that rolls all settings for you (only from the toys you allowed).
+- **Positions** from a catalogue grouped by setup (floor, pillow, stool, kitchen counter, chair, standing), each with a **stick-figure sketch**. Changes stay within the same setup where possible; a real setup change gets its own card and the clock stops.
+- **Toy-aware:** each toy has its insertable length; the generator never plans deeper than the toy allows, picks toys by size for "rough" moments and never uses the toy mounted on the machine for riding in the same session.
+- **Spot focus** (prostate / G-spot): set depth and stroke of your spot once ("Spot hier" = spot here), and spot blocks hit exactly that point – optionally with edging at the spot.
+- **Riding (cowgirl) coaching:** depth as levels (only the head · ¼ · ½ · ¾ · as deep as you can), strokes (small · half · long), movements (grinding, humping, tilting, circling), positions with sketch and depth gauge, tempo from a metronome. A riding-only session is available as training.
+- **Voice announcements** (iOS voices) with swappable **announcement packs** – for example woman/master, gay/bottom, sissy/mistress, in German and English – plus your own pack loaded from a file. Safety announcements are always neutral and cannot be changed.
+- **Streaming shapes:** 24 movement shapes beyond plain strokes (breathing wave, teasing, deep hold, pressing, double stroke, irregular, heartbeat, staircase …) computed in the browser and streamed to the machine. A **shape lab** page lets you try and rate each shape – the generator uses your ratings (👎 never, 👍 twice as often).
+- **Report and adaptation:** after the session you rate it (too soft / right / too hard); the next session adapts the hardness. **"Too hard"** lowers the rest of the session by one level, **"Almost coming"** inserts a 2-minute cool-down so you can last longer – both react immediately.
+- **Session codes:** every session has a short code – the same code gives the same session again. Settings backup and restore included; works offline once loaded.
+
+**Remote control and cameras (optional)**
+- A **partner page** for a second phone: watch along, send wishes, or – only if you allow it – control the machine directly or play along, always clamped to your limits. Separate links for partner and viewers; one tap on "Link neu" (new link) disconnects everyone.
+- **Cameras:** any spare phone becomes a camera via link/QR code. Video goes directly between the devices (WebRTC); nothing is recorded or stored on a server. The camera screen turns black so nobody is dazzled.
+- The room for remote control runs on your own free **Cloudflare Worker** – your link, your data.
+
+<p>
+<img src="docs/img/partner-remote.png" width="230" alt="Partner remote page">
+<img src="docs/img/form-lab.png" width="230" alt="Shape lab with preview">
+</p>
+
+**M5Stack Core2 (the physical remote)**
+- Bridges phone ↔ OSSM over Bluetooth LE and stays in charge: **the middle button pauses immediately**, the red button arms the generator ("Freigabe"), and the M5 shows connection, mode, speed, depth and stroke.
+- Works as a normal hand remote for the OSSM as well.
+- Has its own safety limits (see below), so a broken page or a lost phone cannot push the machine beyond them.
+
+## Safety built in
+- **Your limits first:** maximum speed, depth (in cm inside the body) and stroke – nothing in a session, a profile, the partner page or the Mistress button can go beyond them.
+- **Entry point:** you set where the head of the toy has passed the entrance. All depths count from there, so limits stay correct when the position changes.
+- **Slow re-entry:** whenever the toy has been fully out (stop card, "out and in" moments), the machine moves back to the entry point at only **20 mm/s**, then continues.
+- **Average speed limit** (stroke × BPM) per block, checked again on the M5 (max. 750 mm/s). Load rules: above 120 BPM max. 60 s, above 180 BPM max. 30 s at a time.
+- **Phone lost** (app closed, Bluetooth gone): configurable – softly down to 30 BPM and pause after 60 s (default), or pause immediately.
+- Lube reminders based on friction, "too hard" lowers the rest of the session by one level.
+
+These are aids, not a guarantee. Read [`docs/en/SAFETY.md`](docs/en/SAFETY.md).
+
+## Requirements
+
+| Part | Details |
+|---|---|
+| **OSSM** | Board **v2.1 with 4 MB flash** and the **stock firmware V1** – you flash the patched build from this repo. Other boards are not tested. |
+| **Motor** | **iHSV57 servo – tested** (maxRPM 2400 → max. 1600 mm/s). **DIP switches: S1 off, S2–S6 on = 800 pulses per revolution** (the stock setting) – do not change them.<br>**57AIM30 standard motor – own firmware file, untested** (stock 1500 rpm → max. 1000 mm/s, stock homing). **57AIM30 testers wanted** – see the release notes. Flash the file that matches your motor. |
+| **M5Stack Core2** | The remote and safety link. Flashed with the firmware from this repo. **Tested.** |
+| M5Stack CoreS3 / CoreS3 SE | Firmware builds (same code base as MarcoB979's remote), but **untested** – testers welcome. Test without a body first. Other M5 models are not supported. |
+| **Phone** | iPhone with the **Bluefy** browser (Safari has no Web Bluetooth). Android/PC with Chrome should work but is not tested. |
+| **Cloudflare account** | Free plan is enough. Hosts the pages and the remote-control room from your own fork. |
+| **For flashing** | PC with Chrome or Edge, USB-C data cable (esptool-js in the browser, 115200 baud). |
+| **Emergency stop** | Mushroom switch in the power line or the plug within reach – always. |
+
+## Getting started
+1. **Read** [`docs/en/SAFETY.md`](docs/en/SAFETY.md).
+2. **Flash** the OSSM and the M5 Core2 – [`docs/en/SETUP.md`](docs/en/SETUP.md), step 1.
+3. **Fork** this repo and deploy the pages to Cloudflare – step 2.
+4. **First start without a body**, set your limits and the entry point – steps 3 and 4.
+5. **Make it yours:** toys, announcement packs, language, defaults – [`docs/en/CUSTOMIZE.md`](docs/en/CUSTOMIZE.md).
+
+German: [`docs/ANLEITUNG.md`](docs/ANLEITUNG.md) · [`docs/SICHERHEIT.md`](docs/SICHERHEIT.md) · [`docs/ANPASSEN.md`](docs/ANPASSEN.md)
+
+## Repository layout
+
+| Folder | Content |
+|---|---|
+| `web/` | Generator, partner, camera, shape-lab and test pages; Cloudflare Worker for the remote-control room |
+| `web/public/content/` | Announcement packs and translation rules (format: `docs/en/CUSTOMIZE.md`) |
+| `firmware-m5/` | Firmware for the M5Stack Core2 (and CoreS3, untested) |
+| `firmware-ossm/` | Patches and build script for the OSSM stock firmware V1 |
+| `docs/` | Setup, safety, customizing – German, English in `docs/en/` |
+
+## Status
+- Used and tested daily on one setup (OSSM v2.1, iHSV57, M5Stack Core2, iPhone + Bluefy).
+- User interface and announcements in German and English (English translation is new – report any German leftovers).
+- Explicit/dirty announcement texts are **not** part of this repository. You can write your own pack from `web/public/content/vorlage.json` and load it in the generator ("Eigenes Paket") – it stays in your browser.
+
+## Licenses and credits
+Web, content and M5 firmware: **CC BY-SA 4.0** · OSSM patches: **CERN-OHL-S-2.0** · details and origins in [`NOTICE.md`](NOTICE.md).
+Built on the work of **KinkyMakers** (OSSM, stock firmware), **ortlof** (OSSM-M5-Remote) and **MarcoB979** (OSSM-M5-Remote-BLE). "OSSM" belongs to the KinkyMakers project; this is an independent community project.

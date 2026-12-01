@@ -1,0 +1,449 @@
+{
+ "_hinweis": "Übersetzung der gesprochenen Ansagen (Generator-Texte sind deutsch). Regeln der Reihe nach: [Muster (regulärer Ausdruck), Ersatz]. Was nicht passt, bleibt deutsch.",
+ "regeln": [
+  [
+   "Er kommt\\. Still halten\\.",
+   "He comes. Hold still."
+  ],
+  [
+   "Er kommt",
+   "He comes"
+  ],
+  [
+   "Pause\\. Position halten, Toy ruhig, Beckenboden lösen\\.",
+   "Pause. Hold the position, keep the toy still, relax your pelvic floor."
+  ],
+  [
+   "STOPP\\. Alles aus\\. Nichts bewegen, nur atmen\\.",
+   "STOP. Everything off. Don't move, just breathe."
+  ],
+  [
+   "PARTNER (\\d+):",
+   "PARTNER $1:"
+  ],
+  [
+   "Stellung: ",
+   "Position: "
+  ],
+  [
+   "NÄCHSTER PARTNER: ",
+   "NEXT PARTNER: "
+  ],
+  [
+   "Gleitmittel nachlegen\\.",
+   "Add more lube."
+  ],
+  [
+   "Wenn bereit: Weiter\\.",
+   "When ready: continue."
+  ],
+  [
+   "Raus\\. Maschine stoppen, Toy komplett raus\\.",
+   "Out. Stop the machine, take the toy all the way out."
+  ],
+  [
+   "Edge\\. Maschine steht, tief drin\\. Halten und atmen\\.",
+   "Edge. The machine stops, deep inside. Hold and breathe."
+  ],
+  [
+   "Edge\\. Maschine steht\\. Halten und atmen\\.",
+   "Edge. The machine stops. Hold and breathe."
+  ],
+  [
+   "Verweigerung\\. Maschine steht\\. Halten und atmen\\.",
+   "Denial. The machine stops. Hold and breathe."
+  ],
+  [
+   "Er hört auf\\. Er geht\\.",
+   "He stops. He leaves."
+  ],
+  [
+   "Er zieht raus\\. Langsam raus\\.",
+   "He pulls out. Slowly out."
+  ],
+  [
+   "Er zieht raus\\.",
+   "He pulls out."
+  ],
+  [
+   "Er hat dich gefüllt\\. Sitzen bleiben, spüren\\.",
+   "He filled you. Stay seated, feel it."
+  ],
+  [
+   "Er hat dich gefüllt\\. Still halten, spüren\\.",
+   "He filled you. Hold still, feel it."
+  ],
+  [
+   "Nachspüren\\. Füllung spüren, nichts tun\\.",
+   "Afterglow. Feel the fullness, do nothing."
+  ],
+  [
+   "Feierabend\\. Ruhig atmen\\. Danach Haut \\+ Cage prüfen, Notiz\\.",
+   "Done for today. Breathe calmly. Then check skin and cage, take a note."
+  ],
+  [
+   "Ruhig atmen\\. Danach Haut \\+ Cage prüfen, Notiz\\.",
+   "Breathe calmly. Then check skin and cage, take a note."
+  ],
+  [
+   "Atmen, loslassen, öffnen\\.",
+   "Breathe, let go, open up."
+  ],
+  [
+   "Stopp\\. Ausatmen, Level auf 3–4\\.",
+   "Stop. Breathe out, level down to 3 to 4."
+  ],
+  [
+   "Pause\\. Mitte drücken zum Weitermachen\\.",
+   "Paused. Press the middle button to continue."
+  ],
+  [
+   "Modus passt nicht, wechsle neu",
+   "Mode mismatch, switching again"
+  ],
+  [
+   "Ende\\. Nachruhe\\.",
+   "End. Rest now."
+  ],
+  [
+   "^Fertig\\.$",
+   "Done."
+  ],
+  [
+   "^Weiter\\.$",
+   "Continue."
+  ],
+  [
+   "^Pause\\.$",
+   "Pause."
+  ],
+  [
+   "^Los\\b",
+   "Go"
+  ],
+  [
+   "Ganz runtersetzen und halten\\.",
+   "Sit all the way down and hold."
+  ],
+  [
+   "So schnell du kannst!",
+   "As fast as you can!"
+  ],
+  [
+   "M5 Akku schwach, (\\d+) Prozent\\.",
+   "M5 battery low, $1 percent."
+  ],
+  [
+   "In zehn Sekunden: ",
+   "In ten seconds: "
+  ],
+  [
+   "Werte bleiben\\.",
+   "Values stay."
+  ],
+  [
+   "Umstellen[.:]?",
+   "Adjust:"
+  ],
+  [
+   "Aufgabe: ",
+   "Task: "
+  ],
+  [
+   "Der Nächste wartet schon\\.",
+   "The next one is already waiting."
+  ],
+  [
+   "Bereit machen, er ist gleich da\\.",
+   "Get ready, he is almost here."
+  ],
+  [
+   "Atmen, er ist gleich da\\.",
+   "Breathe, he is almost here."
+  ],
+  [
+   "Ganz entspannt, der Nächste kommt\\.",
+   "Relax, the next one is coming."
+  ],
+  [
+   "Beine auseinander, er wartet nicht gern\\.",
+   "Legs apart, he does not like to wait."
+  ],
+  [
+   "Keine Pause für dich, der Nächste ist da\\.",
+   "No break for you, the next one is here."
+  ],
+  [
+   "Reiten\\. Takt (\\d+)\\. ",
+   "Ride. Beat $1. "
+  ],
+  [
+   "kleine Stöße: unten bleiben, nur kurz wippen",
+   "small strokes: stay down, just bounce a little"
+  ],
+  [
+   "halbe Stöße: halb hochkommen, wieder ganz runter",
+   "half strokes: come halfway up, back all the way down"
+  ],
+  [
+   "lange Stöße: hoch, bis nur noch der Kopf drin ist, wieder ganz runter",
+   "long strokes: up until only the head is inside, back all the way down"
+  ],
+  [
+   "Grinden: tief sitzen, Becken vor und zurück schieben",
+   "grinding: sit deep, push your hips forward and back"
+  ],
+  [
+   "Humpen: tief sitzen, kräftig im Takt vor und zurück",
+   "humping: sit deep, hard forward and back in rhythm"
+  ],
+  [
+   "Kippen: Becken langsam vor und zurück kippen",
+   "tilting: slowly tilt your pelvis forward and back"
+  ],
+  [
+   "Kreisen: Becken langsam und groß kreisen",
+   "circling: slow, wide circles with your hips"
+  ],
+  [
+   "nur Kopf: nur der Kopf ist drin",
+   "only the head: only the head is inside"
+  ],
+  [
+   "nur der Kopf rein",
+   "only the head in"
+  ],
+  [
+   "ein Viertel rein",
+   "a quarter in"
+  ],
+  [
+   "drei Viertel rein",
+   "three quarters in"
+  ],
+  [
+   "halb rein",
+   "halfway in"
+  ],
+  [
+   "so tief es geht",
+   "as deep as you can"
+  ],
+  [
+   "drei Viertel",
+   "three quarters"
+  ],
+  [
+   "ein Viertel",
+   "one quarter"
+  ],
+  [
+   "nur Kopf",
+   "only the head"
+  ],
+  [
+   "Tiefe halb",
+   "Depth half"
+  ],
+  [
+   "kleine Stöße",
+   "small strokes"
+  ],
+  [
+   "halbe Stöße",
+   "half strokes"
+  ],
+  [
+   "lange Stöße",
+   "long strokes"
+  ],
+  [
+   "\\bGrinden\\b",
+   "grinding"
+  ],
+  [
+   "\\bHumpen\\b",
+   "humping"
+  ],
+  [
+   "\\bKippen\\b",
+   "tilting"
+  ],
+  [
+   "\\bKreisen\\b",
+   "circling"
+  ],
+  [
+   "\\bTief\\. ",
+   "Deep. "
+  ],
+  [
+   "Speed (\\d+) BPM",
+   "speed $1 BPM"
+  ],
+  [
+   "Tiefe (\\d+),(\\d) cm",
+   "depth $1.$2 centimetres"
+  ],
+  [
+   "Hub (\\d+),(\\d) cm",
+   "stroke $1.$2 centimetres"
+  ],
+  [
+   "Tiefe (\\d+) cm",
+   "depth $1 centimetres"
+  ],
+  [
+   "Hub (\\d+) cm",
+   "stroke $1 centimetres"
+  ],
+  [
+   "plus hundert",
+   "plus one hundred"
+  ],
+  [
+   "plus fünfzig",
+   "plus fifty"
+  ],
+  [
+   "minus hundert",
+   "minus one hundred"
+  ],
+  [
+   "\\bAufwärmen\\b",
+   "Warm-up"
+  ],
+  [
+   "\\bAusklang\\b",
+   "Cool-down"
+  ],
+  [
+   "\\bNachspüren\\b",
+   "Afterglow"
+  ],
+  [
+   "\\bNachbeben\\b",
+   "Aftershock"
+  ],
+  [
+   "\\bHalten\\b",
+   "Hold"
+  ],
+  [
+   "\\bIntensiv\\b",
+   "Intense"
+  ],
+  [
+   "\\bTiefenstoß",
+   "Deep thrust"
+  ],
+  [
+   "\\bMaschinengewehr\\b",
+   "Machine gun"
+  ],
+  [
+   "\\bExtrem\\b",
+   "Extreme"
+  ],
+  [
+   "Zum Schluss",
+   "To finish"
+  ],
+  [
+   "Prostata-Fokus",
+   "Prostate focus"
+  ],
+  [
+   "\\bVerweigerung\\b",
+   "Denial"
+  ],
+  [
+   "Der Schnelle",
+   "The quick one"
+  ],
+  [
+   "Der Genießer",
+   "The connoisseur"
+  ],
+  [
+   "Der Stürmische",
+   "The rough one"
+  ],
+  [
+   "Der Unsichere",
+   "The shy one"
+  ],
+  [
+   "Der Vertraute",
+   "The regular"
+  ],
+  [
+   "Der Ausdauernde",
+   "The stamina guy"
+  ],
+  [
+   "Der gut Bestückte",
+   "The well-hung one"
+  ],
+  [
+   "Der Kontrolleur",
+   "The controller"
+  ],
+  [
+   "Der Tiefgänger",
+   "The deep diver"
+  ],
+  [
+   "Der Rammler",
+   "The pounder"
+  ],
+  [
+   "Der Prostata-Kenner",
+   "The prostate expert"
+  ],
+  [
+   "Der Entspannte",
+   "The relaxed one"
+  ],
+  [
+   "Der Betrunkene",
+   "The drunk one"
+  ],
+  [
+   "Der Romantiker",
+   "The romantic"
+  ],
+  [
+   "Der VIP",
+   "The VIP"
+  ],
+  [
+   "Doppelpack",
+   "Double pack"
+  ],
+  [
+   "Junggesellenabschied",
+   "Bachelor party"
+  ],
+  [
+   "\\bPartner\\b",
+   "Partner"
+  ],
+  [
+   "hört auf",
+   "stops"
+  ],
+  [
+   "zieht raus",
+   "pulls out"
+  ],
+  [
+   "Feierabend\\. Ruhig atmen\\. Danach Haut prüfen, Notiz\\.",
+   "Done for today. Breathe calmly. Then check your skin, take a note."
+  ],
+  [
+   "Ruhig atmen\\. Danach Haut prüfen, Notiz\\.",
+   "Breathe calmly. Then check your skin, take a note."
+  ]
+ ]
+}
