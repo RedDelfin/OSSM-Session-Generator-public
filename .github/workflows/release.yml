@@ -93,7 +93,10 @@ jobs:
               --build-dir $S/.pio/build/production --output $S/.pio/build/production/web-installer.bin
             n="OSSM_V1-4MB_${MOTOR}"; [ "$ST" = "UNTESTED" ] && n="${n}-UNTESTED"
             cp $S/.pio/build/production/web-installer.bin "out/${n}_${TAG}_FLASH-AT-0x0.bin"
+            rm -rf build-$MOTOR   # disk space: runner was full after v1.0.0 (post steps failed)
           done
+          rm -rf stock legacy
+          df -h . | tail -1
       - name: Build M5 (Core2, CoreS3)
         working-directory: own/firmware-m5
         run: |
