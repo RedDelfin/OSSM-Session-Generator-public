@@ -67,6 +67,6 @@ In the generator under "Sprachansagen": **Sprache** (language), **Ansagen** (pac
 Note: so far only mantras, tasks and style lines are in the packs. Block announcements and the user interface are still German.
 
 ## Toys – `web/public/toys.json`
-The generator reads this file at start. Fields per toy: `name`, `durchmesser` (diameter cm, also "3.6–6.1"), `laenge` (length), `einfuehrbar` (insertable: tip to holder), `bisKranz` (tip to widest point), `typ` (`maschine`/`reiten`/`beide` = machine/riding/both), `komplettRaus` (may come fully out); optional `aktiv` (false = not preselected), `spot` (good for prostate/G-spot), `gross` (large), `maxTiefe` (max depth cm), `maxBpm`. Machine depth = insertable − tip to widest point. Session codes only work with the same toy list.
+The generator reads this file at start. Fields per toy: `name`, `durchmesser` (diameter cm, also "3.6–6.1"), `laenge` (length), `einfuehrbar` (insertable: tip to holder), `bisKranz` (tip to the glans ridge – the part you still want to have inside you), `typ` (`maschine`/`reiten`/`beide` = machine/riding/both), `komplettRaus` (may come fully out); optional `aktiv` (false = not preselected), `spot` (good for prostate/G-spot), `gross` (large), `maxTiefe` (max depth cm), `maxBpm`. Machine depth = insertable − tip to the glans ridge. Session codes only work with the same toy list.
 
-*(coming with the next update)* Name, length, diameter, type (machine/riding) and favourite toy. Mount every toy so that the entry point is at the same M5 depth (see `SAFETY.md`).
+Mount every toy so that the entry point is at the same M5 depth (see `SAFETY.md`).

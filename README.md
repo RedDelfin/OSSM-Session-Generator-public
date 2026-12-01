@@ -17,7 +17,7 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 
 **Session generator (web page on the phone)**
 - **Plans complete sessions** from a few choices: duration (quickie to 60 min or endless with a finale button), hardness 1–5, course (steady build-up, random, "taken hard", role play with several partners in a row, riding only), warm-up, finale.
-- **Profiles** (e.g. *Abwechslungsreich* = varied, *Spot-Fokus*, *Sanft* = gentle, *Quickie*, *Überrasch mich* = surprise me) and a **"Mistress" button** that rolls all settings for you (only from the toys you allowed).
+- **Profiles** (e.g. *Abwechslungsreich* = varied, *Spot-Fokus*, *Sanft* = gentle, *Quickie*, *Überrasch mich* = surprise me) and an **"Owned" button** (normal / merciless) that rolls all settings for you (only from the toys you allowed).
 - **Positions** from a catalogue grouped by setup (floor, pillow, stool, kitchen counter, chair, standing), each with a **stick-figure sketch**. Changes stay within the same setup where possible; a real setup change gets its own card and the clock stops.
 - **Toy-aware:** each toy has its insertable length; the generator never plans deeper than the toy allows, picks toys by size for "rough" moments and never uses the toy mounted on the machine for riding in the same session.
 - **Spot focus** (prostate / G-spot): set depth and stroke of your spot once ("Spot hier" = spot here), and spot blocks hit exactly that point – optionally with edging at the spot.
@@ -43,7 +43,7 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 - Has its own safety limits (see below), so a broken page or a lost phone cannot push the machine beyond them.
 
 ## Safety built in
-- **Your limits first:** maximum speed, depth (in cm inside the body) and stroke – nothing in a session, a profile, the partner page or the Mistress button can go beyond them.
+- **Your limits first:** maximum speed, depth (in cm inside the body) and stroke – nothing in a session, a profile, the partner page or the Owned button can go beyond them.
 - **Entry point:** you set where the head of the toy has passed the entrance. All depths count from there, so limits stay correct when the position changes.
 - **Slow re-entry:** whenever the toy has been fully out (stop card, "out and in" moments), the machine moves back to the entry point at only **20 mm/s**, then continues.
 - **Average speed limit** (stroke × BPM) per block, checked again on the M5 (max. 750 mm/s). Load rules: above 120 BPM max. 60 s, above 180 BPM max. 30 s at a time.
