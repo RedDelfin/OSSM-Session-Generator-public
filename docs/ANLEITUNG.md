@@ -14,7 +14,7 @@ Vorher **`SICHERHEIT.md` lesen.** Diese Anleitung führt vom Auspacken bis zur e
 | Not-Aus | Pilztaster in der Zuleitung oder Netzstecker in Reichweite. |
 
 ## 1. Firmware flashen
-Im Release zwei Dateien: `…_core2_….bin` (M5) und `OSSM-…GEN1….bin` (OSSM, passend zu deinem Motor).
+Im Release je M5-Modell eine Datei (`M5-core2_…`, `M5-cores3_…`) und je Motor eine OSSM-Datei (`OSSM_V1-4MB_iHSV57_…` oder `OSSM_V1-4MB_57AIM30-UNTESTED_…`). Die OSSM-Datei muss zu **deinem Motor** passen. Nach dem Verbinden zeigt die Testseite `vm`: 1600 = iHSV57, 1000 = 57AIM30.
 1. https://espressif.github.io/esptool-js/ in Chrome/Edge öffnen.
 2. Gerät per USB-C an den PC, **Baudrate 115200** (schneller bricht beim Core2 oft ab), Connect.
 3. Datei an **Adresse 0x0**, Program. Bei Abbruch: kurzes Kabel direkt am PC, kein Hub, ggf. erst „Erase Flash“.
@@ -22,11 +22,27 @@ Im Release zwei Dateien: `…_core2_….bin` (M5) und `OSSM-…GEN1….bin` (OSS
 5. DIP-Schalter am Servo nicht verändern.
 
 ## 2. Seiten bei Cloudflare
-1. Repository auf GitHub forken (eigene Kopie).
-2. dash.cloudflare.com → Workers & Pages → Erstellen → Worker → Mit Git verbinden → deinen Fork, Branch `main`.
-3. Build-Befehl leer, Deploy-Befehl `npx wrangler deploy`. Einstellungen kommen aus `wrangler.jsonc`.
-4. Nach dem Deploy: Link `https://<name>.<dein-konto>.workers.dev`. **Nicht öffentlich teilen** – wer ihn kennt, kann einen Raum anlegen (steuern kann er damit nichts; unbenutzte Räume werden nach 7 Tagen gelöscht). Optional: Cloudflare-Ratenregel oder Cloudflare Access für `/api/room`.
-5. Eigenen Generator gestalten (Toys, Ansagen, Sprache): siehe `ANPASSEN.md`.
+1. Repository auf GitHub **forken** (Knopf „Fork“ oben rechts) – deine eigene Kopie, die du ändern kannst. (Liegt das Repository schon in deinem eigenen Konto: überspringen – das eigene Repository kann und muss man nicht forken.)
+2. **Cloudflare Zugriff geben:** https://github.com/settings/installations → **Cloudflare Workers and Pages** → **Configure** → Repository access: deinen Fork hinzufügen (oder „All repositories“) → **Save**. Sonst taucht das Repository bei Cloudflare nicht auf. (Die App wird beim ersten Verbinden in Schritt 3 installiert.)
+3. dash.cloudflare.com → **Workers & Pages** → **Erstellen** → **Repository importieren** (Mit Git verbinden) → deinen Fork wählen.
+4. Einstellungen:
+   | Feld | Wert |
+   |---|---|
+   | Projekt-/Worker-Name | `ossm-session-generator` – muss zu `"name"` in `web/wrangler.jsonc` passen (sonst bricht der Build ab; anderer Name → an beiden Stellen ändern) |
+   | Branch | `main` |
+   | Build-Befehl | leer |
+   | Deploy-Befehl | `npx wrangler deploy` |
+   | **Stammverzeichnis (Pfad)** | **`web`** – dort liegt `wrangler.jsonc`, nicht im Hauptordner |
+5. **Deploy.** Erster Build ca. 1 min. Jeder spätere Commit auf `main` wird automatisch neu ausgerollt.
+6. Dein Link: `https://ossm-session-generator.<dein-konto>.workers.dev` (steht in der Worker-Übersicht). **Nicht öffentlich teilen** – wer ihn kennt, kann einen Raum anlegen (steuern kann er damit nichts; unbenutzte Räume werden nach 7 Tagen gelöscht). Optional: Cloudflare-Ratenregel oder Cloudflare Access für `/api/room`.
+7. Prüfen: Link öffnen → Titel „OSSM Session Generator“; `<dein-link>/test.html` öffnet die Testseite.
+8. Eigenen Generator gestalten (Toys, Ansagen, Sprache): siehe `ANPASSEN.md`.
+
+| Problem | Lösung |
+|---|---|
+| Repository nicht in der Cloudflare-Liste | Schritt 2 (Zugriff der GitHub-App). |
+| Build: „Missing entry-point“ / wrangler.jsonc nicht gefunden | Stammverzeichnis muss `web` sein. |
+| Build: Name passt nicht | Worker-Name und `"name"` in `web/wrangler.jsonc` gleich machen. |
 
 ## 3. Erster Start (ohne Körper)
 1. OSSM einschalten, nichts vor die Maschine: sie homt (fährt beide Enden an).

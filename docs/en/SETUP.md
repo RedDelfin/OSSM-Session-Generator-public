@@ -24,11 +24,27 @@ The release contains one M5 file per model (`M5-core2_…`, `M5-cores3_…`) and
 5. Do not change the DIP switches on the servo.
 
 ## 2. Pages on Cloudflare
-1. Fork the repository on GitHub (your own copy).
-2. dash.cloudflare.com → Workers & Pages → Create → Worker → Connect to Git → your fork, branch `main`.
-3. Build command empty, deploy command `npx wrangler deploy`. Settings come from `wrangler.jsonc`.
-4. After deploying: link `https://<name>.<your-account>.workers.dev`. **Do not share it publicly** – anyone who knows it can create a room (rooms cannot control your machine without your host key; unused rooms are deleted after 7 days). Optional: add a Cloudflare rate-limiting rule or Cloudflare Access for `/api/room`.
-5. Make the generator your own (toys, announcements, language): see `CUSTOMIZE.md`.
+1. **Fork** the repository on GitHub (button "Fork" top right) – this is your own copy that you can change. (If the repository is already in your own account, skip this – you cannot fork your own repository and you do not need to.)
+2. **Give Cloudflare access to it:** https://github.com/settings/installations → **Cloudflare Workers and Pages** → **Configure** → Repository access: add your fork (or "All repositories") → **Save**. Without this the repository does not show up in Cloudflare. (The app is installed the first time you connect Cloudflare to GitHub in step 3.)
+3. dash.cloudflare.com → **Workers & Pages** → **Create** → **Import a repository** (Connect to Git) → choose your fork.
+4. Settings:
+   | Field | Value |
+   |---|---|
+   | Project / Worker name | `ossm-session-generator` – must match `"name"` in `web/wrangler.jsonc` (otherwise the build fails; to use another name, change it in both places) |
+   | Branch | `main` |
+   | Build command | empty |
+   | Deploy command | `npx wrangler deploy` |
+   | **Root directory (path)** | **`web`** – `wrangler.jsonc` lives there, not in the top folder |
+5. **Deploy.** First build takes about a minute. Every later commit to `main` deploys again automatically.
+6. Your link: `https://ossm-session-generator.<your-account>.workers.dev` (shown in the Worker overview). **Do not share it publicly** – anyone who knows it can create a room (rooms cannot control your machine without your host key; unused rooms are deleted after 7 days). Optional: add a Cloudflare rate-limiting rule or Cloudflare Access for `/api/room`.
+7. Check: open the link → page title "OSSM Session Generator"; `<your-link>/test.html` opens the test page.
+8. Make the generator your own (toys, announcements, language): see `CUSTOMIZE.md`.
+
+| Problem | Fix |
+|---|---|
+| Repository not in the Cloudflare list | Step 2 (GitHub app access). |
+| Build: "Missing entry-point" / wrangler.jsonc not found | Root directory must be `web`. |
+| Build: name mismatch | Worker name and `"name"` in `web/wrangler.jsonc` must be the same. |
 
 ## 3. First start (without a body)
 1. Switch on the OSSM, nothing in front of the machine: it homes (drives to both ends).
