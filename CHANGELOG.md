@@ -2,7 +2,10 @@
 
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
-## Unreleased – first public release
+## Unreleased
+- New announcement pack **man/bottom · mistress** (German and English, female voice): for men who want to be dominated by a woman, without the sissy role.
+
+## 1.0.0 – 2026-12-01 – first public release
 ### Generator (web)
 - Plans complete sessions: duration (quickie, 20–60 min, endless with finale button), hardness 1–5, courses (build-up, random, taken hard, partner night role play, cowgirl only), warm-up, finale, cool-down.
 - Profiles (varied, spot focus, gentle, quickie, surprise me …) and a "Mistress" button that rolls all settings from your allowed toys.

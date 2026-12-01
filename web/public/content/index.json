@@ -20,6 +20,12 @@
    "datei": "de/schwul-master.json"
   },
   {
+   "id": "de-bottom-mistress",
+   "name": "Mann/Bottom · Mistress (guter Junge)",
+   "sprache": "de",
+   "datei": "de/bottom-mistress.json"
+  },
+  {
    "id": "en-woman-master",
    "name": "Woman · Master (good girl)",
    "sprache": "en",
@@ -30,6 +36,12 @@
    "name": "Gay/Bottom · Master (good boy)",
    "sprache": "en",
    "datei": "en/gay-master.json"
+  },
+  {
+   "id": "en-bottom-mistress",
+   "name": "Man/Bottom · Mistress (good boy)",
+   "sprache": "en",
+   "datei": "en/bottom-mistress.json"
   }
  ]
 }
