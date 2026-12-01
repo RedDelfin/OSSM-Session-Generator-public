@@ -56,7 +56,8 @@
     catch(err){INH.err.push('Paket '+id+': '+err.message);ui();return false}}
   // ---------------------------------------------------------------- Stimme
   function voicesFor(lang){try{return speechSynthesis.getVoices().filter(v=>(v.lang||'').toLowerCase().startsWith(lang))}catch(e){return []}}
-  INH.voice=function(){const n=LS.get('inh_voice');if(!n)return null;try{return speechSynthesis.getVoices().find(v=>v.name===n)||null}catch(e){return null}};
+  // gewaehlte Stimme nur, wenn sie zur aktuellen Sprache passt (sonst liest z. B. eine deutsche Stimme englischen Text)
+  INH.voice=function(){const n=LS.get('inh_voice');if(!n)return null;try{const v=speechSynthesis.getVoices().find(v=>v.name===n);return v&&(v.lang||'').toLowerCase().startsWith(INH.lang()==='en'?'en':'de')?v:null}catch(e){return null}};
   // Phase 2: gesprochene Generator-Texte (deutsch) per Regel-Liste uebersetzen; was nicht passt, bleibt deutsch
   // Koerper-Angaben des Pakets (koerper.penis / koerper.cage, Standard true = Original Sissy). false -> Texte ohne Penis/Cage.
   const KBR={penis:[[/Hände weg vom Penis\./g,'Hände weg.'],[/Hände frei \(nie Penis\)\./g,'Hände frei.']],
