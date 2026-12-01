@@ -3,6 +3,7 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+- New announcement pack **neutral · trainer** (German and English): no role, no gender, calm coaching; texts without penis/cage, "spot" instead of prostate. **Default for new devices: English + neutral · trainer.**
 - "Mistress" button renamed to **"Owned"** (gender-neutral); single-shape test removed from the generator (use the shape lab); "Spot: depth" instead of "Prostate spot".
 - **Safety:** depth is never deeper than the machine toy, checked centrally for every block (warm-up ramping to a longer toy, spot depth and fixed positions could exceed short toys). No change for toys of 12 cm and more.
 - No machine toy selected: the replacement toy is never the riding toy, no crash with a single toy.

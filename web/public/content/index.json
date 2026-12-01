@@ -2,6 +2,12 @@
  "_hinweis": "Liste der Ansagen-Pakete. Eigenes Paket: Datei kopieren, Texte ändern, hier eintragen.",
  "pakete": [
   {
+   "id": "de-neutral-trainer",
+   "name": "Neutral · Trainer",
+   "sprache": "de",
+   "datei": "de/neutral-trainer.json"
+  },
+  {
    "id": "de-sissy-mistress",
    "name": "Sissy · Mistress (Original)",
    "sprache": "de",
@@ -24,6 +30,12 @@
    "name": "Mann/Bottom · Mistress (guter Junge)",
    "sprache": "de",
    "datei": "de/bottom-mistress.json"
+  },
+  {
+   "id": "en-neutral-trainer",
+   "name": "Neutral · Trainer",
+   "sprache": "en",
+   "datei": "en/neutral-trainer.json"
   },
   {
    "id": "en-woman-master",

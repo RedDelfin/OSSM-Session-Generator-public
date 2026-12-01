@@ -1,0 +1,57 @@
+{
+ "id": "de-neutral-trainer",
+ "name": "Neutral · Trainer",
+ "sprache": "de",
+ "angesprochen": "neutral",
+ "sprecher": "trainer",
+ "stimme": "",
+ "koerper": {
+  "penis": false,
+  "cage": false,
+  "spot": "Spot"
+ },
+ "mantra": [
+  "Ich lasse los.",
+  "Ausatmen, Beckenboden lösen.",
+  "Ich bin ganz hier.",
+  "Nur spüren, nicht festhalten.",
+  "Tiefer atmen, weiter öffnen.",
+  "Ich darf genießen.",
+  "Ruhig und weich bleiben."
+ ],
+ "mantraHart": [
+  "Halten. Atmen.",
+  "Nicht ausweichen.",
+  "Weich bleiben, auch jetzt.",
+  "Du schaffst das."
+ ],
+ "aufgaben": [
+  "Beckenboden lösen, fünf Mal ausatmen",
+  "Augen schließen, nur spüren",
+  "Bei jedem Stoß hörbar ausatmen",
+  "Kiefer und Schultern lösen",
+  "Nicht gegenhalten, weich bleiben",
+  "Langsam bis zehn zählen, dabei tief atmen",
+  "Drei tiefe Atemzüge, dabei weiter öffnen"
+ ],
+ "stil": {
+  "s": [
+   "Ganz weich werden.",
+   "Atmen und genießen.",
+   "Du darfst dich fallen lassen.",
+   "Langsam öffnen, alles ist gut.",
+   "Gut so. Weiter so.",
+   "Spür jede Bewegung."
+  ],
+  "d": [
+   "Halten. Nicht ausweichen.",
+   "Gleich wird es intensiver.",
+   "Bleib dran.",
+   "Nicht wegziehen. Ganz aufnehmen.",
+   "Konzentrier dich auf den Rhythmus.",
+   "Still halten und spüren.",
+   "Weiter. Du schaffst das."
+  ],
+  "x": []
+ }
+}

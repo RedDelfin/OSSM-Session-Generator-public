@@ -1,0 +1,58 @@
+{
+ "id": "en-neutral-trainer",
+ "name": "Neutral · Trainer",
+ "sprache": "en",
+ "angesprochen": "neutral",
+ "sprecher": "trainer",
+ "stimme": "",
+ "koerper": {
+  "penis": false,
+  "cage": false,
+  "spot": "Spot"
+ },
+ "mantra": [
+  "I let go.",
+  "Breathe out, relax my pelvic floor.",
+  "I am fully here.",
+  "Just feel, don't hold on.",
+  "Breathe deeper, open further.",
+  "I may enjoy this.",
+  "Stay calm and soft."
+ ],
+ "mantraHart": [
+  "Hold. Breathe.",
+  "Don't pull away.",
+  "Stay soft, even now.",
+  "You can do this."
+ ],
+ "aufgaben": [
+  "Relax your pelvic floor, breathe out five times",
+  "Close your eyes, just feel",
+  "Breathe out loud with every stroke",
+  "Loosen your jaw and shoulders",
+  "Don't push back, stay soft",
+  "Count slowly to ten, breathing deeply",
+  "Three deep breaths, opening further"
+ ],
+ "stil": {
+  "s": [
+   "Soften completely.",
+   "Breathe and enjoy.",
+   "You may let go.",
+   "Open slowly, everything is fine.",
+   "Good. Keep going.",
+   "Feel every movement."
+  ],
+  "d": [
+   "Hold. Don't pull away.",
+   "It's about to get more intense.",
+   "Stay with it.",
+   "Don't pull away. Take all of it.",
+   "Focus on the rhythm.",
+   "Hold still and feel.",
+   "Keep going. You can do this."
+  ],
+  "x": []
+ },
+ "uebersetzung": "en/ansagen.json"
+}
