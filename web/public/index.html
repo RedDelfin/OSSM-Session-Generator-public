@@ -20,6 +20,8 @@ h1{font-size:20px;margin:4px 0 10px}
 label{display:inline-flex;align-items:center;gap:6px;margin:3px 10px 3px 0}
 button{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-size:16px;margin:3px 4px 3px 0}
 button.s{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+button:disabled{opacity:.4;cursor:not-allowed}
+#aumsg{margin-top:6px;padding:8px 10px;border-radius:8px;font-size:14px;border-left:4px solid #e0a030;background:rgba(224,160,48,.12)}#aumsg.err{border-left-color:#e74c3c;background:rgba(231,76,60,.12)}#aumsg.ok{border-left-color:#2ecc71;background:rgba(46,204,113,.10)}
 select{font-size:16px;padding:6px;border-radius:8px}
 .big{font-size:44px;font-weight:700;color:var(--ac);line-height:1}
 .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -49,13 +51,14 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label style="display:block;margin-top:6px"><input type="checkbox" id="auto"> Maschine automatisch steuern (M5 per Bluetooth)</label>
 <label style="display:block;margin-top:4px"><input type="checkbox" id="stf"> Streaming-Formen: ca. 20–30 % der Zeit zwischen zwei Pausen mit Streaming-Formen. Wechsel nur in Pausen ab 6 s.</label>
 <select id="stfOnly" hidden><option value="">alle (normal)</option></select><!-- Einzel-Form testen: Formen-Labor (formen.html) -->
-<div class="row" style="margin-top:6px"><button onclick="auConnect()">M5 verbinden</button><span class="v" id="aust">getrennt</span></div>
+<div class="row" style="margin-top:6px"><button id="aucbtn" onclick="auConnect()">M5 verbinden</button><span class="v" id="aust">getrennt</span></div>
 <div class="row" style="margin-top:4px"><button id="aufbtn" onclick="auFreeBtn()">Freigabe holen</button> <span class="k">Freigabe: <b id="aufst">aus</b></span></div>
 <div class="row hidden" id="auapr" style="margin-top:4px"><button id="auaprbtn" onclick="auApproach()">Langsam auf Tiefe fahren</button> <span class="k" style="font-size:12px">10 BPM, 0,5 cm Hub. Tiefe am M5 drehen (0,5 cm je Raste), dann „Eintritt hier“.</span></div>
 <div class="row" style="margin-top:4px"><label>iPhone weg: <select id="aulost" onchange="auLostSave()"><option value="W">weiterlaufen (Hinweis am M5, Mitte = Pause)</option><option value="S">sanft auf 30 BPM, nach 60 s Pause</option><option value="P">sofort Pause</option></select></label></div>
+<div id="aumsg" class="hidden" role="status" aria-live="polite"></div>
 <div class="k" id="auinfo" style="margin-top:4px;font-size:13px"></div>
 <div class="k" id="offst" style="margin-top:4px;font-size:12px">Offline-Speicher: prüfe …</div>
-<div class="mut" id="auhint" style="margin-top:4px">Nur in Bluefy. Vorher an der M5 mit der OSSM verbinden und im Home-Screen bleiben.</div>
+<div class="mut" id="auhint" style="margin-top:4px">iPhone/iPad: nur in Bluefy. Android/PC: Chrome oder Edge. Vorher an der M5 mit der OSSM verbinden und im Home-Screen bleiben.</div>
 </div>
 <div class="card" id="bkbar">
 <div id="bkinfo" class="v">Letztes Backup: nie</div>
@@ -1758,7 +1761,7 @@ function auFreeBtn(){
   AU.apr=false;auW('OFF');auW('GEN:0');auLog('Knopf Freigabe beenden');auUi();return}
  if(!AU.limS)AU.limS=15;
  auW(auLimStr(null));auW('LOST:'+auLostMode());auW('GEN:1');auLog('Knopf Freigabe holen');
- alertMsg('Am M5-Display GENERATOR FREIGEBEN antippen (30 s). M5 muss auf Home stehen.');
+ alertMsg('Am M5-Display GENERATOR FREIGEBEN antippen (30 s). M5 muss auf Home stehen.');auUi();
 }
 function auApproach(){
  const j=AU.last||{};
@@ -1778,7 +1781,42 @@ function auUi(){
   if(ap)ap.classList.toggle('hidden',!(AU.connected&&j.g&&!(running&&AU.sess)));
   if($('auaprbtn'))$('auaprbtn').textContent=AU.apr?'Anfahren stoppen':'Langsam auf Tiefe fahren';}
  const j=AU.last||{},s=!AU.connected?'getrennt':!j.c?'verbunden, OSSM nicht gekoppelt':j.g?(j.hold?'Generator aktiv – PAUSE an der M5':'Generator aktiv'):j.arm?'wartet auf BESTAETIGEN':'verbunden';
- if($('aust'))$('aust').textContent=s;auRunUi();
+ if($('aust'))$('aust').textContent=s;auBtns();auNext();auRunUi();
+}
+/* Fehlerbehandlung: Knöpfe sperren, wenn sie nichts bewirken können */
+function auBtns(){
+ const j=AU.last||{},c=$('aucbtn'),f=$('aufbtn');
+ if(c){c.disabled=!!AU.connecting||!navigator.bluetooth;c.textContent=AU.connecting?'Verbinde …':AU.connected?'M5 neu verbinden':'M5 verbinden'}
+ if(f){const ok=AU.connected&&(j.c||j.g);f.disabled=!ok;f.title=ok?'':!AU.connected?'Erst „M5 verbinden“.':'Die M5 ist nicht mit der OSSM verbunden.'}
+}
+/* Fehlerbehandlung: Hinweis direkt in der M5-Karte – was fehlt und was als Nächstes zu tun ist */
+function auNext(){
+ const e=$('aumsg');if(!e)return;const j=AU.last||{};let t='',k='';
+ if(!navigator.bluetooth){t=auNoBtTxt();k='err'}
+ else if(AU.connecting)t='Verbinde mit der M5 … Im Auswahlfenster „OSSM-M5-GEN-S“ wählen.';
+ else if(!AU.connected&&AU.recon)t='Verbindung zur M5 verloren. Verbinde automatisch neu … M5 eingeschaltet und in Reichweite?';
+ else if(!AU.connected&&AU.err){t=AU.err;k=AU.errSoft?'':'err'}
+ else if(!AU.connected)t='So geht es: 1. OSSM einschalten (ohne Toy) und Homing abwarten. 2. M5 einschalten, mit der OSSM verbinden, im Home-Screen lassen. 3. „M5 verbinden“.';
+ else if(!j.c&&!j.g){t='Browser ist mit der M5 verbunden, aber die M5 hat keine Verbindung zur OSSM. OSSM einschalten und Homing abwarten, dann an der M5 mit der OSSM verbinden und im Home-Screen bleiben. „Freigabe holen“ geht erst danach.';k='err'}
+ else if(j.arm&&!j.g)t='Am M5-Display GENERATOR FREIGEBEN antippen (30 s).';
+ else if(!j.g){t='Bereit. „Freigabe holen“, dann am M5-Display bestätigen.';k='ok'}
+ else if(j.hold)t='Freigabe aktiv – PAUSE an der M5. Mitte drücken = weiter.';
+ else{t='Freigabe aktiv.';k='ok'}
+ e.textContent=t;e.className=k;e.classList.toggle('hidden',!t);
+}
+function auNoBtTxt(){
+ return navigator.brave?'Bluetooth ist in Brave abgeschaltet. brave://flags öffnen, „Web Bluetooth API“ aktivieren, Brave neu starten. Oder Chrome/Edge nehmen.'
+  :'Dieser Browser kann kein Bluetooth. iPhone/iPad: Seite in Bluefy öffnen. Android/PC: Chrome oder Edge.'}
+/* Fehlerbehandlung: Bluetooth-Fehler in verständliche Hinweise übersetzen. null = still (Auswahl abgebrochen). */
+function auErrTxt(e){
+ const n=(e&&e.name)||'',m=String((e&&e.message)||e||'');
+ if(/globally disabled/i.test(m))return auNoBtTxt();
+ if(n==='NotFoundError'&&/cancel/i.test(m))return null;
+ if(n==='NotFoundError'&&/adapter|available/i.test(m))return 'Bluetooth ist aus oder nicht verfügbar. Bluetooth am Gerät einschalten.';
+ if(n==='NotFoundError')return 'Keine M5 gefunden. M5 eingeschaltet, in Reichweite und nicht mit einem anderen Handy/Tab verbunden?';
+ if(n==='SecurityError'||n==='NotAllowedError')return 'Bluetooth wurde vom Browser blockiert. Website-Berechtigung für Bluetooth erlauben (Schloss-Symbol in der Adresszeile).';
+ if(n==='NetworkError')return 'M5 nicht erreichbar. M5 neu starten, näher rangehen, andere Verbindungen zur M5 trennen, dann erneut verbinden.';
+ return 'M5 verbinden fehlgeschlagen: '+m;
 }
 function auRunUi(){
  if(!$('aurun'))return;
@@ -1787,12 +1825,15 @@ function auRunUi(){
  $('aurbtn').classList.toggle('hidden',!AU.lost);
 }
 async function auConnect(){
- if(!navigator.bluetooth){alertMsg('Kein Bluetooth: Seite in Bluefy öffnen.');return}
+ if(!navigator.bluetooth){AU.err=auNoBtTxt();auUi();alertMsg(AU.err);return}
+ if(AU.connecting)return;
+ AU.err='';AU.connecting=true;auUi();
  try{
   AU.dev=await navigator.bluetooth.requestDevice({filters:[{services:[AU_SVC]},{name:'OSSM-M5-GEN-S'}],optionalServices:[AU_SVC]});
   AU.dev.addEventListener('gattserverdisconnected',auDisc);AU.manual=false;
   await auOpen();
- }catch(e){alertMsg('M5 verbinden fehlgeschlagen: '+e.message)}
+ }catch(e){const t=auErrTxt(e);AU.errSoft=!t;AU.err=t||'Auswahl abgebrochen. Erneut „M5 verbinden“.';auLog('Verbinden: '+((e&&e.name)||'')+' '+((e&&e.message)||e));if(t)alertMsg(t)}
+ finally{AU.connecting=false;auUi()}
 }
 /* v7.0: Verbindung oeffnen (auch fuer automatisches Neuverbinden ohne Auswahlfenster) */
 async function auOpen(){
@@ -2366,6 +2407,7 @@ if(PM){document.body.classList.add('pm');
 
 
 try{const v=localStorage.getItem('au_lost');if(v&&document.getElementById('aulost'))document.getElementById('aulost').value=v}catch(e){}
+try{auUi()}catch(e){}   // Fehlerbehandlung: Knöpfe und Hinweis gleich beim Laden richtig setzen
 </script><script src="/qr-lib.js"></script><script src="/fern-host.js"></script><script>/* Etappe B: Offline-Speicher */
 (function(){const t=document.getElementById('offst');function sh(x){if(t)t.textContent=x}
  if(!('serviceWorker' in navigator)){sh('Offline-Speicher: in diesem Browser nicht möglich – Seite nicht neu laden, solange kein Netz da ist.');return}
