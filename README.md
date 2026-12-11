@@ -60,17 +60,19 @@ These are aids, not a guarantee. Read [`docs/en/SAFETY.md`](docs/en/SAFETY.md).
 | **Motor** | **iHSV57 servo – tested** (maxRPM 2400 → max. 1600 mm/s). **DIP switches: S1 off, S2–S6 on = 800 pulses per revolution** (the stock setting) – do not change them.<br>**57AIM30 standard motor – own firmware file, untested** (stock 1500 rpm → max. 1000 mm/s, stock homing). **57AIM30 testers wanted** – see the release notes. Flash the file that matches your motor. |
 | **M5Stack Core2** | The remote and safety link. Flashed with the firmware from this repo. **Tested.** |
 | M5Stack CoreS3 / CoreS3 SE | Firmware builds (same code base as MarcoB979's remote), but **untested** – testers welcome. Test without a body first. Other M5 models are not supported. |
-| **Phone** | iPhone with the **Bluefy** browser (Safari has no Web Bluetooth). Android/PC with Chrome should work but is not tested. |
-| **Cloudflare account** | Free plan is enough. Hosts the pages and the remote-control room from your own fork. |
+| **Phone** | iPhone with the **Bluefy** browser (Safari has no Web Bluetooth). Android/PC with Chrome should work but is not tested. Brave: enable Web Bluetooth under `brave://flags` first. |
+| **Cloudflare account** | Free plan is enough. Hosts the pages and the remote-control room as a **Worker** from your own fork. |
 | **For flashing** | PC with Chrome or Edge, USB-C data cable (esptool-js in the browser, 115200 baud). |
 | **Emergency stop** | Mushroom switch in the power line or the plug within reach – always. |
 
 ## Getting started
 1. **Read** [`docs/en/SAFETY.md`](docs/en/SAFETY.md).
 2. **Flash** the OSSM and the M5 Core2 – [`docs/en/SETUP.md`](docs/en/SETUP.md), step 1.
-3. **Fork** this repo and deploy the pages to Cloudflare – step 2.
+3. **Fork** this repo and deploy it to Cloudflare as a **Worker** (not Pages) – step 2.
 4. **First start without a body**, set your limits and the entry point – steps 3 and 4.
 5. **Make it yours:** toys, announcement packs, language, defaults – [`docs/en/CUSTOMIZE.md`](docs/en/CUSTOMIZE.md).
+
+What is one-time setup, what to do **before every session**, and how to get updates: [`docs/en/SETUP.md` → What to do when](docs/en/SETUP.md#what-to-do-when).
 
 German: [`docs/ANLEITUNG.md`](docs/ANLEITUNG.md) · [`docs/SICHERHEIT.md`](docs/SICHERHEIT.md) · [`docs/ANPASSEN.md`](docs/ANPASSEN.md)
 
