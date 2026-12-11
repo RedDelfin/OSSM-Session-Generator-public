@@ -3,6 +3,8 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+- **Remote connection more robust:** the partner page shows why joining was refused (link expired/invalid, player slot taken, too many viewers); a hanging player connection is freed after 6 s; signalling for up to 4 cameras is no longer throttled; the link stays valid while the generator is connected and expires 12 h after the session ends.
+- New button **"Free the player slot"** in the generator (also during a session): disconnects only the player, link, cameras and viewers stay; the partner page offers **"Rejoin"**.
 - New announcement pack **neutral · trainer** (German and English): no role, no gender, calm coaching; texts without penis/cage, "spot" instead of prostate. **Default for new devices: English + neutral · trainer.**
 - "Mistress" button renamed to **"Owned"** (gender-neutral); single-shape test removed from the generator (use the shape lab); "Spot: depth" instead of "Prostate spot".
 - **Safety:** depth is never deeper than the machine toy, checked centrally for every block (warm-up ramping to a longer toy, spot depth and fixed positions could exceed short toys). No change for toys of 12 cm and more.

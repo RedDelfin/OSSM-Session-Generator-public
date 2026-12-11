@@ -250,7 +250,7 @@ function hvBuild(){if(el('fhView'))return;const v=document.createElement('div');
   const B=(id,t,st)=>'<button id="'+id+'" style="'+(st||'')+'">'+t+'</button>';
   const adj=(lab,vid,id,d,mn,mx)=>'<div class="row" style="align-items:center;gap:6px;margin:4px 0"><span style="min-width:130px">'+lab+'</span><button data-hv="'+id+'" data-d="-'+d+'" data-mn="'+mn+'" data-mx="'+mx+'">−</button><b id="'+vid+'" style="min-width:80px;text-align:center">–</b><button data-hv="'+id+'" data-d="'+d+'" data-mn="'+mn+'" data-mx="'+mx+'">+</button></div>';
   v.innerHTML='<div class="card"><b>Fernbedienung · Direkt</b><div id="hvConn" style="margin-top:6px"></div>'+
-   '<div class="row" style="margin-top:6px">'+B('hvReM5','M5 neu verbinden')+B('hvReRoom','Raum neu verbinden')+B('hvCopy','Mitspieler-Link kopieren')+B('hvTok','Link neu (alle trennen)')+'</div></div>'+
+   '<div class="row" style="margin-top:6px">'+B('hvReM5','M5 neu verbinden')+B('hvReRoom','Raum neu verbinden')+B('hvCopy','Mitspieler-Link kopieren')+B('hvTok','Link neu (alle trennen)')+B('hvKick','Mitspieler-Platz freigeben')+'</div></div>'+
    '<div class="card"><div class="k">Stellung</div><div id="hvPos" style="font-size:22px;font-weight:600">–</div><div id="hvSk"></div><div class="k" id="hvState" style="margin-top:6px">–</div><div id="hvVals" style="margin-top:6px"></div></div>'+
    '<div class="card"><b>Deine Grenzen</b> <span class="k">(wirken sofort)</span>'+adj('Tiefe max (im Körper)','hvLd','gtfc',.25,.5,40)+adj('Hub max','hvLh','ghbc',.5,.5,40)+adj('Speed max','hvLs','gsp',5,15,240)+adj('Hub max ab 140 BPM','hvL14','hc140c',.5,.5,40)+'</div>'+
    '<div class="card"><div class="row">'+B('hvStop','STOPP','background:#c0392b;font-size:20px;padding:14px 22px')+B('hvPause','Pause / Weiter')+B('hvAllow','Partner aus')+B('hvEnd','Direkt beenden')+'</div></div>'+
@@ -263,7 +263,7 @@ function hvBuild(){if(el('fhView'))return;const v=document.createElement('div');
   el('hvEnd').onclick=()=>stopDirect('von dir beendet');
   el('hvReM5').onclick=async()=>{try{if(AU.dev){await auOpen()}else await auConnect()}catch(e){}hvConn()};
   el('hvReRoom').onclick=()=>{connect();setTimeout(hvConn,800)};
-  el('hvCopy').onclick=()=>el('fhCopy').click();el('hvTok').onclick=()=>el('fhTok').click()}
+  el('hvCopy').onclick=()=>el('fhCopy').click();el('hvTok').onclick=()=>el('fhTok').click();el('hvKick').onclick=()=>{el('fhKick').click();hvNote('Mitspieler-Platz freigegeben')}}
 // ---------- UI ----------
 function init(){
   const card=el('aucard');if(!card||el('fhCard'))return;
@@ -271,6 +271,7 @@ function init(){
   d.innerHTML='<summary><b>Fernbedienung empfangen</b> <span class="k" style="font-size:12px">R0 · Direkt</span></summary>'+
    '<div class="k" id="fhSt" style="margin:6px 0;font-size:13px">kein Raum</div>'+
    '<div class="row"><button id="fhNew">Raum anlegen</button> <button id="fhTok">Link neu (alle trennen)</button></div>'+
+   '<div class="row"><button id="fhKick">Mitspieler-Platz freigeben</button> <span class="mut">trennt nur den Mitspieler (auch wenn er hängt). Link, Kameras und Zuschauer bleiben. Er tippt dann „Erneut beitreten“, du gibst die Steuerung wieder frei.</span></div>'+
    '<div class="row" style="margin-top:4px"><input id="fhLink" readonly style="width:100%;font-size:13px" placeholder="Mitspieler-Link"> <button id="fhCopy">Mitspieler-Link kopieren</button></div>'+
    '<div class="row" style="margin-top:4px"><input id="fhLinkW" readonly style="width:100%;font-size:13px" placeholder="Zuschauer-Link"> <button id="fhCopyW">Zuschauer-Link kopieren</button></div>'+
    '<div class="row" style="margin-top:4px"><select id="fhCamNo"><option value="1">Kamera 1</option><option value="2">Kamera 2</option><option value="3">Kamera 3</option><option value="4">Kamera 4</option></select> <button id="fhCam">Kamera-Link kopieren</button> <button class="s" id="fhCamN">Kamera-Links neu</button></div><input id="fhCamL" readonly style="width:100%;font-size:13px;margin-top:4px" placeholder="Kamera-Link (nur für deine Geräte)">'+
@@ -281,6 +282,7 @@ function init(){
   card.appendChild(d);
   el('fhNew').onclick=()=>{if(FH.room&&!confirm('Neuen Raum anlegen? Der alte Link gilt dann nicht mehr.'))return;makeRoom()};
   el('fhTok').onclick=()=>{if(!FH.room){alertMsg('Erst Raum anlegen.');return}wsSend({t:'newToken'})};
+  el('fhKick').onclick=()=>{if(!FH.room){alertMsg('Erst Raum anlegen.');return}wsSend({t:'kick'});alertMsg('Mitspieler-Platz ist frei. Er kann mit demselben Link erneut beitreten.')};
   el('fhCopyW').onclick=()=>{const t=el('fhLinkW').value;if(!t){alertMsg('Zuschauer-Link kommt, sobald der Raum verbunden ist.');return}(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alertMsg('Zuschauer-Link kopiert.')).catch(()=>{el('fhLinkW').select()})};
   el('fhCopy').onclick=()=>{const t=el('fhLink').value;if(!t)return;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alertMsg('Link kopiert.')).catch(()=>{el('fhLink').select()})};
   el('fhAllow').onclick=()=>{if(!FH.ws||FH.ws.readyState!==1){alertMsg('Raum nicht verbunden – verbinde neu.');connect();return}const on=!FH.peers.allowed;wsSend({t:'allow',on});if(!on){FH.tgt.run=false;if(FH.on)auW('OFF')}};
@@ -456,12 +458,13 @@ function msHook(name){const f=window[name];if(typeof f!=='function'||f.__ms)retu
 function msUi(){const c=el('msCard');if(!c)return;c.classList.toggle('hidden',!MS.on)}
 function msBuild(){const run=el('run');if(!run||el('msCard'))return;const d=document.createElement('div');d.className='card hidden';d.id='msCard';
   d.innerHTML='<b>Mitspielen</b> <span class="k">(Partner greift ein)</span><div id="msPeer" style="margin-top:4px;font-weight:600">–</div><div class="k" id="msOff" style="margin-top:4px">–</div>'+
-   '<div class="row" style="margin-top:4px"><button id="msReset">Verschiebung zurücksetzen</button> <button id="msAus">Partner aus</button></div>'+
+   '<div class="row" style="margin-top:4px"><button id="msReset">Verschiebung zurücksetzen</button> <button id="msAus">Partner aus</button> <button id="msKick">Mitspieler-Platz freigeben</button></div>'+
    '<div class="k" id="msEv" style="white-space:pre-wrap;font-size:13px;margin-top:4px"></div>';
   run.insertBefore(d,run.firstChild);
   el('msReset').onclick=()=>{MS.off={p:0,d:0,h:0};msEv('Du: Verschiebung zurückgesetzt')};
   el('msAus').onclick=()=>{if(!FH.ws||FH.ws.readyState!==1){alertMsg('Raum nicht verbunden – verbinde neu.');connect();return}
-    const on=!FH.peers.allowed;wsSend({t:'allow',on});if(!on)MS.off={p:0,d:0,h:0};msEv(on?'Du: Partner darf steuern':'Du: Partner aus')};ui()}
+    const on=!FH.peers.allowed;wsSend({t:'allow',on});if(!on)MS.off={p:0,d:0,h:0};msEv(on?'Du: Partner darf steuern':'Du: Partner aus')};
+  el('msKick').onclick=()=>{el('fhKick').click();MS.off={p:0,d:0,h:0};msEv('Du: Mitspieler-Platz freigegeben – er tippt „Erneut beitreten“, dann „Partner darf steuern“')};ui()}
 function msInit(){
   if(!FH.orig){FH.orig=window.auW;window.auW=msWrap}
   msHook('zuHart');msHook('hot');msBuild();

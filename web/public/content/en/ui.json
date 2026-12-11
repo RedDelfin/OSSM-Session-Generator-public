@@ -854,7 +854,21 @@
   "Spot: Tiefe (cm im Körper, ab Eintritt)": "Spot: depth (cm inside, from entry)",
   "#. Backup speichern (oben). #. Profil laden, z. B. „Abwechslungsreich“, oder Owned drücken. #. Start. #. Am Ende Bericht ausfüllen und speichern.": "#. Save a backup (top). #. Load a profile, e.g. “Abwechslungsreich” (varied), or press Owned. #. Start. #. At the end fill in and save the report.",
   "Owned: Die Maschine hat die Kontrolle. Achte auf den Beep.": "Owned: the machine is in control. Listen for the beep.",
-  "Owned": "Owned"
+  "Owned": "Owned",
+  "Mitspieler-Platz freigeben": "Free the player slot",
+  "trennt nur den Mitspieler (auch wenn er hängt). Link, Kameras und Zuschauer bleiben. Er tippt dann „Erneut beitreten“, du gibst die Steuerung wieder frei.": "disconnects only the player (even if the connection hangs). Link, cameras and viewers stay. They tap “Rejoin”, then you allow control again.",
+  "Mitspieler-Platz ist frei. Er kann mit demselben Link erneut beitreten.": "The player slot is free. They can rejoin with the same link.",
+  "Mitspieler-Platz freigegeben": "Player slot freed",
+  "Link ungültig – im Generator wurde ein neuer erzeugt. Neuen Link vom Gegenüber holen.": "Link invalid – a new one was created in the generator. Get the new link from your counterpart.",
+  "Link abgelaufen (gilt # Stunden nach Session-Ende). Neuen Link vom Gegenüber holen.": "Link expired (valid for # hours after the session). Get a new link from your counterpart.",
+  "Diesen Raum gibt es nicht mehr. Neuen Link vom Gegenüber holen.": "This room no longer exists. Get a new link from your counterpart.",
+  "Mitspieler-Platz ist gerade belegt (anderes Gerät aktiv). Neuer Versuch … „Nur zuschauen“ geht.": "Player slot is taken right now (another device is active). Retrying … “Just watch” works.",
+  "Schon # Zuschauer verbunden. Neuer Versuch …": "Already # viewers connected. Retrying …",
+  "Auf einem anderen Gerät oder Tab geöffnet – hier getrennt.": "Opened on another device or tab – disconnected here.",
+  "Erneut beitreten": "Rejoin",
+  "Verbinde …": "Connecting …",
+  "Verbindung fehlgeschlagen, neuer Versuch …": "Connection failed, retrying …",
+  "Neuen Link einfügen.": "Paste a new link."
  },
  "phrasen": {
   "Danach: ": "Next: ",

@@ -43,6 +43,8 @@ const CAM_MAX = 4;   // N24: Kameras 1-4
 async function camVisOf(storage) { const v = await storage.get("camVis"); return v && typeof v === "object" ? v : { 1: true }; }
 const REACTS = ["👍", "👎", "😂", "🔥", "😈", "😲", "❤️", "👏"];   // 27.11.: Reaktionen (Mitspieler + Zuschauer) im Chat
 const MAX_WATCHERS = 2;
+const SIG_MAX_MSG_PER_S = 80;     // r9w: Signalisierung (SDP/want) beim Aufbau vieler Kameras
+const PARTNER_STALE_S = 6;         // r9w: Partner ohne Nachricht so lange -> gilt als weg, neuer Partner ersetzt ihn
 const MEDIA_ROLES = ["camera", "partner", "watcher", "host"];   // host: Ton am iPhone (R3b)
 
 function randHex(bytes) {
@@ -86,6 +88,16 @@ export default {
   },
 };
 
+// r9w: Verbindung annehmen und sofort mit Grund schliessen (HTTP-Fehler beim Upgrade sieht der Browser nicht)
+function wsReject(e) {
+  const pair = new WebSocketPair();
+  const [client, server] = Object.values(pair);
+  server.accept();
+  try { server.send(JSON.stringify({ t: "err", e })); } catch (_) {}
+  server.close(4003, e);
+  return new Response(null, { status: 101, webSocket: client });
+}
+
 export class Room extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
@@ -112,7 +124,7 @@ export class Room extends DurableObject {
     // WebSocket beitreten
     const role = url.searchParams.get("role");
     const hostKey = await this.ctx.storage.get("hostKey");
-    if (!hostKey) return json({ e: "raum_unbekannt" }, 404);
+    if (!hostKey) return role === "partner" || role === "watcher" ? wsReject("raum_unbekannt") : json({ e: "raum_unbekannt" }, 404);
 
     if (role === "host" || role === "camera") {
       // R3: Kamera hat einen eigenen Schluessel (nur Video), nie den Host-Schluessel
@@ -128,10 +140,23 @@ export class Room extends DurableObject {
       // 26.11.: Partner nur mit Partner-Token; Zuschauer mit Zuschauer-Token (oder Partner-Token)
       const tok = url.searchParams.get("token");
       const okTok = role === "partner" ? tok === partnerToken : (tok === partnerToken || (!!watchToken && tok === watchToken));
-      if (!tok || !okTok) return json({ e: "token_falsch" }, 403);
-      if (Date.now() > expires) return json({ e: "token_abgelaufen" }, 403);
-      if (role === "partner" && this.ctx.getWebSockets("partner").length > 0) return json({ e: "partner_schon_verbunden" }, 409);
-      if (role === "watcher" && this.ctx.getWebSockets("watcher").length >= MAX_WATCHERS) return json({ e: "zu_viele_zuschauer" }, 409);
+      // r9w: Ablehnung als WebSocket mit Grund (Code 4003), sonst sieht die Seite nur „Verbindung weg“
+      if (!tok || !okTok) return wsReject("token_falsch");
+      // r9y: solange der Host (Generator) verbunden ist, laeuft der Link nicht ab – Ablauf zaehlt erst ab Session-Ende
+      const hostOn = this.ctx.getWebSockets("host").some((h) => h.readyState === 1);
+      if (hostOn) await this.ctx.storage.put("expires", Date.now() + TOKEN_TTL_MS);
+      else if (Date.now() > expires) return wsReject("token_abgelaufen");
+      if (role === "partner") {
+        // r9w: haengende Partner-Verbindung (Handy gesperrt, Netz weg) blockierte den Platz -> ersetzen,
+        // wenn sie seit PARTNER_STALE_S nichts gesendet hat (lebender Partner pingt jede Sekunde)
+        const now = Math.floor(Date.now() / 1000);
+        for (const o of this.ctx.getWebSockets("partner")) {
+          const a = o.deserializeAttachment() || {};
+          if (now - (a.sec || 0) > PARTNER_STALE_S) { try { o.close(4000, "ersetzt"); } catch (_) {} }
+        }
+        if (this.ctx.getWebSockets("partner").some((o) => o.readyState === 1 && now - ((o.deserializeAttachment() || {}).sec || 0) <= PARTNER_STALE_S)) return wsReject("partner_schon_verbunden");
+      }
+      if (role === "watcher" && this.ctx.getWebSockets("watcher").filter((o) => o.readyState === 1).length >= MAX_WATCHERS) return wsReject("zu_viele_zuschauer");
     } else {
       return json({ e: "rolle_unbekannt" }, 400);
     }
@@ -149,7 +174,7 @@ export class Room extends DurableObject {
       { const m = (await this.ctx.storage.get("muted")) || []; if (m.includes(no)) await this.ctx.storage.put("muted", m.filter((x) => x !== no)); }   // 27.11.: neuer Zuschauer startet nie stumm
     }
     const nm = (url.searchParams.get("name") || "").replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, 20);
-    server.serializeAttachment({ role, id, sec: 0, n: 0, no, nm });
+    server.serializeAttachment({ role, id, sec: Math.floor(Date.now() / 1000), n: 0, sn: 0, no, nm });   // r9w: sec = zuletzt gehoert
     server.send(JSON.stringify({ t: "hello", id }));
     await this.broadcastPeers();
     return new Response(null, { status: 101, webSocket: client });
@@ -223,10 +248,12 @@ export class Room extends DurableObject {
     // Raten-Grenze fuer den Partner
     if (role === "partner" || role === "watcher") {
       const sec = Math.floor(Date.now() / 1000);
-      if (att.sec !== sec) { att.sec = sec; att.n = 0; }
-      att.n++;
+      // r9w: WebRTC-Signale (4 Kameras + Ton beim Aufbau) eigenes, hoeheres Limit – sie fielen sonst unter die 20/s
+      const isSig = typeof raw === "string" && raw.startsWith('{"t":"sig"');
+      if (att.sec !== sec) { att.sec = sec; att.n = 0; att.sn = 0; }
+      if (isSig) att.sn = (att.sn || 0) + 1; else att.n++;
       ws.serializeAttachment(att);
-      if (att.n > PARTNER_MAX_MSG_PER_S) return;
+      if (isSig ? att.sn > SIG_MAX_MSG_PER_S : att.n > PARTNER_MAX_MSG_PER_S) return;
     }
 
     let msg;
@@ -360,8 +387,9 @@ export class Room extends DurableObject {
       } else if (t === "pcfg" || t === "pres") {   // R1b: Erlaubnis / Antwort nur an den Partner
         this.send("partner", { ...msg, t });
       } else if (t === "kick") {
-        for (const p of this.ctx.getWebSockets("partner")) p.close(4001, "vom_host_getrennt");
-        if (msg.watchers === true) for (const w of this.ctx.getWebSockets("watcher")) w.close(4001, "vom_host_getrennt");
+        // r9x: auch haengende Verbindung (try), Platz ist danach sofort frei; Link bleibt gueltig
+        for (const p of this.ctx.getWebSockets("partner")) { try { p.close(4001, "vom_host_getrennt"); } catch (_) {} }
+        if (msg.watchers === true) for (const w of this.ctx.getWebSockets("watcher")) { try { w.close(4001, "vom_host_getrennt"); } catch (_) {} }
         await this.ctx.storage.put("allowed", false);
         await this.broadcastPeers();
       } else if (t === "wtoken") {   // 26.11.: Zuschauer-Token holen (alte Raeume: erst anlegen)
@@ -390,6 +418,8 @@ export class Room extends DurableObject {
     if (role === "partner" || role === "host") {
       const others = this.ctx.getWebSockets(role).filter((o) => o !== ws && o.readyState === 1);
       if (others.length === 0) await this.ctx.storage.put("allowed", false);
+      // r9y: Host geht -> Link gilt ab jetzt noch TOKEN_TTL_MS (nicht ab Erstellung)
+      if (role === "host" && others.length === 0) await this.ctx.storage.put("expires", Date.now() + TOKEN_TTL_MS);
     }
     // 27.11.: Stummschaltung gilt nur fuer die Sitzung des Zuschauers – geht er, wird seine Nummer frei (sonst blieb Z1 fuer immer stumm)
     if (role === "watcher") {
