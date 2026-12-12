@@ -99,7 +99,8 @@
       '<label>Sprache <select id="inhLang">'+langs.map(l=>'<option value="'+l+'"'+(l===lang?' selected':'')+'>'+({de:'Deutsch',en:'English'}[l]||l)+'</option>').join('')+'</select></label> '+
       '<label>Ansagen <select id="inhPack">'+packsFor(lang).map(x=>'<option value="'+esc(x.id)+'"'+(x.id===cur?' selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label><br>':'')+
       '<label>Eigenes Paket <input type="file" id="inhFile" accept=".json,application/json" style="max-width:12em"></label>'+(custGet()?' <button type="button" id="inhDel">entfernen</button>':'')+'<br>'+
-      '<label>Stimme <select id="inhVoice"><option value="">Automatisch</option>'+vs.map(v=>'<option'+(v.name===vsel?' selected':'')+'>'+v.name+'</option>').join('')+'</select></label>'+hint+
+      '<label>Stimme <select id="inhVoice"><option value="">Automatisch</option>'+vs.map(v=>'<option value="'+esc(v.name)+'"'+(v.name===vsel?' selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label> <button type="button" id="inhTry">▶ Probe</button>'+hint+
+      (function(){const a=INH.autoVoice&&INH.autoVoice();return a?'<div class="k">Automatisch = '+esc(a.name)+'</div>':''})()+
       (INH.err.length?'<div class="k" style="color:#e88">Inhalt: '+esc(INH.err.join(' · '))+' – eingebaute Texte bleiben.</div>':'');
     const L=document.getElementById('inhLang');if(L)L.onchange=()=>{LS.set('inh_lang',L.value);const p=packsFor(L.value)[0];if(p){LS.set('inh_pack',p.id);loadPack(p.id)}else ui()};
     const P=document.getElementById('inhPack');if(P)P.onchange=()=>{LS.set('inh_pack',P.value);loadPack(P.value)};
@@ -112,6 +113,9 @@
         setList();LS.set('inh_lang',custEntry(p).sprache);LS.set('inh_pack','eigen');loadPack('eigen')})};
     const D=document.getElementById('inhDel');if(D)D.onclick=()=>{try{localStorage.removeItem(CUST)}catch(e){}if(LS.get('inh_pack')==='eigen'){try{localStorage.removeItem('inh_pack')}catch(e){}}location.reload()};
     const V=document.getElementById('inhVoice');if(V)V.onchange=()=>{LS.set('inh_voice',V.value)};
+    /* Stimmen-Probe (12.12.): spricht einen kurzen Satz mit der gewaehlten Stimme (Automatisch = Stimme passend zum Paket) */
+    const TB=document.getElementById('inhTry');if(TB)TB.onclick=()=>{try{speechSynthesis.cancel();const en=INH.lang()==='en',u=new SpeechSynthesisUtterance(en?'This is how I sound. Breathe calmly, relax the pelvis.':'So klinge ich. Ruhig atmen, Becken lösen.');
+      const n=V&&V.value,v=n?speechSynthesis.getVoices().find(x=>x.name===n):INH.autoVoice();if(v)u.voice=v;u.lang=v?v.lang:(en?'en-US':'de-DE');speechSynthesis.speak(u)}catch(e){}};
   }
   // ---------------------------------------------------------------- Start
   async function start(){
