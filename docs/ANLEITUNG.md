@@ -13,6 +13,16 @@ Vorher **`SICHERHEIT.md` lesen.** Diese Anleitung führt vom Auspacken bis zur e
 | PC mit Chrome oder Edge, USB-C-Datenkabel | Zum Flashen. |
 | Not-Aus | Pilztaster in der Zuleitung oder Netzstecker in Reichweite. |
 
+## Was wann zu tun ist
+| Wann | Was | Schritt |
+|---|---|---|
+| **Einmal** | OSSM und M5 flashen. | 1 |
+| **Einmal** | Repository forken und bei Cloudflare ausrollen. | 2 |
+| **Einmal**, und wieder nach Wechsel der Toys oder ihrer Montage | Grenzen, Eintrittspunkt (und Spot) setzen. | 3, 4 |
+| **Vor jeder Session** – in dieser Reihenfolge | 1. OSSM einschalten, nichts vor der Maschine, homen lassen. 2. M5 einschalten und mit der OSSM verbinden (**Verbinden**); im Home-Screen lassen. 3. Deinen Link öffnen (iPhone: Bluefy; Android/PC: Chrome oder Edge) → **M5 verbinden** → **Freigabe holen** → roter Knopf an der M5. | 3 |
+| **Nach Änderungen an deinem Fork** (Toys, Texte, Standards) | Commit auf `main` – Cloudflare rollt in 1–2 Minuten automatisch aus. Seite neu laden. | 2, `ANPASSEN.md` |
+| **Wenn dieses Projekt ein Update bekommt** | GitHub → dein Fork → **Sync fork** → **Update branch**. Cloudflare rollt die neue Version automatisch aus. Hast du dieselben Dateien geändert, fragt GitHub ggf. nach Konflikten. Steht in den Release-Notes neue Firmware: neu flashen. | 1, 2 |
+
 ## 1. Firmware flashen
 Im Release je M5-Modell eine Datei (`M5-core2_…`, `M5-cores3_…`) und je Motor eine OSSM-Datei (`OSSM_V1-4MB_iHSV57_…` oder `OSSM_V1-4MB_57AIM30-UNTESTED_…`). Die OSSM-Datei muss zu **deinem Motor** passen. Nach dem Verbinden zeigt die Testseite `vm`: 1600 = iHSV57, 1000 = 57AIM30.
 1. https://espressif.github.io/esptool-js/ in Chrome/Edge öffnen.
@@ -21,28 +31,36 @@ Im Release je M5-Modell eine Datei (`M5-core2_…`, `M5-cores3_…`) und je Moto
 4. Für das zweite Gerät wiederholen.
 5. DIP-Schalter am Servo nicht verändern.
 
-## 2. Seiten bei Cloudflare
+## 2. Bei Cloudflare ausrollen (Worker)
+> Der Generator läuft als **Cloudflare Worker** (mit kleinem Speicher für den Fernbedienungs-Raum), **nicht** als Cloudflare-*Pages*-Projekt. Nicht *Erstellen → Pages* benutzen.
+
 1. Repository auf GitHub **forken** (Knopf „Fork“ oben rechts) – deine eigene Kopie, die du ändern kannst. (Liegt das Repository schon in deinem eigenen Konto: überspringen – das eigene Repository kann und muss man nicht forken.)
-2. **Cloudflare Zugriff geben:** https://github.com/settings/installations → **Cloudflare Workers and Pages** → **Configure** → Repository access: deinen Fork hinzufügen (oder „All repositories“) → **Save**. Sonst taucht das Repository bei Cloudflare nicht auf. (Die App wird beim ersten Verbinden in Schritt 3 installiert.)
-3. dash.cloudflare.com → **Workers & Pages** → **Erstellen** → **Repository importieren** (Mit Git verbinden) → deinen Fork wählen.
-4. Einstellungen:
+2. dash.cloudflare.com → **Workers & Pages** → **Erstellen** → **Repository importieren** (Import a repository).
+3. **GitHub verbinden (nur beim ersten Mal).** Steht dein Fork nicht in der Liste: über den Knopf ein GitHub-Konto verbinden/hinzufügen. GitHub fragt dann, ob die App **Cloudflare Workers and Pages** installiert werden soll: das Konto mit deinem Fork wählen → *Only select repositories* → deinen Fork (oder *All repositories*) → **Install & Authorize**. Zurück bei Cloudflare den Fork wählen.
+   - Vorher musst du auf GitHub nichts tun. Bis zu diesem Schritt zeigt GitHub „There aren't any GitHub Apps installed on this repository“ – das ist richtig so.
+   - Fork fehlt später trotzdem: https://github.com/settings/installations → **Cloudflare Workers and Pages** → **Configure** → Fork hinzufügen → **Save**.
+4. Einstellungen (Seite „Set up your application“):
    | Feld | Wert |
    |---|---|
-   | Projekt-/Worker-Name | `ossm-session-generator` – muss zu `"name"` in `web/wrangler.jsonc` passen (sonst bricht der Build ab; anderer Name → an beiden Stellen ändern) |
-   | Branch | `main` |
+   | **Projektname** | `ossm-session-generator` – **Cloudflare trägt den Repository-Namen vor (`ossm-session-generator-public`): ändern.** Muss zu `"name"` in `web/wrangler.jsonc` passen (anderer Name → an beiden Stellen ändern). |
    | Build-Befehl | leer |
-   | Deploy-Befehl | `npx wrangler deploy` |
-   | **Stammverzeichnis (Pfad)** | **`web`** – dort liegt `wrangler.jsonc`, nicht im Hauptordner |
-5. **Deploy.** Erster Build ca. 1 min. Jeder spätere Commit auf `main` wird automatisch neu ausgerollt.
-6. Dein Link: `https://ossm-session-generator.<dein-konto>.workers.dev` (steht in der Worker-Übersicht). **Nicht öffentlich teilen** – wer ihn kennt, kann einen Raum anlegen (steuern kann er damit nichts; unbenutzte Räume werden nach 7 Tagen gelöscht). Optional: Cloudflare-Ratenregel oder Cloudflare Access für `/api/room`.
-7. Prüfen: Link öffnen → Titel „OSSM Session Generator“; `<dein-link>/test.html` öffnet die Testseite.
-8. Eigenen Generator gestalten (Toys, Ansagen, Sprache): siehe `ANPASSEN.md`.
+   | Deploy-Befehl | `npx wrangler deploy` (meist vorausgefüllt) |
+   | Preview-Befehl, „Enable Preview builds“ | so lassen (nicht nötig) |
+   | **Erweiterte Einstellungen (Advanced settings) → Pfad (Path)** | **`/web`** – standardmäßig zugeklappt und leicht zu übersehen. Der Standard `/` geht nicht, weil `wrangler.jsonc` in `web/` liegt. |
+   | Branch (falls angezeigt) | `main` |
+5. **Deploy.** Roter Text unter dem Projektnamen wie „This Worker does not exist on this account“ ist vor dem ersten Ausrollen normal. Passiert bei **Deploy** nichts oder erscheint `WorkerResource.getWorkerResult: response missing default_environment.script`: Seite neu laden, Einstellungen neu eintragen, erneut ausrollen.
+6. Auf den Build warten: etwa 1–2 Minuten. Fortschritt und Fehler: Worker → **Deployments** (Build-Log). Jeder spätere Commit auf `main` wird automatisch neu ausgerollt – ebenfalls mit ein bis zwei Minuten Verzögerung.
+7. Dein Link: `https://ossm-session-generator.<dein-konto>.workers.dev` (steht in der Worker-Übersicht). **Nicht öffentlich teilen** – wer ihn kennt, kann einen Raum anlegen (steuern kann er damit nichts; unbenutzte Räume werden nach 7 Tagen gelöscht). Optional: Cloudflare-Ratenregel oder Cloudflare Access für `/api/room`.
+8. Prüfen: Link öffnen → Titel „OSSM Session Generator“; `<dein-link>/test.html` öffnet die Testseite.
+9. Eigenen Generator gestalten (Toys, Ansagen, Sprache): siehe `ANPASSEN.md`.
 
 | Problem | Lösung |
 |---|---|
-| Repository nicht in der Cloudflare-Liste | Schritt 2 (Zugriff der GitHub-App). |
-| Build: „Missing entry-point“ / wrangler.jsonc nicht gefunden | Stammverzeichnis muss `web` sein. |
-| Build: Name passt nicht | Worker-Name und `"name"` in `web/wrangler.jsonc` gleich machen. |
+| Fork nicht in der Cloudflare-Liste | Schritt 3 (GitHub verbinden / App-Zugriff auf den Fork). |
+| Roter Fehler unter dem Projektnamen, **Deploy** tut nichts | Seite neu laden, Einstellungen neu eintragen (Schritt 5). |
+| Build: „Missing entry-point“ / wrangler.jsonc nicht gefunden | Erweiterte Einstellungen → Pfad muss `/web` sein. |
+| Build: Name passt nicht | Projektname und `"name"` in `web/wrangler.jsonc` gleich machen. |
+| Seite nach einem Commit noch alt | Build läuft noch oder ist fehlgeschlagen: Worker → **Deployments**. Danach Seite neu laden. |
 
 ## 3. Erster Start (ohne Körper)
 1. OSSM einschalten, nichts vor die Maschine: sie homt (fährt beide Enden an).
@@ -75,6 +93,8 @@ Beim Reiten sagt der Generator keine Zentimeter an, sondern Stufen:
 | Problem | Lösung |
 |---|---|
 | M5 nicht in der Bluefy-Liste | M5 neu starten, Bluefy neu öffnen, Abstand verringern. |
+| **M5 verbinden** tut in Brave nichts | Brave schaltet Web Bluetooth ab: `brave://flags` → „Web Bluetooth API“ → Enabled → Brave neu starten. Oder Chrome/Edge nehmen. |
+| „verbunden, OSSM nicht gekoppelt“, **Freigabe holen** ausgegraut | Die M5 ist nicht mit der OSSM verbunden: OSSM einschalten, homen lassen, dann an der M5 **Verbinden** und im Home-Screen bleiben. |
 | Flashen bricht ab | 115200 Baud, anderes Kabel, kein USB-Hub. |
 | Bild/Ton geht nicht in einem WLAN | Manche Netze blockieren direkte Verbindungen; Handynetz probieren. |
 | Einstellungen weg (iPhone) | Safari/Bluefy löschen Webseiten-Daten nach längerer Nichtnutzung → regelmäßig **Backup speichern**. |
