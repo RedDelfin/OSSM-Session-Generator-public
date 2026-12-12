@@ -1,7 +1,7 @@
 /* ui-lang.js – Oberflaeche Englisch (Phase 2b, 30.11.2026), fuer alle Seiten.
  * content/en/ui.json: „exakt“ (Zahlen als #) und „phrasen“ (Bausteine fuer zusammengesetzte Texte, laengste zuerst).
  * Uebersetzt Textknoten, Platzhalter, Titel, Seitentitel und alert/confirm/prompt; das deutsche Original bleibt am Knoten (Rueckweg).
- * Generator: Sprache kommt vom Ansagen-Paket (inhalt.js). Andere Seiten: gespeicherte Wahl (ui_lang), sonst Browser-Sprache; kleiner DE/EN-Knopf.
+ * Generator: Sprache kommt vom Ansagen-Paket (inhalt.js). Andere Seiten: gespeicherte Wahl (ui_lang), sonst Englisch; kleiner DE/EN-Knopf.
  * Lizenz: CC BY-SA 4.0. */
 (function(){
   const UI={on:false,ex:null,ph:[],cache:new Map(),obs:null,pre:null,set:null};window.UIL=UI;
@@ -39,7 +39,7 @@
   for(const f of ['alert','confirm','prompt']){const o=window[f];if(typeof o==='function')window[f]=function(m,...r){return o.call(window,UI.on?T(String(m)):m,...r)}}
   // Seiten ohne Ansagen-Paket: eigene Wahl + Knopf
   function auto(){if(document.getElementById('say'))return;   // Generator: Sprache kommt von inhalt.js
-    let l=null;try{l=localStorage.getItem('ui_lang')}catch(e){}if(!l)l=/^de\b/i.test(navigator.language||'')?'de':'en';
+    let l=null;try{l=localStorage.getItem('ui_lang')}catch(e){}if(!l)l='en';   // oeffentlich: Standard Englisch (12.12.)
     const b=document.createElement('button');b.id='uilBtn';b.type='button';b.setAttribute('data-noui','');b.textContent='EN';
     b.style.cssText='position:fixed;top:6px;right:6px;z-index:9999;padding:4px 8px;font-size:12px;border-radius:6px;opacity:.75';
     b.onclick=()=>{const n=UI.on?'de':'en';try{localStorage.setItem('ui_lang',n)}catch(e){}UI.set(n)};document.body.appendChild(b);UI.set(l)}
