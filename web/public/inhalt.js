@@ -64,6 +64,7 @@
   function vGender(v){const w=String(v.name||'').toLowerCase().split(/[^a-zäöü]+/);if(w.some(x=>VW.has(x)))return 'w';if(w.some(x=>VM.has(x)))return 'm';return ''}
   INH.autoVoice=function(){try{const g=INH.pack&&INH.pack.stimme;if(g!=='w'&&g!=='m')return null;const l=INH.lang()==='en'?'en':'de',main=l==='en'?'en-us':'de-de';
     const vs=voicesFor(l).filter(v=>vGender(v)===g);if(!vs.length)return null;
+    {const P={en:{m:['daniel']}}[l],pr=P&&P[g]||[];for(const n of pr){const v=vs.find(v=>String(v.name||'').toLowerCase().split(/[^a-zäöü]+/).includes(n));if(v)return v}}   /* 12.12.: bevorzugte Stimme (Englisch maennlich: Daniel) */
     return vs.find(v=>(v.lang||'').toLowerCase().replace('_','-')===main&&v.localService)||vs.find(v=>(v.lang||'').toLowerCase().replace('_','-')===main)||vs[0]}catch(e){return null}};
   // gewaehlte Stimme nur, wenn sie zur aktuellen Sprache passt (sonst liest z. B. eine deutsche Stimme englischen Text); sonst automatisch
   INH.voice=function(){const n=LS.get('inh_voice');try{if(n){const v=speechSynthesis.getVoices().find(v=>v.name===n);if(v&&(v.lang||'').toLowerCase().startsWith(INH.lang()==='en'?'en':'de'))return v}}catch(e){}return INH.autoVoice()};
