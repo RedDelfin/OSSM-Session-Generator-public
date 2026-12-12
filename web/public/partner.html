@@ -339,7 +339,7 @@ function aufRender(){const L=aufAll(),box=$('aufL');
     try{if(navigator.share){await navigator.share({text:t});$('aufMsg').textContent='Geteilt.';return}}catch(e){if(e&&e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(t);$('aufMsg').textContent='Code kopiert – per Nachricht schicken.'}catch(e){prompt('Code kopieren:',c)}});
   box.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{wsSend({t:'auftrag',code:aufCode(L[+b.dataset.r])});$('aufMsg').textContent='Gesendet …'})}
-function aufEdit(i){const L=aufAll();AUFED=i>=0?JSON.parse(JSON.stringify(L[i])):{n:'Auftrag '+(L.length+1),h:0,k:[]};AUFED.i=i;aufEdR()}
+function aufEdit(i){const L=aufAll();AUFED=i>=0?JSON.parse(JSON.stringify(L[i])):{n:((window.UIL&&UIL.on&&UIL.t)?UIL.t('Auftrag'):'Auftrag')+' '+(L.length+1),h:0,k:[]};AUFED.i=i;aufEdR()}
 // r9j: Dauer je Partner (Ausdauer multipliziert) und gesamt – zur Planung
 function aufPosHtml(sel){const G={};AUFPOS.p.forEach(x=>{(G[x[0]]=G[x[0]]||[]).push(...x[1])});return '<option value="">Stellung: Generator plant</option>'+Object.keys(G).map(g=>'<optgroup label="'+kqE(AUFPOS.g[g]||g)+'">'+G[g].map(n=>'<option value="'+kqE(n)+'"'+(n===sel?' selected':'')+'>'+kqE(n)+'</option>').join('')+'</optgroup>').join('')}
 function aufMin(m){return m?(m[0]===m[1]?'≈ '+m[0]+' min':'≈ '+m[0]+'–'+m[1]+' min'):''}   // eigene Kopie (kqMin ist beim Laden noch nicht da)
