@@ -420,7 +420,7 @@ static void genArmShow(bool show) {
     lv_obj_center(genArmBtn);
     lv_obj_set_style_bg_color(genArmBtn, lv_color_hex(0xC0392B), LV_PART_MAIN);
     lv_obj_t* l = lv_label_create(genArmBtn);
-    lv_label_set_text(l, "GENERATOR\nFREIGEBEN");
+    lv_label_set_text(l, "ARM\nGENERATOR");
     lv_obj_set_style_text_align(l, LV_TEXT_ALIGN_CENTER, LV_PART_MAIN);
     lv_obj_set_style_text_font(l, &lv_font_montserrat_24, LV_PART_MAIN);
     lv_obj_center(l);
@@ -827,7 +827,7 @@ static void genScrShow(bool show) {
     genScrHint = lv_label_create(genScr);
     lv_obj_set_style_text_font(genScrHint, &lv_font_montserrat_14, LV_PART_MAIN);
     lv_obj_set_style_text_color(genScrHint, lv_color_hex(0x888888), LV_PART_MAIN);
-    lv_label_set_text(genScrHint, "Mitte: Start/Pause   Links lang: Generator beenden");
+    lv_label_set_text(genScrHint, "Middle: start/pause   Hold left: end generator");
     lv_obj_align(genScrHint, LV_ALIGN_BOTTOM_MID, 0, 0);
     genScrMs = 0;
     genScrHintState = -1;
@@ -842,10 +842,10 @@ static void genScrUpdate() {
   const uint32_t now = millis();
   if (now - genScrMs < 200) return;
   genScrMs = now;
-  const char* st = genMode == GEN_MODE_SW ? "MODUSWECHSEL" : (genRun ? "LAEUFT" : "PAUSE");
+  const char* st = genMode == GEN_MODE_SW ? "MODE CHANGE" : (genRun ? "RUNNING" : "PAUSE");
   char head[64];
   snprintf(head, sizeof(head), "GEN  %s%s%s", st, genMode == GEN_MODE_ST ? "  (Stream)" : "",
-           genLost ? "  iPhone weg" : "");
+           genLost ? "  iPhone lost" : "");
   lv_label_set_text(genScrState, head);
   {   // 26.11.: Akku (Symbol + %), rot unter 20 %
     const int lv = screenBatteryLevel();
@@ -865,9 +865,9 @@ static void genScrUpdate() {
     const int8_t h = genLost ? 1 : 0;
     if (h != genScrHintState) {
       genScrHintState = h;
-      lv_label_set_text(genScrHint, h ? (genLostMode == GEN_LOST_WEITER ? "iPhone getrennt - laeuft weiter - Mitte = Pause"
-                                                                          : "iPhone getrennt - Mitte: Start/Pause")
-                                      : "Mitte: Start/Pause   Links lang: Generator beenden");
+      lv_label_set_text(genScrHint, h ? (genLostMode == GEN_LOST_WEITER ? "iPhone lost - keeps running - middle = pause"
+                                                                          : "iPhone lost - middle: start/pause")
+                                      : "Middle: start/pause   Hold left: end generator");
       lv_obj_set_style_text_color(genScrHint, lv_color_hex(h ? 0xE67E22 : 0x888888), LV_PART_MAIN);
     }
   }
@@ -884,7 +884,7 @@ static void genScrUpdate() {
   if (genRun && !genModeIsStreaming() && genRound(genBpmCur) != genRound(genBpm)) snprintf(cur, sizeof(cur), " (%.0f)", genBpmCur);
   char buf[240];
   snprintf(buf, sizeof(buf),
-           "Tempo  %3.0f BPM%s%s  max %.0f\nTiefe  %3.0f %%%s%s\nHub    %3.0f %%%s%s\nSens   %+4.0f%s\nMuster %s",
+           "Tempo  %3.0f BPM%s%s  max %.0f\nDepth  %3.0f %%%s%s\nStroke %3.0f %%%s%s\nSens   %+4.0f%s\nPattern %s",
            genBpm, cur, (genOv & 1) ? " H" : "", genBpmMax(),
            genLastD < 0 ? 0 : genLastD, dcm, (genOv & 2) ? " H" : "",
            genLastH < 0 ? 0 : genLastH, hcm, (genOv & 4) ? " H" : "",

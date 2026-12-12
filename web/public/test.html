@@ -52,7 +52,7 @@ table{border-collapse:collapse;font-size:14px}td{padding:2px 8px}
   <div class="row"><b>iPhone weg</b><select id="lLost"><option value="W" selected>weiterlaufen (Hinweis am M5, Mitte = Pause)</option><option value="S">sanft auf 30 BPM, nach 60 s Pause</option><option value="P">sofort Pause</option></select><button id="bLost">Senden</button></div>
   <div class="row"><b>LIM</b>BPM<input type="number" id="lS" value="240">Tiefe %<input type="number" id="lD" value="100">Hub %<input type="number" id="lH" value="100"><button id="bLim">Senden</button></div>
   <small>Schienenlänge von Hand (OSSM V1 kann sie nicht melden), wird in der M5 gespeichert.</small><br>
-  <small>Nach GEN:1 auf der M5 „GENERATOR FREIGEBEN“ antippen (30 s). Ohne PING-Lebenszeichen 2 s: Generator aus, sanft runter.</small>
+  <small>Nach GEN:1 auf der M5 „ARM GENERATOR“ antippen (30 s). Ohne PING-Lebenszeichen 2 s: Generator aus, sanft runter.</small>
 </div>
 
 <div class="card">
@@ -121,7 +121,7 @@ table{border-collapse:collapse;font-size:14px}td{padding:2px 8px}
   <div id="rawSt" class="mut" style="font-size:13px">–</div></div>
 <div class="card"><b>Log</b><div id="log"></div></div>
 <button id="stop">STOPP</button>
-<div id="rec"><div><b id="recT">M5 neu gestartet</b><span id="recS">Am M5 „GENERATOR FREIGEBEN“ antippen.<br>Danach geht es mit sanftem Hochlauf weiter.</span><br><br><button id="recArm">1. Freigabe anfragen</button> <button id="recGo">2. Werte senden + Start</button><br><br><button id="recX" class="sec">Schließen</button><br><small id="recDbg"></small></div></div>
+<div id="rec"><div><b id="recT">M5 neu gestartet</b><span id="recS">Am M5 „ARM GENERATOR“ antippen.<br>Danach geht es mit sanftem Hochlauf weiter.</span><br><br><button id="recArm">1. Freigabe anfragen</button> <button id="recGo">2. Werte senden + Start</button><br><br><button id="recX" class="sec">Schließen</button><br><small id="recDbg"></small></div></div>
 
 <script>
 const SVC='6f73736d-6765-6e00-8000-00805f9b0101',CMD='6f73736d-6765-6e00-8000-00805f9b0102',ST='6f73736d-6765-6e00-8000-00805f9b0103';

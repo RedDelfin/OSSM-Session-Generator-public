@@ -1904,7 +1904,7 @@ function auFreeBtn(){
   AU.apr=false;auW('OFF');auW('GEN:0');auLog('Knopf Freigabe beenden');auUi();return}
  if(!AU.limS)AU.limS=15;
  auW(auLimStr(null));auW('LOST:'+auLostMode());auW('GEN:1');auLog('Knopf Freigabe holen');if(running&&AU.sess){if(prepping||AU.waitStart)AU.waitStart=true;else AU.resumeWait=true;auRunUi()}   /* v7.44c: in der Session wie Start bzw. Fortsetzen */
- alertMsg('Am M5-Display GENERATOR FREIGEBEN antippen (30 s). M5 muss auf Home stehen.');auUi();
+ alertMsg('Am M5-Display ARM GENERATOR antippen (30 s). M5 muss auf Home stehen.');auUi();
 }
 function auApproach(){
  const j=AU.last||{};
@@ -1941,7 +1941,7 @@ function auNext(){
  else if(!AU.connected&&AU.err){t=AU.err;k=AU.errSoft?'':'err'}
  else if(!AU.connected)t='So geht es: 1. OSSM einschalten (ohne Toy) und Homing abwarten. 2. M5 einschalten, mit der OSSM verbinden, im Home-Screen lassen. 3. „M5 verbinden“.';
  else if(!j.c&&!j.g){t='Browser ist mit der M5 verbunden, aber die M5 hat keine Verbindung zur OSSM. OSSM einschalten und Homing abwarten, dann an der M5 mit der OSSM verbinden und im Home-Screen bleiben. „Freigabe holen“ geht erst danach.';k='err'}
- else if(j.arm&&!j.g)t='Am M5-Display GENERATOR FREIGEBEN antippen (30 s).';
+ else if(j.arm&&!j.g)t='Am M5-Display ARM GENERATOR antippen (30 s).';
  else if(!j.g){t='Bereit. „Freigabe holen“, dann am M5-Display bestätigen.';k='ok'}
  else if(j.hold)t='Freigabe aktiv – PAUSE an der M5. Mitte drücken = weiter.';
  else{t='Freigabe aktiv.';k='ok'}
