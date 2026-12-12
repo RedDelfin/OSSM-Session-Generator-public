@@ -46,12 +46,13 @@ function connect(){
   ws.onerror=()=>{};
   ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
     if(m.t==='peers'){const was=FH.peers.partner;FH.peers=m;if(qrOpen()&&FH.qrKey&&FH.qrRoom===FH.room)setTimeout(()=>qrShow(FH.qrKey),0);FH.allowed=!!m.allowed;
-      if(was&&!m.partner)partnerLost('Mitspieler getrennt');if(m.partner&&!was){FH.posLsent=false;FH.svgSent=null;hvNote('Mitspieler verbunden');try{say('Mitspieler verbunden')}catch(e){}}if(m.partner)FH.lastP=Date.now();ui();hvConn()}
+      if(was&&!m.partner)partnerLost('Mitspieler getrennt');if(m.partner&&!was){FH.posLsent=false;FH.svgSent=null;hvNote('Mitspieler verbunden');try{say('Mitspieler verbunden')}catch(e){}try{if(window.planToysMsg)wsSend(planToysMsg())}catch(e){}}if(m.partner)FH.lastP=Date.now();ui();hvConn()}
     else if(m.t==='p_ping'){FH.lastP=Date.now();if(FH.lostAt){FH.lostAt=0;auLog('Fernbedienung: Mitspieler wieder da (bleibt in Pause bis Start)')}}
     else if(m.t==='intent')onIntent(m);
     else if(m.t==='ecode')psRecv(m);
     else if(m.t==='sig'){if(m.role==='camera')pvSig(m);else taSig(m)}
     else if(m.t==='chat')chAdd(m);
+    else if(m.t==='plan'){const ok=!!(window.planReceive&&window.planReceive(m.code,m.nm));wsSend({t:'planAck',ok})}   // v7.30 Session-Plan
     else if(m.t==='auftrag'){const ok=!!(window.aufReceive&&window.aufReceive(m.code,m.nm));wsSend({t:'auftragAck',ok})}   // v7.14 N2
     else if(m.t==='camst'){FH.cams=FH.cams||{};FH.cams[m.cam||1]={n:m.n,video:m.video,mic:m.mic};ui()}
     else if(m.t==='camKey'&&FH.qrWant){FH.qrWant=false;qrShow(m.key)}   // v7.15
@@ -282,7 +283,7 @@ function init(){
   card.appendChild(d);
   el('fhNew').onclick=()=>{if(FH.room&&!confirm('Neuen Raum anlegen? Der alte Link gilt dann nicht mehr.'))return;makeRoom()};
   el('fhTok').onclick=()=>{if(!FH.room){alertMsg('Erst Raum anlegen.');return}wsSend({t:'newToken'})};
-  el('fhKick').onclick=()=>{if(!FH.room){alertMsg('Erst Raum anlegen.');return}wsSend({t:'kick'});alertMsg('Mitspieler-Platz ist frei. Er kann mit demselben Link erneut beitreten.')};
+  el('fhKick').onclick=()=>{if(!FH.room){alertMsg('Erst Raum anlegen.');return}wsSend({t:'kick'});alertMsg('Mitspieler-Platz ist frei. Er kann mit demselben Link erneut beitreten.')};   // r9x/v7.40
   el('fhCopyW').onclick=()=>{const t=el('fhLinkW').value;if(!t){alertMsg('Zuschauer-Link kommt, sobald der Raum verbunden ist.');return}(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alertMsg('Zuschauer-Link kopiert.')).catch(()=>{el('fhLinkW').select()})};
   el('fhCopy').onclick=()=>{const t=el('fhLink').value;if(!t)return;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alertMsg('Link kopiert.')).catch(()=>{el('fhLink').select()})};
   el('fhAllow').onclick=()=>{if(!FH.ws||FH.ws.readyState!==1){alertMsg('Raum nicht verbunden – verbinde neu.');connect();return}const on=!FH.peers.allowed;wsSend({t:'allow',on});if(!on){FH.tgt.run=false;if(FH.on)auW('OFF')}};
@@ -464,7 +465,7 @@ function msBuild(){const run=el('run');if(!run||el('msCard'))return;const d=docu
   el('msReset').onclick=()=>{MS.off={p:0,d:0,h:0};msEv('Du: Verschiebung zurückgesetzt')};
   el('msAus').onclick=()=>{if(!FH.ws||FH.ws.readyState!==1){alertMsg('Raum nicht verbunden – verbinde neu.');connect();return}
     const on=!FH.peers.allowed;wsSend({t:'allow',on});if(!on)MS.off={p:0,d:0,h:0};msEv(on?'Du: Partner darf steuern':'Du: Partner aus')};
-  el('msKick').onclick=()=>{el('fhKick').click();MS.off={p:0,d:0,h:0};msEv('Du: Mitspieler-Platz freigegeben – er tippt „Erneut beitreten“, dann „Partner darf steuern“')};ui()}
+  el('msKick').onclick=()=>{el('fhKick').click();MS.off={p:0,d:0,h:0};msEv('Du: Mitspieler-Platz freigegeben – er tippt „Erneut beitreten“, dann „Partner darf steuern“')};ui()}   // v7.41
 function msInit(){
   if(!FH.orig){FH.orig=window.auW;window.auW=msWrap}
   msHook('zuHart');msHook('hot');msBuild();

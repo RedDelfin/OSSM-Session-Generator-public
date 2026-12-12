@@ -21,13 +21,13 @@ args = [a for a in sys.argv[1:]]
 ROOT = os.path.abspath(args[0] if args and not args[0].startswith('--') else os.path.join(os.path.dirname(__file__), '..', 'public'))
 N = int(args[args.index('--n') + 1]) if '--n' in args else 3000
 SEED = int(args[args.index('--seed') + 1]) if '--seed' in args else 1
-PORT = 8812
+PORT = int(os.environ.get("FZPORT", "8812"))
 
 FUZZ_JS = r"""
 (a)=>{
  let s=a.seed>>>0;const R=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
  const pk=L=>L[Math.floor(R()*L.length)];
- const SEL=['dur','wu','arc','hart','tmode','cg','snm','hubv','pspk','pstp','pdep','ham','wave','raus','deep','kante','pros','kund','kdur','stil','ums','stfOnly'];
+ const SEL=['gtI','dur','wu','arc','hart','tmode','cg','snm','hubv','pspk','pstp','pdep','ham','wave','raus','deep','kante','pros','kund','kdur','stil','ums','stfOnly'];
  const CB=['stf','drnd','bur','ext','sanft','fin','den','kdj','kpart','dog','skz','mcow','cgex','task'];
  const res=[];
  for(let k=0;k<a.n;k++){
@@ -52,9 +52,27 @@ FUZZ_JS = r"""
    num('lb180',R()<.6?'':String(pk([10,20,30,90,240])));
    num('spot',R()<.6?'':String(pk([3,5,7.5,10])));num('spoth',R()<.5?'':String(pk([1,2,4.9,8])));
    try{cmSync()}catch(e){}
+   {const e=$('abl');if(e)e.value=R()<.5?'n':'b'}   // Ablauf natuerlich (G111)
+   // Grenzen testen (G110): in ca. 35 % der Laeufe an, mit zufaelligem Toy, Hard-Limits und gemerkten Toy-Limits
+   {const g=$('arc');if(g){const on=R()<.2;if(on)g.value='g';else if(g.value==='g')g.value='k';if(on){const gs=$('gtToy');gs.selectedIndex=Math.floor(R()*gs.options.length);
+     for(const id of ['gtPT','gtST','gtPH','gtSH','gtPS','gtSS']){const e=$(id);if(e)e.value=pk([...e.options].map(o=>o.value))}   // v7.43: Plus/Schritte
+     try{localStorage.setItem('gt_lim_v1',R()<.4?JSON.stringify({[gs.value]:{sp:pk([60,90,120]),tuC:pk([5,7,9]),hbC:pk([3,5,7]),f:{tu:pk([0,1,2])}}}):'{}')}catch(e){}
+     num('gtfc',R()<.3?'':String(pk([6,8,10]))); num('gsp',R()<.3?'':String(pk([60,90,120,180,220]))); num('ghbc',R()<.3?'':String(pk([3,5,8])));try{cmSync()}catch(e){}}}}
    const ruth=R()<.15,seed=1+Math.floor(R()*1e6);
    const m=R();
    if(m<.1){mode='mistress';$('mmode').value=R()<.3?'g':'n';mistress()}
+   else if(m>=.2&&m<.3&&typeof buildPlan==='function'){mode='plan';   // v7.30 Session-Plan: zufaellige, auch unsinnige Werte
+     const PL=Array.from(new Set(posPool().map(p=>p[0]))),FM=SF.FORMS.map(F=>F[0]),tw=()=>pk(['','<','>'].concat(TM.map(t=>t.n))),n=1+Math.floor(R()*12),B=[];
+     for(let i=0;i<n;i++){const u=R(),s=Math.round(10+R()*590);
+      if(u<.45)B.push({t:'m',s,bpm:15+Math.floor(R()*226),pat:pk(PLAN.PATN),sx:-100+10*Math.floor(R()*21),d:.5+R()*40,h:.5+R()*40,pos:R()<.5?'':pk(PL),tx:''});
+      else if(u<.65)B.push({t:'f',s,form:pk(FM),bpm:15+Math.floor(R()*226),d:.5+R()*40,h:.5+R()*40,ha:1+Math.floor(R()*5),pos:R()<.6?'':pk(PL),tx:''});
+      else if(u<.77)B.push({t:'r',s,art:pk(['t','n','k','g','u','i','c','h']),bpm:10+Math.floor(R()*111),toy:R()<.3?'':pk(TC.map(t=>t.n)),tx:'',rd:R()<.6?pk(['k','q','h','d','m']):'',rh:R()<.6?pk(['s','m','l']):''});
+      else if(u<.83)B.push({t:'h',s:5+Math.floor(R()*60),tx:''});
+      else if(u<.92)B.push({t:'w',toy:tw()});else B.push({t:'p',s,tx:''})}
+     if(R()<.5&&B.length>1){const a=Math.floor(R()*B.length),e=a+1+Math.floor(R()*(B.length-a));const body=B.slice(a,e).filter(x=>x.t!=='w');if(body.length){const n=R()<.3?0:2+Math.floor(R()*4);B.splice(a,e-a,{t:'ls',n},...body,{t:'le'});if(n===0)B.length=B.indexOf(B.find(x=>x.t==='le'))+1}}
+     const P=PLAN.norm({n:'Fuzz',t:tw(),e:R()<.4?1:0,hv:pk(['c','n','m','p']),b:B});const RR=planResolve(P);
+     {const mt=new Set([RR.P2.t]);RR.P2.b.forEach(x=>{if(x.t==='w')mt.add(x.toy)});const fr=TC.filter(t=>!mt.has(t.n));RR.P2.b.forEach(x=>{if(x.t==='r'&&mt.has(x.toy)){if(fr.length)x.toy=fr[0].n;else{x.t='p';delete x.toy}}})}
+     window.__gtS=(window.__gtS||0);window.__plN=(window.__plN||0)+1;PLANRUN={p:RR.P2,sur:R()<.5};try{start(false,seed,true)}finally{PLANRUN=null}}
    else if(m<.2){mode='profil';const e=$('prof');if(e&&e.options.length){e.value=pk([...e.options].map(o=>o.value));profLoad()}start(ruth,seed,true)}
    else start(ruth,seed,true);
    Object.assign(info,{kund:$('kund').value,kdur:$('kdur').value,nq:PCAT.filter((p,i)=>{const e=$('q'+i);return e&&e.checked}).length,nm:TM.filter((t,i)=>$('m'+i).checked).length,mode,arc:$('arc').value,hart:$('hart').value,dur:$('dur').value,endl:$('endl').checked,entry:$('entry').value,ruth});
@@ -70,14 +88,16 @@ FUZZ_JS = r"""
      if(b.rh>b.rt)tag('R1','Hub > Tiefe (Einheiten)',b);
      if(E>0&&b.bpm>0&&hMm>dIn+1)tag('R1','Hub '+hMm.toFixed(0)+' > im Körper '+dIn.toFixed(0)+' mm',b);
      if(b.rt>uM)tag('R2','M5-Tiefe '+b.rt+' > Weg '+uM,b);
-     if(LR.tu&&b.rt>LR.tu)tag('R2','Tiefe '+b.rt+' > Grenze '+LR.tu,b);
+     if(LR.tu&&b.rt>LR.tu&&!(b.gt&&b.gt.k==='tu'))tag('R2','Tiefe '+b.rt+' > Grenze '+LR.tu,b);
      const toy=TM.find(t=>t.n===b.toy);
      if(toy&&!b.prost&&dIn>toy.cap*10+3)tag('R2','im Körper '+(dIn/10).toFixed(1)+' > Toy '+toy.cap,b);
-     {const Lx=bm>180?Math.min(L120,L180):L120;if(bm>120&&b.dur>Lx)tag('R3',bm+' BPM '+b.dur+' s > '+Lx,b)}
+     {const Lx=bm>180?Math.min(L120,L180):L120;if(bm>120&&b.dur>Lx&&!b.plan&&b.ltK!=='sp')tag('R3',bm+' BPM '+b.dur+' s > '+Lx,b)}
      if(bm>0&&!b.prost){const V=hubVfor(b)*1000,v=hMm*bm/30;if(v>V*1.06+5)tag('R4',v.toFixed(0)+' > '+V.toFixed(0)+' mm/s',b)}
      if(bm>=80&&!b.prost&&!b.pv&&E>0&&dIn-hMm<17)tag('R5','nur '+((dIn-hMm)/10).toFixed(1)+' cm drin',b);
+     if(['Standard','Intensiv','Peak'].includes(b.tier)&&!b.plan&&!b.ham&&!b.gt&&!b.ltK&&!b.prost&&!b.pv&&b.rh<4&&!(LR.hb&&LR.hb<4)&&!(+(($('hc140')||{}).value)<4&&bm>=140)&&!((bm||0)>=200))tag('R14','Hub nur '+(b.rh*2.45/10).toFixed(1)+' cm bei '+bm+' BPM, Tiefe '+(dIn/10).toFixed(1)+' cm drin',b);   // v7.45 Mindest-Hub
      if(bm>240||(b.bpm||0)<0)tag('R6','BPM '+bm,b);
-     if(LR.sp&&bm>LR.sp)tag('R6','BPM '+bm+' > Speed max '+LR.sp,b);
+     if(LR.sp&&bm>LR.sp&&!(b.gt&&b.gt.k==='sp'))tag('R6','BPM '+bm+' > Speed max '+LR.sp,b);
+     if(b.gt){const G=(typeof GT!=='undefined'&&GT)?GT:null,tc=TM.find(t=>t.n===b.toy);if(G){const k=b.gt.k,v=k==='sp'?bm:(k==='tu'?b.rt:b.rh);if(v>G.soft[k]+G.plus[k])tag('R13','Test '+k+' '+v+' > Soft+Plus '+(G.soft[k]+G.plus[k]),b);if(!G.plus[k])tag('R13','Test '+k+' obwohl nicht gewaehlt',b);if(bm>240)tag('R13','Test BPM > 240',b);}if(b.gt.k==='sp'&&bm<=LR.sp)tag('R13','Speed-Test nicht ueber Soft-Limit',b);if(b.ltK==='sp'?b.dur!==60:((b.dur<25&&bm<=120)||b.dur>40))tag('R13','Testdauer '+b.dur,b);if(b.ltK==='sp'&&b.ramp&&b.ramp.some((r,i,A)=>i&&Math.abs(r.bpm-A[i-1].bpm)>Math.max(20,(b.gt.to-b.gt.from)+5)))tag('R13','Speed-Rampe springt',b);if(['Burst','Extrem','Hammer','Prostata'].includes(b.tier))tag('R13','Test in hartem Block',b)}
      if(inFin&&(b.prost||b.ham||b.deepx||/^Edge/.test(b.label||'')))tag('R7','Extra im Finale',b);
     }
     if(b.type==='pause'&&b.raus){const j=blocks.findIndex((x,k)=>k>i&&x.type==='go'&&x.toy),sw=j>i&&blocks.slice(i+1,j).some(x=>x.type==='gate'&&/Toy-Wechsel/.test(x.note||'')),nx=sw?blocks.slice(0,i).reverse().find(x=>x.type==='go'&&x.toy):blocks[j];const t=nx&&TM.find(x=>x.n===nx.toy);   /* Toy, das bei RAUS drin ist: das naechste, ausser direkt danach kommt ein Toy-Wechsel */if(t&&t.nr)tag('R8','RAUS mit '+t.n+' Code '+curCode+' CTX '+JSON.stringify(blocks.slice(Math.max(0,i-3),i+4).map(x=>[x.type,x.tier||'',x.toy||'',(x.note||'').slice(0,60)])),b)}
@@ -85,9 +105,11 @@ FUZZ_JS = r"""
      if(info.arc!=='c'&&mt.has(b.toy))tag('R9','Reit-Toy auch an der Maschine',b)}
    });
    if(!info.endl&&!info.ruth&&mode!=='mistress'&&!(info.arc==='c'&&($('kund').value!=='t'||$('kpart').checked))&&typeof total==='number'&&total>0){const T=blocks.reduce((x,b)=>x+(b.dur||0),0)+(blocks.umsX||0);
-    if(T<total*0.8)tag('R11','Plan '+(T/60).toFixed(1)+' min statt '+Math.round(total/60)+' Code '+curCode+' ALL '+JSON.stringify([...document.querySelectorAll('input[id],select[id]')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])))}
+    if(T<total*0.8&&mode!=='plan')tag('R11','Plan '+(T/60).toFixed(1)+' min statt '+Math.round(total/60)+' Code '+curCode+' ALL '+JSON.stringify([...document.querySelectorAll('input[id],select[id]')].map(e=>[e.id,e.type==='checkbox'?e.checked:e.value])))}
+   if(typeof GT!=='undefined'&&GT){const gt0=blocks.filter(b=>b.gt);window.__gtS=(window.__gtS||0)+1;window.__gtN=(window.__gtN||0)+gt0.length;let tt=0,lastT=-1e9;blocks.forEach(b=>{if(b.type==='go'&&b.toy&&b.toy!==GT.toy&&b.tier!=='Anlauf')tag('R13','anderes Toy '+b.toy+' statt '+GT.toy,b);if(b.type==='cow')tag('R13','Reiten im Testmodus',b);if(b.gt){const gI=(+(document.getElementById('gtI')||{}).value||4)*60,T0=b._ts!==undefined?b._ts:tt;if(T0<270)tag('R13','Test vor Minute 4:30 ('+T0+' s)',b);if(T0-lastT<gI-30+25)tag('R13','Tests zu dicht '+(T0-lastT)+' s (Abstand '+gI+')',b);lastT=T0}tt+=b.dur||0})}
+   if($('arc').value==='g'&&!PLANRUN&&GT){blocks.forEach(b=>{if(b.type==='go'){if(b.pat!=='Simple Stroke')tag('R13','Grenzen testen: Muster '+b.pat,b);if(b.sf)tag('R13','Grenzen testen: Streaming-Form '+b.sf,b);if(!b.ltK&&!b.gt&&b.bpm>60)tag('R13','Grenzen testen: Grundtempo '+b.bpm,b);if(b.type==='go'&&b.toy&&GT&&b.toy!==GT.toy)tag('R13','Grenzen testen: anderes Toy',b)}if(b.type==='cow')tag('R13','Grenzen testen: Reiten',b)})}   // v7.44
    // R12: Code stellt dieselbe Session wieder her
-   if(curCode&&mode!=='mistress'){
+   if(curCode&&mode!=='mistress'&&mode!=='plan'&&!(typeof GT!=='undefined'&&GT)){
     info.kund=$('kund').value;info.kdur=$('kdur').value;info.tq=TM.filter((t,i)=>$('m'+i).checked).length;info.cg=$('cg').value;
     const sig=()=>JSON.stringify(blocks.map(b=>[b.type,b.tier,b.dur,b.bpm,b.rt,b.rh,b.toy,b.pos]));
     const b1=blocks.map(b=>JSON.stringify([b.type,b.tier,b.dur,b.bpm,b.rt,b.rh,b.toy,b.pos])),s1=sig(),code=curCode,g1=gather(false);$('code').value=code;startCode();const s2=sig();
@@ -106,6 +128,7 @@ def main():
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', str(PORT)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1)
     res, errs = [], []
+    print_gt = [0, 0]
     try:
         with sync_playwright() as p:
             b = p.chromium.launch()
@@ -121,6 +144,7 @@ def main():
                 res += pg.evaluate(FUZZ_JS, {'n': k, 'seed': SEED * 100003 + done})
                 done += k
                 pg.evaluate("()=>{try{stopSession&&stopSession()}catch(e){};try{running=false}catch(e){}}")
+            print_gt = pg.evaluate("()=>[window.__gtS||0,window.__gtN||0,window.__plN||0]")
             b.close()
     finally:
         srv.terminate()
@@ -129,6 +153,7 @@ def main():
     by = {}
     for v in res:
         by.setdefault(v['r'], []).append(v)
+    print(f'Grenzen-testen-Sessions: {print_gt[0]}, Test-Blöcke: {print_gt[1]}, Plan-Sessions: {print_gt[2] if len(print_gt)>2 else 0}')
     print(f'{N} Zufalls-Sessions, {len(res)} Befunde, {len(errs)} Seitenfehler')
     for r in sorted(by):
         print(f'  {r}: {len(by[r])}')

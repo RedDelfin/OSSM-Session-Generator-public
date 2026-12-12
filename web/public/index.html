@@ -41,7 +41,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 .grp>summary{padding:10px 0;font-size:16px;cursor:pointer}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.27c</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.45</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -106,7 +106,8 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label><input type="checkbox" id="endl"> Endlos (läuft bis Knopf „Finale“ oder „Ende“)</label><br>
 <select id="wu"><option value="n">Aufwärmen normal</option><option value="k">Aufwärmen kurz</option><option value="l">Aufwärmen lang</option><option value="?">Aufwärmen Zufall</option></select>
 <div class="k">Verlauf</div>
-<select id="arc"><option value="k">Steigerung + Zufall</option><option value="z">voll zufällig</option><option value="d">durchgenommen (lang, tief, hart)</option><option value="c">Partner-Abend (Rollenspiel: Partner nacheinander)</option><option value="r">Nur Cowgirl (selbst reiten, ohne Maschine)</option><option value="?">Zufall</option></select>
+<select id="arc"><option value="k">Steigerung + Zufall</option><option value="z">voll zufällig</option><option value="d">durchgenommen (lang, tief, hart)</option><option value="c">Partner-Abend (Rollenspiel: Partner nacheinander)</option><option value="r">Nur Cowgirl (selbst reiten, ohne Maschine)</option><option value="g">Grenzen testen (ein Toy, 60 BPM)</option><option value="?">Zufall</option></select>
+<div id="gtSlot"></div>
 <div class="k" style="margin-top:8px">Härte (1 sanft … 5 sehr hart)</div>
 <select id="hart" onchange="updFb()"><option value="1">1 sanft</option><option value="2">2</option><option value="3" selected>3 normal</option><option value="4">4</option><option value="5">5 sehr hart</option><option value="?">Zufall (2–4)</option></select>
 <label><input type="checkbox" id="fb" checked onchange="updFb()"> nach letztem Bericht anpassen</label><div id="fbmsg" class="mut"></div>
@@ -130,6 +131,9 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label>Speed max <input type="number" id="gsp" min="15" max="240" style="width:64px;font-size:16px"></label>
 <label>Tiefe max (cm im Körper) <input type="number" id="gtfc" min="0.5" max="60" step="0.5" style="width:64px;font-size:16px" onchange="cmSync()"></label><input type="hidden" id="gtf">
 <label>Hub max (cm) <input type="number" id="ghbc" min="0.5" max="60" step="0.5" style="width:64px;font-size:16px" onchange="cmSync()"></label><input type="hidden" id="ghb">
+<div id="gtBox" style="display:none"><div class="k" style="margin-top:8px">Grenzen testen – Einstellungen <span class="mut">(Grundwerte = „Meine Grenzen“ unter „Härte im Detail“)</span></div>
+<label>Toy <select id="gtToy"></select></label> <label>Testabstand <select id="gtI"><option value="2">2 min</option><option value="3">3 min</option><option value="4" selected>4 min</option><option value="5">5 min</option></select></label><br>
+<div style="margin:4px 0">Tiefe <select id="gtPT"><option value="0">nicht testen</option><option value="0.5">+0,5 cm</option><option value="1">+1 cm</option><option value="1.5">+1,5 cm</option><option value="2" selected>+2 cm</option><option value="2.5">+2,5 cm</option><option value="3">+3 cm</option></select> in Schritten <select id="gtST"><option value="0.5" selected>0,5 cm</option><option value="1">1 cm</option></select></div><div style="margin:4px 0">Hub <select id="gtPH"><option value="0">nicht testen</option><option value="0.5">+0,5 cm</option><option value="1">+1 cm</option><option value="1.5">+1,5 cm</option><option value="2" selected>+2 cm</option><option value="2.5">+2,5 cm</option><option value="3">+3 cm</option></select> in Schritten <select id="gtSH"><option value="0.5" selected>0,5 cm</option><option value="1">1 cm</option></select></div><div style="margin:4px 0">Speed <select id="gtPS"><option value="0">nicht testen</option><option value="10">+10 BPM</option><option value="20">+20 BPM</option><option value="30" selected>+30 BPM</option><option value="40">+40 BPM</option></select> in Schritten <select id="gtSS"><option value="5">5 BPM</option><option value="10" selected>10 BPM</option></select></div><div class="k" id="gtPv" style="margin:4px 0"></div><span class="mut">Eigener Ablauf (Verlauf oben „Grenzen testen“): nur das gewählte Toy, immer Simple Stroke. Grundwerte: 60 BPM, Tiefe und Hub an deinen Grenzen oben. Ab ca. Minute 5 im gewählten Abstand (±30 s) ein Test, immer nur ein Wert, jedes Mal einen Schritt weiter bis zum Plus (danach bleibt er dort): Tiefe oder Hub 30–40 s bei 60 BPM; Speed: 15 s hoch auf deine Speed-Grenze, 30 s einen Schritt darüber, 15 s zurück auf 60. Danach wieder Grundwerte. Nie über die Toy-Tiefe, nie über 240 BPM. Stellung: eine aus deiner Auswahl (keine fixierte), Wechsel ca. alle 10 min, kein Test direkt danach. ZU HART im Test: dieser Wert wird nicht weiter getestet; sonst: keine Tests mehr, Grundtempo 45. Bericht „passte“ = erreichte Werte werden für dieses Toy deine neue Grenze. Nicht im Session-Code.</span><br></div>
 <label>Höchstdauer am Stück über 120 BPM (s) <input type="number" id="lb120" min="10" max="900" step="5" placeholder="60" style="width:64px;font-size:16px"></label> <label>über 180 BPM (s) <input type="number" id="lb180" min="10" max="900" step="5" placeholder="30" style="width:64px;font-size:16px"></label><br><span class="mut">Leer = 60 / 30 s. Gilt auch für die Länge von Burst-/Extrem-Blöcken. Längere Werte auf eigene Verantwortung: Reibung, Wärme an Haut und Motor, Riemen.</span><br>
 <label>Hub max ab 140 BPM (cm) <input type="number" id="hc140c" min="0.5" max="60" step="0.5" value="7.5" style="width:64px;font-size:16px" onchange="cmSync()"></label><input type="hidden" id="hc140" value="31">
 <div class="k" style="margin-top:8px"><label><input type="checkbox" id="sanft" checked> Sanft hoch: Erhöhungen in Schritten (Tiefe + Hub gemeinsam → Speed)</label> <select id="snm"><option value="r">Hochfahren realistisch (ein Schritt pro Stoß, Tempo +15 BPM/s; sanft nur bei Aufwärmen, nach Wechsel, Zu hart/Kurz vorm Kommen)</option><option value="s">Hochfahren immer sanft (wie bisher, 10 s je Schritt)</option></select></div>
@@ -183,6 +187,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label><input type="checkbox" id="task" checked> Mini-Aufgaben</label>
 </div></details>
 <details class="grp"><summary><b>Technik: Basis, Patterns</b></summary><div style="padding:4px 0 8px">
+<label>Ablauf <select id="abl"><option value="b">wie bisher</option><option value="n">natürlich (ein großer Bogen, Tempo schwankt im Block)</option></select></label><br><span class="mut">Natürlich: Stufen folgen einem großen Bogen mit 1–2 Tälern statt vieler kleiner Bögen; innerhalb eines Blocks schwankt das Tempo alle 20–45 s um ±5–15 BPM (ohne M5-Automatik seltener) und darf kurz in die Nachbarstufe schwimmen – nie über Speed max, über 110 BPM nur mit Burst. Nicht bei gnadenlos, Hammer, Prostata, Edge, Reiten. Hub richtet sich nach dem höchsten Tempo im Block.</span><br>
 <label>Eintrittspunkt (M5-Tiefe, cm) <input type="number" id="entry" value="0" step="0.1" min="-6" max="60" style="width:64px;font-size:16px" onchange="cmSync()"></label> <button onclick="entryHere()">Eintritt hier</button><input type="hidden" id="base" value="0"><br><label>Spot: Tiefe (cm im Körper, ab Eintritt) <input type="number" id="spot" step="0.1" min="1" max="20" placeholder="leer" style="width:64px;font-size:16px"></label> <button onclick="spotHere()">Spot hier</button> <label>Hub (cm) <input type="number" id="spoth" step="0.1" min="0.5" max="20" placeholder="4,9" style="width:64px;font-size:16px"></label><br><span class="mut">Leer = wie bisher (Tiefe 25 / Hub 20 M5-Einheiten, ohne Eintritt). Mit Tiefe: Spot-Blöcke fahren genau diese Tiefe und diesen Hub (leer = 4,9 cm wie bisher); mit Edge auch Edging am Spot.</span><br><span class="mut">Spot finden: „Langsam auf Tiefe fahren“ (fährt mit 10 BPM und 0,5 cm Hub), am M5 die Tiefe in kleinen Schritten drehen, bis es genau trifft, dann „Spot hier“ – zählt der tiefste Punkt des Stoßes. Hub eintragen, nicht zu klein: mehr Hub wirkt intensiver, unter 2 cm kaum (leer = 4,9 cm). In einer kurzen Session prüfen; trifft es nicht, Spot-Feld um 0,5 cm ändern.</span><br>
 <span class="k" style="font-size:12px">Vor die Maschine stellen, am M5 mit dem Tiefen-Knopf vorfahren, bis der Kopf des Toys (breiteste Stelle, z. B. Eichel-Kranz) ganz drin ist – also den Eingang passiert hat (anal: Schließmuskel, vaginal: Scheideneingang) –, dann „Eintritt hier“. Alle Tiefen im Generator gelten ab diesem Punkt („im Körper“); bis hierhin fährt die Maschine nur langsam (20 mm/s). Jedes Toy so ausrichten, dass der Eintritt bei derselben M5-Tiefe liegt, sonst neu setzen.</span><br>
 <div class="k" style="margin-top:8px">Patterns (abhaken was am Display fehlt)</div>
@@ -194,6 +199,11 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <div class="card" style="margin-top:8px" id="aufCard"><b>Aufträge</b> <span class="mut">vom Mitspieler – Partner bleiben Überraschung</span>
 <div id="aufList" class="mut" style="margin:6px 0">keine</div>
 <input id="aufIn" placeholder="Auftrags-Code einfügen (A1.…)" style="width:100%;font-size:16px;padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="aufImport()">Auftrag übernehmen</button> <span class="mut" id="aufMsg"></span></div>
+<div class="card" style="margin-top:8px" id="planCard"><b>Session-Pläne</b> <span class="mut">Blöcke genau vorgeben – eigene oder vom Mitspieler (dessen Pläne bleiben Überraschung)</span>
+<div id="planList" class="mut" style="margin:6px 0">keine</div>
+<button class="s" onclick="planNew()">Neuer Plan</button>
+<input id="planIn" placeholder="Plan-Code einfügen (P1.…)" style="width:100%;font-size:16px;padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="planImport()">Plan übernehmen</button> <span class="mut" id="planMsg"></span>
+<div id="planLib"></div><div id="planEd"></div><div id="planChk"></div></div>
 <button class="s" onclick="manualReport()">Bericht ohne Session</button>
 <details style="margin-top:8px"><summary id="histsum">Berichte</summary><textarea id="hist" rows="8" readonly></textarea><button class="s" onclick="copyHist()">Alle kopieren</button><button class="s" onclick="copyJson()">Daten (JSON)</button><button class="s" id="clrbtn" onclick="clearHist()">Löschen</button></details>
 <p class="warn">Cage bleibt an. Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung &gt;7 = „Kurz vorm Kommen“. Große oder neue Toys: nichts erzwingen. Ein Toy nie an der Maschine und beim Reiten in derselben Session.</p>
@@ -202,7 +212,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <div id="run" class="hidden">
 <div class="card mut" id="today"></div>
 <div class="card hidden v" id="alert"></div>
-<div class="card hidden" id="aurun"><span class="k">M5</span> <span class="v" id="aurtxt"></span> <span class="k" id="aubat"></span> <button class="hidden" id="aurbtn" onclick="auResumeBtn()">Generator fortsetzen</button> <button class="sec" onclick="auCopyLog()" style="font-size:12px">Log kopieren</button></div>
+<div class="card hidden" id="aurun"><span class="k">M5</span> <span class="v" id="aurtxt"></span> <span class="k" id="aubat"></span> <button class="hidden" id="aurbtn" onclick="auResumeBtn()">Generator fortsetzen</button> <button class="hidden" id="aurfbtn" onclick="auFreeBtn()">Freigabe holen</button> <button class="sec" onclick="auCopyLog()" style="font-size:12px">Log kopieren</button></div>
 <div class="card hidden mut" id="blk">Owned: Die Maschine hat die Kontrolle. Achte auf den Beep.</div>
 <div class="card" id="main">
 <div class="row"><span class="k" id="phase"></span><span class="k" id="clock"></span></div>
@@ -238,6 +248,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 
 <div class="card hidden" id="eval">
 <div class="k">Auswertung</div>
+<div id="gtRep" class="hidden">Grenztest <select id="ev12"><option value="">–</option><option value="p">passte → Limit für dieses Toy übernehmen</option><option value="g">grenzwertig (Limit bleibt)</option><option value="z">zu viel (Limit bleibt)</option></select> <span class="mut" id="gtTxt"></span></div>
 <div class="mut">Stufe: 0 nichts, 1 Wärme/Fülle, 2 Wellen, 3 Höhepunkt, 4 mit Ejakulation, 5 mehrere</div>
 Stufe <select id="ev1"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
 Level max <select id="ev2"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select><br>
@@ -259,6 +270,7 @@ Beschwerden <select id="ev6" onchange="$('ev6w').textContent=this.selectedIndex>
 <script src="/formen-lib.js"></script>
 <script src="/ui-lang.js"></script>
 <script src="/inhalt.js"></script>
+<script src="/daten.js"></script><script src="/plan-lib.js"></script>
 <script>
 let rng=Math.random;
 const LIM0=()=>({sp:null,hm:35,dm:null,pos:null});
@@ -266,42 +278,10 @@ function RND(){return rng()}
 function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 /* v7.21a (29.11.): Maschinen-Tiefe aus Toy-Massen ): einfuehrbare Laenge − bis Kranz (optional maxTiefe; eigene Grenze ueber „Tiefe max“).
    Keine Extra-Reserve: „einfuehrbar“ ist schon ohne Halterung (Cockring/Seile, 1–2 cm). nr = nicht fuer „komplett raus“ (zu weich). */
-/* v7.27: Toy-Eigenschaften statt Namen im Code: rk = Groesse (gut Bestueckter), small = kleinstes (nie gnadenlos). Oeffentliche Version: Liste aus toys.json (window.TOYS_EXT, inhalt.js) */
-const TM=(window.TOYS_EXT&&window.TOYS_EXT.tm)||[{n:'Beispiel S',cap:9,on:1,rk:108,small:1},{n:'Beispiel M',cap:10,on:1,rk:202},{n:'Beispiel Spot',cap:10,on:0,spot:1,pspot:1,nr:1,rk:159},{n:'Beispiel L',cap:12,on:0,big:1,rk:324}];   // Ersatz, falls toys.json fehlt (Beispiele wie toys.json)
-const TC=(window.TOYS_EXT&&window.TOYS_EXT.tc)||[{n:'Beispiel M',cap:14,on:1,big:0},{n:'Beispiel Reiten',cap:16,on:1,big:0}];   // cap = einfuehrbare Laenge (Reiten: alle Tiefen frei, man kontrolliert selbst)
+/* Toys (TM/TC) und Stellungen (PCAT/PGRP) stehen in daten.js (v7.32c) */
+{const g=document.getElementById('gtToy');if(g)g.innerHTML=TM.map(t=>'<option value="'+t.n.replace(/"/g,'')+'">'+t.n+'</option>').join('')}   /* value fest: Uebersetzung aendert nur den Text */
+['arc','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','dur','gtfc','ghbc','gsp'].forEach(id=>{const e=document.getElementById(id);if(e)e.addEventListener('change',()=>{try{gtUi()}catch(x){}})});setTimeout(()=>{try{gtUi()}catch(x){}},0);   /* v7.43 Vorschau Grenzen testen */   /* Grenzen testen: Toy-Auswahl */
 {const s=document.getElementById('ev10');if(s)[...new Set([...TM,...TC].map(t=>t.n))].forEach(n=>{const o=document.createElement('option');o.textContent=n;s.appendChild(o)})}   // Bericht: Toy-Auswahl aus der Toy-Liste
-const PCAT=[
- ['Rückenlage + Kissen, Beine hoch','b',3,{deep:1,prost:1,vr:['Becken mittel (weiches Kissen)','Becken hoch (festes Kissen)']}],
- ['Rückenlage + Kissen, Kniekehlen mit den Händen gehalten','b',2.5,{deep:1,prost:1,vr:['Becken mittel (weiches Kissen)','Becken hoch (festes Kissen)']}],
- ['Rückenlage, Beine angestellt','b',1.5,{soft:1,off:1}],   /* v7.10n: aus (ohne Kissen anal schlecht) */
- ['Rückenlage + Kissen, Beine weit gespreizt','b',1,{deep:1,vr:['Becken mittel (weiches Kissen)','Becken hoch (festes Kissen)']}],
- ['Rückenlage + Kissen, Beine zusammen angezogen (eng)','b',1,{}],
- ['Rückenlage + festes Kissen, Beine gestreckt nach oben','b',1,{deep:1,prost:1,off:1,fix:1}],
- ['Mating Press (Tiefe ≤12, Hub kurz)','b',0.7,{}],
- ['Seitlage, Knie zur Brust','b',1,{soft:1}],
- ['Löffelchen (Seitlage, oberes Bein angewinkelt)','b',1,{soft:1}],
- ['Seitlage, oberes Bein hochgehalten','b',0.8,{}],
- ['Prone, Kissen unter Becken','b',1,{fix:1,deep:1,vr:['Beine breit','Beine geschlossen']}],
- ['Bauchlage flach, Beine geschlossen (eng)','b',1,{off:1,fix:1}],
- ['Froschhaltung','b',1,{off:1,fix:1}],
- ['Vierfüßler','d',1,{deep:1}],
- ['Doggy, Kopf unten','d',1,{deep:1,off:1}],
- ['Doggy, Hohlkreuz, Kopf hoch','d',1,{}],
- ['Kniend, Oberkörper aufliegend','d',1,{}],
- ['Face down, Schultern am Boden, Arme flach neben den Knien','d',1,{deep:1}],
- ['Knie-Brust','d',1,{deep:1}],
- ['Küchenzeile: Oberkörper aufgelegt, Beine breit','k',1,{}],
- ['Küchenzeile: Oberkörper aufgelegt, Beine zusammen','k',1,{}],
- ['Küchenzeile: stehend gebeugt, Hände abgestützt','k',1,{wack:1,vr:['Beine breit','Beine zusammen']}],
- ['Über Stuhllehne gebeugt','s',1,{off:1,fix:1}],
- ['Verkehrt auf dem Stuhl, Po über der Sitzkante','s',1,{}],
- ['Stehend, leicht vorgebeugt, Hände an der Wand','t',0.7,{wack:1,vr:['Beine breit','Beine zusammen']}],
- ['Vierfüßler, Oberkörper auf dem Hocker abgelegt','d',1.2,{deep:1,hock:1}],
- ['Kniend, Bauch über dem Hocker, Hände am Boden','d',1,{deep:1,hock:1,off:1,fix:1}],
- ['Rückenlage, Becken auf dem Hocker, Füße am Boden','b',0.8,{prost:1,hock:1,off:1,fix:1}],
- ['Frosch kniend: Knie weit auseinander, Po tief, Oberkörper flach','d',1.2,{deep:1,nv:1}],
- ['Küchenzeile: kniend aufrecht, Hände an der Küchenzeile','k',1,{prost:1,vr:['Knie breit','Knie zusammen']}]];
-const PGRP={b:'Boden / Kissen',d:'Doggy auf der Unterlage',k:'Küchenzeile',s:'Stuhl',t:'Stehend frei'};
 const POS=PCAT.filter(p=>!p[3].off).map(p=>[p[0],p[2]]);
 const MANTRA=['Ich gebe mich hin.','Ausatmen, Beckenboden loslassen.','Ich werde genommen.','Nur spüren, nicht festhalten.','Tiefer atmen, weiter öffnen.','Ich bin Sissy, ich nehme alles.','Fülle zulassen.'];
 const RASTER=[6].concat(Array.from({length:226},(_,i)=>15+i));   // 15..240 (v7.12b: bis zur harten Grenze 240) // Remote-Update: jeder BPM-Schritt einstellbar
@@ -471,7 +451,7 @@ function say(t){
  try{if(window.INH&&INH.tr)t=INH.tr(t);const u=new SpeechSynthesisUtterance(String(t).replace(/\bEdge\b/gi,'Edging').replace(/\bEDGE\b/g,'Edging').replace(/→/g,' auf ').replace(/\s*\+\s*/g,' und ').replace(/[()]/g,'').replace(/·/g,','));u.lang=(window.INH&&INH.lang()==='en')?'en-US':'de-DE';{const v=window.INH&&INH.voice();if(v)u.voice=v}u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
 }
 function patSpeech(b){
- if(b.pat==='Teasing or Pounding')return b.sens==='+100'?'Pounding, plus hundert':b.sens==='+50'?'Pounding, plus fünfzig':'Teasing, minus hundert';
+ if(b.pat==='Teasing or Pounding'){const v=+b.sens||0;return v===100?'Pounding, plus hundert':v===50?'Pounding, plus fünfzig':v===-100?'Teasing, minus hundert':v>0?'Pounding, plus '+v:v<0?'Teasing, minus '+(-v):'Teasing or Pounding, null'}   /* v7.34: Plan-Werte beliebig */
  const sn=b.sens==='0'?'':', '+b.sens.replace('+','plus ').replace('-','minus ');
  return b.pat+sn;
 }
@@ -485,32 +465,48 @@ function alertMsg(t){$('alert').textContent=t;$('alert').classList.remove('hidde
 function isD(){return $('arc').value==='d'&&!ruth}
 const HUBV={c:.35,n:.45,m:.6,p:.45};
 /* SAFETY (EN): stroke speed limit V in m/s (careful/normal/more/porn peak). Porn peak only for blocks <= 40 s; fixed positions one step lower. */
-function hubVfor(b){const e=$('hubv'),m0=e?e.value:'n',g=PG(b.pos),m=(g&&g[3].fix)?({p:'m',m:'n',n:'c',c:'c'}[m0]||'n'):m0;if(m==='p')return b.dur<=40?.75:.45;return HUBV[m]||.45}
+function hubVfor(b){if(b&&b.plV)return b.plV;   /* v7.32: Plan-Bloecke: Hub-Tempo des Plans (ohne 40-s-Regel/fixiert) */
+ const e=$('hubv'),m0=e?e.value:'n',g=PG(b.pos),m=(g&&g[3].fix)?({p:'m',m:'n',n:'c',c:'c'}[m0]||'n'):m0;if(m==='p')return b.dur<=40?.75:.45;return HUBV[m]||.45}
 /* SAFETY (EN): central clamp for every machine block. Order matters: load limits (time above 120/180 BPM), user depth limit,
    M5 travel, tight positions, stroke speed limit (stroke x BPM / 30 <= V), keep >= 2 cm inside from 80 BPM, user stroke limits,
    and finally stroke <= depth inside the body. tools/check_generator.py verifies these rules on ~2000 generated sessions. */
 function addRemote(b){
  /* v7.12b: Maschinen-Belastung (21.11.): ueber 120 BPM max. 60 s, ueber 180 BPM max. 30 s am Stueck – fuer JEDEN Block (auch Hammer/Maschinengewehr, Partner „haerter“) */
- if(b.type==='go'&&b.dur>0){const bmx=Math.max(b.bpm||0,...((b.ramp||[]).map(r=>r.bpm||0)));const L1=lbMax(120),L2=lbMax(180);if(bmx>120)b.dur=Math.min(b.dur,bmx>180?Math.min(L1,L2):L1)}   /* v7.27b: ueber 180 BPM gilt auch die 120er-Grenze, wenn sie strenger ist */
+ if(b.type==='go'&&b.dur>0&&!b.plan&&b.ltK!=='sp'){const bmx=Math.max(b.bpm||0,...((b.ramp||[]).map(r=>r.bpm||0)));const L1=lbMax(120),L2=lbMax(180);if(bmx>120)b.dur=Math.min(b.dur,bmx>180?Math.min(L1,L2):L1)}   /* v7.27b: ueber 180 BPM gilt auch die 120er-Grenze, wenn sie strenger ist */
  const LR=curLim();   /* v7.10n: waehrend der Session immer die Session-Grenzen (Tiefe/Hub max), auch fuer Partner-/Fernbedienungs-Bloecke */
  const base=baseMm();
  let capped=false;if(LR.dm&&b.depth>=LR.dm){b.depth=LR.dm;capped=true}
  const raw=(b.depth*10-base)/2.45;
  let tU=Math.max(1,Math.min(uMax(),capped?Math.floor(raw):Math.round(raw)));
  let hU=Math.max(1,Math.min(uMax(),Math.round(Math.min(b.hub*10,tU*2.45)/2.45)));
+ const tUraw=tU;
  if(LR.tu&&tU>LR.tu){tU=LR.tu;hU=Math.min(hU,tU)}
  if(b.pv){const sp=spotCm();if(sp!==null){const sU=Math.round((sp*10-base)/2.45),sH=spotHub()*10/2.45;tU=Math.max(1,Math.min(sU,LR.tu||uMax()));hU=Math.max(1,Math.min(Math.round(sH*b.pvH/20),tU,Math.floor((tU*2.45+Math.min(0,base))/2.45)))}else{tU=Math.min(b.pvT,LR.tu||uMax());hU=Math.min(b.pvH,tU)}}   /* v7.24a: Schwerpunkt: Tiefe genau am Spot, nur Hub variiert (0,7-1,2 x Spot-Hub) */
- if(!b.prost&&!b.pv&&b.bpm>0&&/(Knie|Beine) (zusammen|geschlossen)/.test(b.pos||'')){tU=Math.max(4,tU-6);hU=Math.min(hU,tU);if(!/Eng:/.test(b.note||''))b.note=(b.note?b.note+' ':'')+'Eng: mehr Reibung, Gleitmittel.'}
+ if(!b.prost&&!b.pv&&b.bpm>0&&/(Knie|Beine) (zusammen|geschlossen)/.test(b.pos||'')){if(!/Eng:/.test(b.note||''))b.note=(b.note?b.note+' ':'')+'Eng: mehr Reibung, Gleitmittel.'}   /* v7.45 (G132): Eng nur noch Hinweis – Tiefe wird nicht mehr reduziert (Wunsch Nutzer) */
  /* SAFETY (EN, 01.12., G107): never deeper than the machine toy's depth (insertable length - head), for every block except fixed prostate blocks.
     Catches warm-up ramping to the next (longer) toy, spot depth beyond a short toy, and fixed depths (Mating 12 cm) with short toys. */
  {const tt=b.type==='go'&&!b.prost&&b.toy?TM.find(t=>t.n===b.toy):null;if(tt){const mx=Math.max(1,Math.round((tt.cap*10-base)/2.45));if(tU>mx){tU=mx;hU=Math.min(hU,tU)}}}
  {const bm=b.ramp&&b.ramp.length?Math.max(b.bpm,...b.ramp.map(r=>r.bpm)):b.bpm;
   if(!b.prost&&bm>0){const V=hubVfor(b),cap=Math.max(1,Math.floor(V*3000/bm*10/2.45));hU=Math.min(hU,cap);
-   const keep=bm>=80?Math.max(1,Math.floor((tU*2.45+base-20)/2.45)):tU;hU=Math.min(hU,keep);
+   if(bm>=80&&!b.pv&&base<0){const tc=TM.find(t=>t.n===b.toy),need=Math.ceil((20-base)/2.45)+1;if(tU<need)tU=Math.max(tU,Math.min(need,LR.tu||uMax(),uMax(),tc?Math.floor((tc.cap*10-base)/2.45):uMax()))}   /* Fix 02.12. (R5): enge Stellung/flache Planung – ab 80 BPM mind. 2 cm + Hub im Koerper, soweit Grenzen erlauben */
+   let keep=bm>=80?Math.max(1,Math.floor((tU*2.45+base-20)/2.45)):tU;hU=Math.min(hU,keep);
+   /* v7.45 (G132): Mindest-Hub 1 cm in Standard/Intensiv/Peak – sonst wirkungslos (z. B. 2,4 cm drin, 2 cm muessen drin bleiben -> 0,2 cm Hub).
+      Erst tiefer (nur bis Tiefe-Grenze/Toy-Tiefe), sonst Tempo unter 80 (dann gilt die 2-cm-Regel nicht). */
+   {const hP=Math.round(Math.min(b.hub*10,tU*2.45)/2.45),MH=4;
+    if(hU<MH&&hP>=MH&&!b.ham&&!b.gt&&!b.ltK&&!b.plan&&['Standard','Intensiv','Peak'].includes(b.tier)){
+     const tc=TM.find(t=>t.n===b.toy),tMax=Math.min(LR.tu||uMax(),uMax(),tc?Math.floor((tc.cap*10-base)/2.45):uMax());
+     const needT=Math.ceil(((bm>=80?20:0)+MH*2.45-Math.min(0,base))/2.45);
+     if(tU<needT&&tMax>tU)tU=Math.min(needT,tMax);
+     keep=bm>=80?Math.max(1,Math.floor((tU*2.45+base-20)/2.45)):tU;hU=Math.min(hP,cap,keep);
+     if(hU<MH&&bm>=80){const r=RASTER.filter(v=>v<80);const nb=r[r.length-1]||75;b.bpm=Math.min(b.bpm,nb);if(b.ramp){b.ramp=b.ramp.filter(x=>x.bpm<80);if(!b.ramp.length)delete b.ramp}
+      const cap2=Math.max(1,Math.floor(V*3000/b.bpm*10/2.45));hU=Math.min(hP,cap2,tU);b.mh=1}}}
    if((b.dmin||b.ham)&&bm>=45){const mn=Math.min(17,tU,cap,keep);if(hU<mn)hU=mn}}}
  if(b.prost&&b.spot){hU=Math.max(1,Math.min(tU,Math.round(spotHub()*10/2.45)));if(base<0)hU=Math.max(1,Math.min(hU,Math.floor((tU*2.45+base)/2.45)))}
  else if(b.prost){tU=Math.min(25,LR.tu||uMax());hU=20;if(LR.dm){const mx=Math.floor((LR.dm*10-base)/2.45);if(mx<tU){tU=Math.max(1,mx);hU=Math.min(hU,tU)}}}
+ const hUraw=hU;
  if(LR.hb)hU=Math.min(hU,LR.hb);
+ if(b.gt&&b.gt.k==='tu')tU=Math.max(tU,b.gt.to);   /* Grenztest Tiefe (v7.43: gezielt auf Testtiefe; gt.to ist schon auf Toy-Tiefe/uMax begrenzt) */
+ if(b.gt&&b.gt.k==='hb')hU=Math.max(hU,Math.min(hUraw,b.gt.to,tU));   /* Grenztest Hub */
  {const bm2=b.ramp&&b.ramp.length?Math.max(b.bpm,...b.ramp.map(r=>r.bpm)):b.bpm,hc=+(($('hc140')||{}).value);if(bm2>=140&&hc>=1)hU=Math.min(hU,Math.round(hc))}
  hU=Math.max(1,Math.min(hU,tU));
  /* v7.7c: Hub nie groesser als die Tiefe im Koerper (Eintrittspunkt), sonst zieht der Stoss raus */
@@ -526,11 +522,136 @@ function addRemote(b){
 }
 function wv(){return !ruth&&$('wave').value!=='a'}
 function xw(t){return t.n==='Burst'?($('bur').checked&&!wv()?1:0):t.x?($('ext').checked&&!wv()?(ruth?.5:1):0):1}
+
+/* ===== v7.30 Session-Plan (G112): Bloecke genau vorgeben (eigene oder vom Mitspieler, Code P1.…). Sicherheit wie immer ueber addRemote. ===== */
+let PLANRUN=null,PLLOOP='';
+const PLK='gen_plans_v1';
+const plE=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const tRk=t=>t&&t.rk!==undefined?t.rk:(t?t.cap:0);
+function planGet(){let L=[];try{L=JSON.parse(localStorage.getItem(PLK)||'[]')||[]}catch(e){}return L.map(p=>(!p.hv&&PLAN.HV[p.v])?Object.assign({},p,{hv:p.v}):p)}   /* v7.32a: gespeicherte Plaene mit altem Feld v */
+function planSet(L){try{localStorage.setItem(PLK,JSON.stringify(L.slice(-40)))}catch(e){}planRender()}
+/* v7.31: Maschinen-Profil fuer die Plan-Pruefung im Editor (auch an die Partner-Seite): Hub-Tempo, fixierte Stellungen, deine Grenzen in cm */
+function planMP(){const base=baseMm(),gtf=+$('gtf').value||0,ghb=+$('ghb').value||0,gs=+$('gsp').value||0,hc=+(($('hc140')||{}).value)||0;
+ return{e:Math.max(0,-base/10),V:HUBV,m0:$('hubv').value,fix:PCAT.filter(p=>p[3].fix).map(p=>p[0]),wack:PCAT.filter(p=>p[3].wack).map(p=>p[0]),sp:gs>=15?gs:0,tu:gtf>=1?Math.round(gtf*2.45+base)/10:0,hb:ghb>=1?Math.round(ghb*24.5)/100:0,hc:hc>=1?Math.round(hc*24.5)/100:0,um:Math.round(uMax()*2.45+base)/10,d:new Date().toLocaleDateString('de-DE')}}
+function planCtx(){return{mp:planMP(),toysM:[...TM].sort((a,b)=>tRk(a)-tRk(b)).map(t=>[t.n,t.cap]),toysC:[...TC].sort((a,b)=>a.cap-b.cap).map(t=>[t.n,t.cap]),posL:Array.from(new Set(posPool().map(p=>p[0]))).slice(0,80),forms:window.SF?SF.FORMS.filter(F=>F[0]!=='basis').map(F=>[F[0],F[2],F[1]]):[]}}
+function planToysMsg(){const c=planCtx();return{t:'toys',m:c.toysM,c:c.toysC,posL:c.posL,mp:c.mp}}
+function planRender(){const L=planGet(),box=$('planList');if(!box)return;try{PLAN.libUI($('planLib'),{})}catch(e){}
+ box.innerHTML=!L.length?'keine':L.map((p,i)=>'<div style="border-top:1px solid var(--bd);padding:5px 0"><b>'+plE(p.n)+'</b> · '+(p.own?PLAN.dauer(p)+' · '+p.b.length+' Blöcke'+(PLAN.nToy(p)?' · '+PLAN.nToy(p)+' Toywechsel':''):'von '+plE(p.f||'Mitspieler')+' <i>(Überraschung)</i>')+   /* v7.32b: Partner-Plaene ohne Dauer/Bloecke */
+  (p.note?'<div class="mut">📝 '+plE(p.note)+'</div>':'')+(p.runs&&p.runs.length?'<div class="mut">Gelaufen: '+p.runs.map(r=>plE(r.d)+' ('+r.min+' min)').join(', ')+'</div>':'')+
+  '<br><button class="s" onclick="planStart('+i+')">Starten</button> <button class="s sec" onclick="planNote('+i+')">Notiz</button> <button class="s sec" onclick="planEdit('+i+')">'+(p.own?'Bearbeiten':'Ansehen')+'</button> <button class="s sec" onclick="planShare('+i+')">Code</button> <button class="s sec" onclick="planDel('+i+')">✕</button></div>').join('')}
+const planId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function planNote(i){const L=planGet();if(!L[i])return;const t=prompt('Notiz zu „'+L[i].n+'“ (nur bei dir, geht nicht mit dem Code mit):',L[i].note||'');if(t===null)return;L[i].note=String(t).slice(0,300);planSet(L)}
+function planRun(id,min){if(!id)return;const L=planGet(),p=L.find(x=>x.id===id);if(!p)return;p.runs=(p.runs||[]).concat({d:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit'}),min}).slice(-5);planSet(L)}
+function planOpenEd(p,i){$('planChk').innerHTML='';PLAN.edit($('planEd'),p,Object.assign(planCtx(),{onSave:q=>{const L=planGet();q.own=1;if(i>=0&&L[i]&&L[i].own){q.id=L[i].id||planId();q.note=L[i].note||'';q.runs=L[i].runs||[];L[i]=q}else{q.id=planId();L.push(q)}planSet(L);$('planEd').innerHTML='';$('planMsg').textContent='Gespeichert.'},onCancel:()=>{$('planEd').innerHTML=''}}))}
+function planNew(){planOpenEd({n:'Plan '+(planGet().length+1),b:[]},-1)}
+function planEdit(i){const p=planGet()[i];if(!p)return;if(!p.own&&!confirm('Plan von '+(p.f||'Mitspieler')+' ansehen? Dann ist er keine Überraschung mehr. Speichern legt eine eigene Kopie an.'))return;planOpenEd(p,p.own?i:-1)}
+function planDel(i){const L=planGet();if(!L[i]||!confirm('Plan „'+L[i].n+'“ löschen?'))return;L.splice(i,1);planSet(L)}
+async function planShare(i){const p=planGet()[i];if(!p)return;const c=PLAN.enc(Object.assign({},p,{f:p.f||''})),t=c;   // nur der Code
+ try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(t);$('planMsg').textContent='Code kopiert.'}catch(e){prompt('Code kopieren:',c)}}
+function planAdd(p,own){const L=planGet(),sig=JSON.stringify([p.n,p.f,p.t,p.e,p.hv,p.b]);if(L.some(x=>JSON.stringify([x.n,x.f,x.t,x.e,x.hv,x.b])===sig))return;p.own=own?1:0;p.id=planId();L.push(p);planSet(L)}
+function planImport(){const p=PLAN.dec($('planIn').value);if(!p){$('planMsg').textContent='Kein gültiger Plan-Code.';return}planAdd(p,false);$('planIn').value='';$('planMsg').textContent='Übernommen: „'+p.n+'“'+(p.f?' von '+p.f:'')+'.'}
+window.planReceive=(code,nm)=>{const p=PLAN.dec(code);if(!p)return false;if(!p.f&&nm)p.f=nm;planAdd(p,false);try{alertMsg('Neuer Session-Plan „'+p.n+'“'+(p.f?' von '+p.f:'')+' – unter „Session-Pläne“.')}catch(e){}return true};
+function planTicked(){let a=TM.filter((t,i)=>$('m'+i)&&$('m'+i).checked);if(!a.length)a=TM.filter(t=>t.on);return a.length?a:[TM[0]]}
+function planTickedC(){let a=TC.filter((t,i)=>$('c'+i)&&$('c'+i).checked);if(!a.length)a=TC.filter(t=>t.on);return a.length?a:[TC[0]]}
+/* Toy-Wuensche aufloesen: angehakt -> uebernehmen; nicht angehakt -> naechst kleineres angehaktes vorschlagen (du entscheidest) */
+function planResolve(P){
+ const P2=JSON.parse(JSON.stringify(P)),tk=planTicked(),tkc=planTickedC(),items=[],up=L=>[...L].sort((a,b)=>tRk(a)-tRk(b));
+ const sm=(L,r)=>up(L).filter(t=>tRk(t)<r).pop()||null,bg=(L,r)=>up(L).find(t=>tRk(t)>r)||null;
+ const resM=(w,cur)=>{let v=null,ask=false,why='';
+  if(w===''){v=cur||up(tk)[0];ask=true;why='du wählst'}
+  else if(w==='<'){v=cur?sm(tk,tRk(cur)):null;if(!v){v=cur||up(tk)[0];ask=true;why='kein kleineres angehakt'}}
+  else if(w==='>'){v=cur?bg(tk,tRk(cur)):null;if(!v){v=cur||up(tk)[0];ask=true;why='kein größeres angehakt'}}
+  else{const T=TM.find(t=>t.n===w);if(T&&tk.includes(T))v=T;else{v=(T?sm(tk,tRk(T)):null)||up(tk)[0];ask=true;why=T?'nicht angehakt – Vorschlag: nächst kleineres angehaktes':'nicht in deiner Liste'}}
+  return{v,ask,why}};
+ let cur;{const r=resM(P2.t,null);cur=r.v;items.push({k:'t',typ:'m',wish:P.t,val:cur.n,ask:r.ask,why:r.why});P2.t=cur.n}
+ let lastC=null;
+ P2.b.forEach((x,i)=>{
+  if(x.t==='w'){const r=resM(x.toy,cur);cur=r.v;items.push({k:i,typ:'m',wish:P.b[i].toy,val:cur.n,ask:r.ask,why:r.why});x.toy=cur.n}
+  if(x.t==='r'){let v,ask=false,why='';const T=TC.find(t=>t.n===x.toy);
+   if(!x.toy){v=lastC||tkc[0];ask=!lastC;why='du wählst'}
+   else if(T&&tkc.includes(T))v=T;
+   else{v=(T?[...tkc].filter(t=>t.cap<T.cap).sort((a,b)=>b.cap-a.cap)[0]:null)||[...tkc].sort((a,b)=>a.cap-b.cap)[0];ask=true;why=T?'nicht angehakt – Vorschlag: nächst kleineres angehaktes':'nicht in deiner Liste'}
+   lastC=v;items.push({k:i,typ:'c',wish:P.b[i].toy,val:v.n,ask,why});x.toy=v.n}});
+ return{P2,items}}
+function planConflict(P){const m=new Set([P.t]),c=new Set();P.b.forEach(x=>{if(x.t==='w')m.add(x.toy);if(x.t==='r')c.add(x.toy)});return [...c].filter(n=>m.has(n))}
+function planStart(i){const P=planGet()[i];if(!P)return;$('planEd').innerHTML='';const R=planResolve(P),A=R.items.filter(x=>x.ask);
+ const box=$('planChk'),V0=PLAN.HV[P.hv]?P.hv:'n',VK=Object.keys(PLAN.HV).filter(k=>PLAN.HV[k]<=PLAN.HV[V0]);
+ box.innerHTML='<div style="border:1px solid var(--bd);border-radius:8px;padding:8px;margin:6px 0"><b>„'+plE(P.n)+'“</b>'+(P.own?' · '+PLAN.dauer(P):'')+'<br>Hub-Tempo dieses Plans: <b>'+PLAN.HVN[V0]+'</b> ('+String(PLAN.HV[V0]).replace('.',',')+' m/s)'+(VK.length>1?' – heute senken auf <select id="planV" style="font-size:16px">'+VK.map(k=>'<option value="'+k+'"'+(k===V0?' selected':'')+'>'+PLAN.HVN[k]+'</option>').join('')+'</select>':'')+'<div class="mut">Senken: gleiche Blöcke, bei hohem Tempo kürzerer Hub.</div>'+(A.length||planConflict(R.P2).length?'<b>Toys</b>':'')+R.items.map((x,j)=>!x.ask&&!planConflict(R.P2).includes(x.val)?'':
+   '<div style="border-top:1px solid var(--bd);padding:5px 0">'+(x.k==='t'?'Start-Toy':(x.typ==='c'?'Reiten':'Toywechsel'))+(x.wish?' · Wunsch: <b>'+plE(PLAN.toyTxt(x.wish))+'</b>':'')+' <span class="mut">('+plE(x.why||'Maschine und Reiten nicht dasselbe Toy')+')</span><br>'+
+   '<select data-j="'+j+'" style="font-size:16px">'+(x.typ==='c'?TC:TM).map((t,k)=>'<option value="'+plE(t.n)+'"'+(t.n===x.val?' selected':'')+'>'+plE(t.n)+'</option>').join('')+'</select></div>').join('')+
+  '<div class="warn" id="planWarn"></div><button class="s" id="planGoB">Los</button> <button class="s sec" onclick="$(\'planChk\').innerHTML=\'\'">Abbrechen</button></div>';
+ const apply=()=>{box.querySelectorAll('select[data-j]').forEach(e=>{const x=R.items[+e.dataset.j];x.val=e.value;if(x.k==='t')R.P2.t=e.value;else R.P2.b[x.k].toy=e.value});const c=planConflict(R.P2);$('planWarn').textContent=c.length?'Ein Toy nie an der Maschine und beim Reiten in derselben Session: '+c.join(', '):'';return !c.length};
+ box.querySelectorAll('select[data-j]').forEach(e=>e.onchange=apply);apply();
+ $('planGoB').onclick=()=>{if(!apply())return;const e=$('planV');R.P2.hv0=V0;if(e)R.P2.hv=e.value;box.innerHTML='';planGo(R.P2,!P.own)}}
+function planGo(P,sur){PLANRUN={p:P,sur:!!sur};try{start(false)}finally{PLANRUN=null}}
+function buildPlan(P){
+ minTier=0;CT=null;CP=null;HF=(HART[hEff]||HART[3]).f;
+ const B=[],N=[];let mode='',cur=TM.find(t=>t.n===P.t)||planTicked()[0],warm=0,pos=null,lastC=null,lastM=null;
+ const push=b=>{B.push(b);return b};
+ const tierOf=v=>v<=42?'Slow':v<=70?'Standard':v<=97?'Intensiv':v<=115?'Peak':v<=150?'Burst':'Extrem';
+ /* v7.31 Schleifen: n Durchgaenge werden ausgerollt; endlose Schleife = ein Durchgang + Kopie zur Laufzeit (plLe) */
+ const F=[];let LOOP=null;
+ for(let i=0;i<P.b.length;i++){const x=P.b[i];
+  if(x.t==='ls'){let j=i+1;while(j<P.b.length&&P.b[j].t!=='le')j++;const body=P.b.slice(i+1,j).filter(y=>y.t!=='w'&&y.t!=='ls');
+   if(!body.length){i=j;continue}
+   if(x.n===0){F.push({t:'_ls'});body.forEach((y,k)=>F.push(Object.assign({},y,{_i:i+1+P.b.slice(i+1,j).indexOf(y),_r:0})));F.push({t:'_le'});break}
+   for(let r=1;r<=x.n;r++)body.forEach(y=>F.push(Object.assign({},y,{_i:i+1+P.b.slice(i+1,j).indexOf(y),_r:r,_rn:x.n})));i=j;continue}
+  if(x.t==='le')continue;F.push(Object.assign({},x,{_i:i}))}
+ const hasLoopE=F.some(x=>x.t==='_ls');
+ let lastI=-1;if(!hasLoopE)for(let i=F.length-1;i>=0;i--)if(F[i].t!=='w'){lastI=i;break}
+ const firstR=(F.find(x=>x.t!=='w'&&x.t[0]!=='_')||{}).t==='r';
+ B.push({type:'gate',dur:0,note:'SESSION-PLAN „'+P.n+'“'+(P.f?' von '+P.f:'')+'. '+(firstR?'':'Maschinen-Toy: '+cur.n+'. ')+'Gleitmittel, Not-Aus griffbereit. Weiter, wenn bereit.'});
+ if(!firstR)mode='m';
+ F.forEach((x,fi)=>{const endl=!!P.e&&fi===lastI,i=x._i!==undefined?x._i:fi,RS=x._r?(x._rn?' · Runde '+x._r+'/'+x._rn:' · Schleife'):'';
+  if(x.t==='_ls'){{const f1=F.slice(fi+1).find(y=>y.t!=='p'&&y.t[0]!=='_')||{};   /* Uebergang VOR die Schleife, damit er nicht in jeder Runde kommt */
+    if((f1.t==='m'||f1.t==='f'||f1.t==='h')&&mode==='r'){push({type:'gate',dur:0,note:'ZURÜCK AN DIE MASCHINE: '+cur.n+'. Gleitmittel. Weiter, wenn bereit.'});mode='m'}
+    if(f1.t==='r'){const T=TC.find(t=>t.n===f1.toy)||lastC||planTickedC()[0];if(mode!=='r'||(lastC&&lastC.n!==T.n)){push({type:'gate',dur:0,note:'REITEN: '+(mode==='m'?'Maschine aus, Toy raus. ':'')+T.n+' bereitlegen (Harness, Kissen, Gleitmittel). Weiter, wenn bereit.'});mode='r';lastC=T}}}
+   LOOP={s:B.length,mode,ride:lastC,first:(F.slice(fi+1).find(y=>y.t!=='p'&&y.t[0]!=='_')||{}).t,firstToy:(F.slice(fi+1).find(y=>y.t==='r')||{}).toy};return}
+  if(x.t==='_le'){if(!LOOP||B.length<=LOOP.s){LOOP=null;return}const W=[];
+   if((LOOP.first==='m'||LOOP.first==='f'||LOOP.first==='h')&&mode==='r')W.push({type:'gate',dur:0,note:'ZURÜCK AN DIE MASCHINE: '+cur.n+'. Gleitmittel. Weiter, wenn bereit.'});
+   if(LOOP.first==='r'){const T=TC.find(t=>t.n===LOOP.firstToy)||lastC;if(mode!=='r'||(lastC&&T&&lastC.n!==T.n))W.push({type:'gate',dur:0,note:'REITEN: '+(mode==='m'?'Maschine aus, Toy raus. ':'')+(T?T.n:'')+' bereitlegen. Weiter, wenn bereit.'})}
+   B[B.length-1].plLe=1;LOOP.e=B.length-1;LOOP.W=W;return}
+  if(x.t==='w'){const T=TM.find(t=>t.n===x.toy)||cur;if(T.n!==cur.n){const big=tRk(T)>tRk(cur);if(big)warm=120;push({type:'gate',dur:0,note:'TOYWECHSEL → '+T.n+'. Maschine steht. Gleitmittel nachlegen.'+(big?' Größer: die ersten 2 min langsam und nicht ganz tief.':'')+' Weiter, wenn bereit.'});cur=T}return}
+  if(x.t==='p'){push({type:'pause',dur:x.s,note:x.tx||'Pause. Atmen.',plTx:x.tx||'',plan:1});return}
+  if(x.t==='h'){   /* v7.36: Maschine steht, Toy bleibt tief drin (wie Edge) */
+   if(mode==='r')push({type:'gate',dur:0,note:'ZURÜCK AN DIE MASCHINE: '+cur.n+'. Gleitmittel. Weiter, wenn bereit.'});mode='m';
+   const pv=lastM||{depth:6,pos:pos||'',toy:cur.n};
+   const b=push(edgeHold(pv,x.s,'',{label:'Block '+(i+1)+RS+' · Halten',depth:Math.max(2,Math.min(pv.depth,cur.cap)),pos:pv.pos||pos||'',toy:cur.n,mantra:'',plTx:x.tx||'',plan:1}));if(endl)b.plEnd=1;return}
+  if(x.t==='r'){const T=TC.find(t=>t.n===x.toy)||lastC||planTickedC()[0];
+   if(mode!=='r'||(lastC&&lastC.n!==T.n))push({type:'gate',dur:0,note:'REITEN: '+(mode==='m'?'Maschine aus, Toy raus. ':'')+T.n+' bereitlegen (Harness, Kissen, Gleitmittel). Weiter, wenn bereit.'});
+   mode='r';lastC=T;const Ln=cgLen(T.n),MVN={g:'Grinden',u:'Humpen',i:'Kippen',c:'Kreisen'},mvN=MVN[x.art],isH=x.art==='h',gg=PLAN.rideGeo(x,Ln),depth=gg.d,hub=gg.h;
+   const b=push({type:'cow',tier:isH?'Halten':'Cowgirl',label:'Block '+(i+1)+RS+' · Reiten '+PLAN.RIDE[x.art],pat:'',sens:'',bpm:isH?0:x.bpm,depth,hub,hold:isH?1:0,mv:mvN||undefined,pos:cgPos(pick(sitsOn())),toy:T.n,dur:x.s,mantra:'',hands:true,note:'',plTx:x.tx||'',plan:1});if(endl)b.plEnd=1;return}
+  if(mode==='r')push({type:'gate',dur:0,note:'ZURÜCK AN DIE MASCHINE: '+cur.n+'. Gleitmittel. Weiter, wenn bereit.'});
+  mode='m';
+  if(x.pos)pos=x.pos;else if(!pos){const pp=posPool(),nt=pp.filter(q=>{const g=PG(q[0]);return !(g&&(g[3].fix||g[3].wack))&&!/(Knie|Beine) (zusammen|geschlossen)/.test(q[0])});pos=nt.length?pick(nt)[0]:pp.length?pick(pp)[0]:PCAT[0][0]}   /* ohne Wunsch: neutrale Stellung, damit die Editor-Pruefung stimmt */
+  const g=PG(pos),pc=g&&g[3].fix?95:g&&g[3].wack?110:999;
+  const capB=Math.min(curLim().sp||240,cur.maxb||240,240,pc);   /* v7.31: im Plan kein 110er-Deckel ohne Burst/Extrem (bewusst geplant) */
+  let bpm=x.bpm;if(bpm>capB){N.push('Block '+(i+1)+': '+bpm+' → '+capB+' BPM');bpm=capB}
+  let d=x.d;if(d<2){N.push('Block '+(i+1)+': Tiefe '+d+' → 2 cm');d=2}if(d>cur.cap){N.push('Block '+(i+1)+': Tiefe '+d+' → '+cur.cap+' cm (Toy)');d=cur.cap}
+  const mk=(dur,bp,dd,lab)=>{const b={type:'go',tier:tierOf(bp),label:lab,pat:x.t==='f'?'Simple Stroke':x.pat,sens:(x.t==='m'&&x.sx&&x.pat!=='Simple Stroke')?(x.sx>0?'+':'')+x.sx:'0',bpm:bp,depth:dd,hub:Math.min(x.h,dd),pos,toy:cur.n,dur,mantra:'',hands:false,note:'',plTx:x.tx||'',plan:1};
+   if(x.t==='f'){b.sf=(x.form==='raus'&&cur.nr)?'basis':((window.SF&&SF.byId(x.form))?x.form:'basis');b.sfHa=x.ha}b.plV=PLAN.HV[P.hv]||PLAN.HV.n;return b};
+  let s=x.s;
+  if(warm>0){const w=Math.min(warm,s);warm-=w;s-=w;lastM=push(mk(w,Math.min(bpm,40),Math.min(d,Math.max(2,Math.round(cur.cap*.6))),'Block '+(i+1)+RS+' · eingewöhnen'));if(s<=0)return}
+  const b=lastM=push(mk(s,bpm,d,'Block '+(i+1)+RS+(x.t==='f'?' · Form':'')));
+  if(endl)b.plEnd=1});
+ B.forEach(b=>{if(b.type==='go'){addRemote(b);if(b.pat==='Teasing or Pounding'&&+b.sens>50&&b.rh>b.rt/2){N.push((b.label||'')+': Pounding '+b.sens+' → +50 (Hub über halber Tiefe)');b.sens='+50'}}});   /* v7.34: wie v7.10k */
+ PLLOOP=(LOOP&&LOOP.e!==undefined)?JSON.stringify(LOOP.W.concat(B.slice(LOOP.s,LOOP.e+1))):'';
+ total=Math.max(60,B.reduce((a,b)=>a+(b.dur||0),0));
+ CGSAID.clear();
+ plan={kund:null,toys:[...new Set(B.filter(b=>b.type==='go').map(b=>b.toy))],ps:[],cd:[...new Set(B.filter(b=>b.type==='cow').map(b=>b.toy))].join(' → '),pl:{n:P.n,f:P.f||'',notes:N,id:P.id||'',v:P.hv||'n',v0:P.hv0||P.hv||'n'}};
+ return B;
+}
+function natOn(){return !!$('abl')&&$('abl').value==='n'&&!ruth}
+/* v7.29 Ablauf natuerlich: Ziel-Stufe ueber die Session – Anstieg, Taeler bei ca. 40 % und 70 %, Hoehepunkt vor dem Finale */
+function natL(prog){const g=(c,w)=>Math.exp(-((prog-c)**2)/(2*w*w));return Math.max(0,Math.min(3.8,.5+3.0*Math.pow(prog,1.15)-1.3*g(.42,.045)-1.1*g(.7,.04)))}
 function wpick(prog,hard,fin){
  if(fin)prog=Math.max(prog,.97);
  let ws,fbk;
  if(ruth){const L=1+prog*3.2;ws=TIERS.map((t,i)=>i<minTier?0:Math.exp(-((i-L)**2)/.9)*xw(t));fbk=Math.min(3,Math.max(minTier,1))}
+ else if(isD()&&natOn()&&!fin){const L=Math.max(1.6,Math.min(3.8,natL(prog)+.9));ws=TIERS.map((t,i)=>Math.exp(-((i-L)**2)/.3)*xw(t));if(hard){ws[0]=0;ws[1]=0}fbk=2}
  else if(isD()){ws=[.3*(1-prog),2,1.5+2*prog,.6+1.2*prog,$('bur').checked&&!wv()?.3+.8*prog:0,$('ext').checked&&!wv()?.15+.4*prog:0];if(hard||fin){ws[0]=0;ws[1]=0}fbk=2}
+ else if(natOn()&&!fin){const L=natL(prog);ws=TIERS.map((t,i)=>Math.exp(-((i-L)**2)/.3)*xw(t));fbk=0}
  else{const curve=fin||($('arc').value==='k'&&RND()>.25);const L=prog>.85?3.8:.4+prog*3.3;ws=TIERS.map((t,i)=>(curve?Math.exp(-((i-L)**2)/1.1):t.w)*xw(t));fbk=0}
  ws=ws.map((w,i)=>w*Math.pow(HF,[-1.5,-.5,.5,1.5,1.5,1.5][i]));
  const S=ws.reduce((a,b)=>a+b,0);if(!(S>0))return TIERS[fbk];
@@ -596,9 +717,9 @@ function cgFr(b){return Math.max(0,Math.min(1,(b.depth||0)/cgLen(b.toy)))}
 function cgDepth(b,sp){const f=cgFr(b);return f<=.15?(sp?'nur der Kopf rein':'nur Kopf'):f<=.37?(sp?'ein Viertel rein':'¼ rein'):f<=.62?(sp?'halb rein':'½ rein'):f<=.87?(sp?'drei Viertel rein':'¾ rein'):'so tief es geht'}   // v7.22a: Tiefe von der Spitze aus („rein“)
 function cgMove(b){if(b.mv)return b.mv;return b.hub<=4?'kleine Stöße':b.hub<=b.depth*.6?'halbe Stöße':'lange Stöße'}
 const CGMV={Grinden:'Tief sitzen, Becken vor und zurück schieben, Toy bleibt drin.',Humpen:'Tief sitzen, Becken kräftig im Takt vor und zurück stoßen.',Kippen:'Tief sitzen, Becken langsam nach vorn und hinten kippen.',Kreisen:'Tief sitzen, Becken langsam und groß kreisen.'};
-const CGEX={'kleine Stöße':'unten bleiben, nur kurz wippen','halbe Stöße':'halb hochkommen, wieder ganz runter','lange Stöße':'hoch, bis nur noch der Kopf drin ist, wieder ganz runter',Grinden:'tief sitzen, Becken vor und zurück schieben',Humpen:'tief sitzen, kräftig im Takt vor und zurück',Kippen:'Becken langsam vor und zurück kippen',Kreisen:'Becken langsam und groß kreisen','nur Kopf':'nur der Kopf ist drin'};
+const CGEX={'kleine Stöße':'unten bleiben, nur kurz wippen','halbe Stöße':'halb hochkommen, wieder ganz runter','lange Stöße':'hoch, bis nur noch der Kopf drin ist, wieder ganz runter',Grinden:'tief sitzen, Becken vor und zurück schieben',Humpen:'tief sitzen, kräftig im Takt vor und zurück',Kippen:'Becken langsam vor und zurück kippen',Kreisen:'Becken langsam und groß kreisen','nur Kopf':'nur der Kopf ist drin',Halten:'ganz runtersetzen, Toy tief drin, still halten'};   /* v7.44b: Halten nicht als „kleine Stöße“ */
 const CGSAID=new Set();   /* pro Session: schon erklaert */
-function cgEx(b){const e=document.getElementById('cgex');if(!e||!e.checked)return '';const o=[];for(const k of [cgDepth(b),cgMove(b)])if(CGEX[k]&&!CGSAID.has(k)){CGSAID.add(k);o.push(k+': '+CGEX[k])}return o.length?'. '+o.join('. '):''}
+function cgEx(b){const e=document.getElementById('cgex');if(!e||!e.checked)return '';const o=[];for(const k of (b.hold?['Halten']:[cgDepth(b),cgMove(b)]))if(CGEX[k]&&!CGSAID.has(k)){CGSAID.add(k);o.push(k+': '+CGEX[k])}return o.length?'. '+o.join('. '):''}
 /* v7.19a: Tempo passt zur Bewegung (kleine Stoesse wippt man schnell, lange langsam) */
 function cgTempo(b){const m=cgMove(b);b.bpm=m==='kleine Stöße'?ri(50,90):m==='halbe Stöße'?ri(30,55):ri(15,35);return b}
 function cgMv(b){if(!b||b.rmax||b.hold||!(b.bpm>0))return b;const ph=/sitzend/.test(b.pos||'')?.7:/in der Hocke/.test(b.pos||'')?.15:.3;if(cgFr(b)>=.5&&RND()<ph){const m=pick(Object.keys(CGMV));b.mv=m;b.bpm={Grinden:ri(20,40),Humpen:ri(50,80),Kippen:ri(15,25),Kreisen:ri(10,20)}[m];b.hub=0;b.note=CGMV[m];return b}return cgTempo(b)}
@@ -616,6 +737,7 @@ const KUN_FK={auto:'je nach Partner (Doppelpack)',ride:'Reiten bis zum Ende',tie
 function build(){
  {const L1=lbMax(120),L2=lbMax(180);TIERS[4].max=L1;TIERS[4].dr=[30,Math.max(30,L1)];TIERS[5].max=L2;TIERS[5].dr=[15,Math.max(15,L2)]}   // v7.25: Burst/Extrem-Laenge folgt den Belastungs-Grenzen
  if($('arc').value==='r')return buildRide();   // v7.22: Nur Cowgirl
+ if($('arc').value==='g')return buildLimit();   // v7.44: Grenzen testen
  minTier=0;CT=null;CP=null;let lastB=0,hardT=0,denCnt=0;HF=(HART[hEff]||HART[3]).f;
  const quick=$('dur').value==='q',endl=$('endl').checked,rot=false;   // G17: Rotation entfernt
  let W=ruth?120:240;const E=quick?120:(ruth?120:180);
@@ -816,6 +938,7 @@ function build(){
    const pdur=kn===0?ri(15,25):isDop?ri(10,20):(jungLeft>0?ri(30,45):Math.max(45,Math.round((150-75*prog+ri(-30,30))/Math.max(.8,HF))));
    let D=Math.round(ri(KD[tp][0],KD[tp][1])*kfac(tp));if(D<150&&!(timeMode&&remain-pdur-75<150))D=150;   /* v7.27b: kurzer Partner (Faktor „schnell“) beendete die ganze Partner-Abend – jetzt mind. 150 s, Abbruch nur wenn die Zeit um ist */
    if(timeMode)D=Math.min(D,remain-pdur-75);if(D<150)break;
+   if(timeMode&&remain-pdur-75-D<240)D=Math.max(D,Math.min(remain-pdur-135,Math.round(D*1.6)));   /* v7.37: Rest unter 4 min reicht nicht fuer einen weiteren Partner – dieser Partner wird laenger (max. 1,6x) statt die Zeit zu verschenken */
    let nt=cur;
    if(tp==='entspannt')rideT=(rideT&&cpR.includes(rideT)&&RND()<.6)?rideT:pick(cpR);
    if(tp==='entspannt'){}else if(tp==='bestueckt')nt=biggest;else if(tp==='stamm')nt=fav;else if(tp==='prostata'&&kpool.some(t=>t.spot)&&RND()<.8){const sp=kpool.filter(t=>t.spot);nt=sp.length>1?pick(sp):sp[0]}else if(kpool.length>1&&RND()<.25)nt=pick(kpool.filter(t=>t!==cur));
@@ -935,7 +1058,16 @@ function build(){
   b.dur=Math.min(b.dur,mid-sum);
   if(TIERS.indexOf(tr)>=3)b.dur=Math.min(b.dur,Math.max(60,Math.floor(HC()-hardT)));{const minD=b.tier==='Extrem'?15:b.tier==='Burst'?30:isW?15:45;if(mid-sum<minD)break}   /* v7.27a: nur abbrechen, wenn die Zeit um ist – ein kurzer Block (Erholung 15–19 s, eigene Belastungsgrenze) beendete vorher den ganzen Hauptteil */
   if(ruth){const tm=TIERS.find(t=>t.n===b.tier).b;b.bpm=Math.max(b.bpm,Math.min(lastB,tm));lastB=b.bpm}
-  if(['Slow','Standard','Intensiv','Peak'].includes(tr.n)&&!b.noRamp&&b.dur>=(wSp?90:120)&&(wSp||RND()<(ruth?.7:.5))){
+  if(natOn()&&!wSp&&!b.pv&&['Slow','Standard','Intensiv','Peak'].includes(tr.n)&&!b.noRamp&&b.dur>=60){   /* v7.29 natuerlich: Tempo schwankt im Block, darf in die Nachbarstufe schwimmen */
+   const sp=curLim().sp||999,mx=Math.min(tix<3?TIERS[tix+1].b:tr.b,110,sp,(CT&&CT.maxb)||999,cpMx()),mn=Math.max(15,tix>0?TIERS[tix-1].a:15);
+   const b0=b.bpm,ramp=[];let cb2=b0;const au=$('auto')&&$('auto').checked;
+   for(let t=au?ri(20,45):ri(45,75);t<=b.dur-20;t+=au?ri(20,45):ri(45,75)){
+    let d=5*ri(1,3)*(RND()<.5?-1:1);if(cb2-b0>=15)d=-Math.abs(d);else if(b0-cb2>=15)d=Math.abs(d);else if(cb2!==b0&&RND()<.35)d=b0-cb2;
+    let tg=Math.max(mn,Math.min(mx,cb2+d));const al=RASTER.filter(v=>v>=15&&v<=mx&&v>=mn);if(!al.length)break;
+    const nb=al.reduce((a,v)=>Math.abs(v-tg)<Math.abs(a-tg)?v:a,al[0]);if(nb===cb2)continue;ramp.push({t,bpm:nb});cb2=nb}
+   if(ramp.length){b.ramp=ramp;b.nat=1}
+  }
+  else if(['Slow','Standard','Intensiv','Peak'].includes(tr.n)&&!b.noRamp&&b.dur>=(wSp?90:120)&&(wSp||RND()<(ruth?.7:.5))){
    const capB=Math.min(tr.b,curLim().sp||999,(CT&&CT.maxb)||999,cpMx());let cb2=b.bpm;const ramp=[];
    for(let t=ri(20,60);t<=b.dur-20;t+=ri(20,60)){const al=RASTER.filter(v=>v>cb2&&v<=capB);if(!al.length)break;const tg=cb2+5*ri(1,5);const nb=al.find(v=>v>=tg)||al[al.length-1];ramp.push({t:t,bpm:nb});cb2=nb}
    if(ramp.length)b.ramp=ramp;
@@ -1042,12 +1174,15 @@ function start(r,seed,noFb){AU.maxDM={};   // v7.12f: tiefste Tiefe je Toy neu j
   if(gs>=15){const rr=RASTER.filter(v=>v>=15&&v<=gs);const sp=rr[rr.length-1];lim.sp=lim.sp?Math.min(lim.sp,sp):sp}
   if(gt>=1)lim.tu=Math.min(uMax(),Math.round(gt));if(gh>=1)lim.hb=Math.min(uMax(),Math.round(gh));
   lim.hm=Math.min(lim.hm<35?lim.hm:100,HART[hEff].hm)}
+ gtPrep();
  runEndl=$('endl').checked;runKund=$('arc').value==='c';finDone=false;curRem=null;umsLeft=0;
  runLim=null;   /* 26.11.: build() nutzt curLim() -> beim Planen immer die neuen Grenzen */
- rng=mulberry(seed);window.KUN=null;blocks=build();rng=Math.random;
- sfMark(blocks);
+ rng=mulberry(seed);window.KUN=null;blocks=PLANRUN?buildPlan(PLANRUN.p):build();rng=Math.random;
+ if(!PLANRUN)sfMark(blocks);
  runLim=lim;lim=LIM0();
- st=Object.assign(newSt(),{sid:new Date().toISOString(),ruth:ruth,arc:$('arc').value,dog:$('dog').checked,ext:$('ext').checked,bur:$('bur').checked,rnd:rndTxt,kund:plan.kund?plan.kund.slice():null,kMax:0,hart:hEff,rot:$('rot').checked,endl:runEndl,quick:$('dur').value==='q'});ended=false;snapStand='';resetEv();idx=0;elapsed=0;paused=false;gating=false;
+ const gtInfo=GT?{toy:GT.toy,T:GT.T.slice()}:null;
+ st=Object.assign(newSt(),{sid:new Date().toISOString(),ruth:ruth,arc:$('arc').value,dog:$('dog').checked,ext:$('ext').checked,bur:$('bur').checked,rnd:rndTxt,kund:plan.kund?plan.kund.slice():null,kMax:0,hart:hEff,rot:$('rot').checked,endl:runEndl,quick:$('dur').value==='q',gtToy:gtInfo?gtInfo.toy:null,gtT:gtInfo?gtInfo.T:[]});ended=false;snapStand='';resetEv();idx=0;elapsed=0;paused=false;gating=false;
+ if(PLANRUN&&plan.pl){st.pl=Object.assign({sur:PLANRUN.sur},plan.pl);runEndl=false}
  st.r2=runKund&&!!($('kpart')&&$('kpart').checked)&&!!window.KUN;if(st.r2){R2.fa=false;R2.hhUntil=0;R2.awayMs=0;R2.lastT=0;const au=blocks[blocks.length-1];R2.endAt=Math.max(600,total-(au?au.dur:180)-240);R2.q.forEach(r2Fill)}
  $('setup').classList.add('hidden');$('run').classList.remove('hidden');
  $('today').innerHTML='<b>Heute:</b> '+(nR?($('rhide').checked?'<b>Überraschung</b>: '+nR+' Einstellungen per Zufall (im Bericht sichtbar). ':'<b>Zufall:</b> '+rndTxt+'<br>'):'')+(nR&&$('rhide').checked&&rndSaved&&rndSaved.hart?'':'Härte '+hEff+(fbNote?' ('+fbNote+')':''))+(runEndl?' · <b>Endlos</b>: Finale per Knopf':'')+(plan.kund?'<br><b>Partner-Abend:</b> '+plan.kund.length+(runEndl?'+ Partner (endlos)':' Partner heute'):'')+(plan.ride?'<br><b>Nur Cowgirl</b> – Maschine bleibt aus.':'<br>Maschine '+plan.toys.map(n=>n).join(' + '))+(plan.cd?'<br><b>Cowgirl: '+plan.cd+'</b>. Dildo + Kissen + Harness jetzt bereitlegen.':'<br>Cowgirl: heute nicht'+(plan.cgSkip?' ('+plan.cgSkip+' ist an der Maschine)':'')+'.')+'<br>Kalibrier-Check nach Verbinden: Speed 61, Hub 20, Tiefe 50 = ca. 30 Zyklen in 30 s (Speed = BPM). Spitze bei Tiefe 0 etwa '+($('base').value||15)+' mm im Körper.'+'<br><span class="k">Session-Code: '+curCode+'</span> <button class="s" onclick="copyCode()">Kopieren</button>';
@@ -1061,7 +1196,7 @@ function start(r,seed,noFb){AU.maxDM={};   // v7.12f: tiefste Tiefe je Toy neu j
   st.au={hand:[],lost:0,holds:0};AU.sess=true;AU.lost=false;AU.ovPrev=0;AU.holdPrev=0;
   auComputeLim();$('aurun').classList.remove('hidden');auRunUi();
   if(!AU.connected){alertMsg('Automatik: M5 nicht verbunden. Session läuft mit Ansagen, bis du verbindest.')}
-  else{if(AU.apr){AU.apr=false;auW('OFF')}auW(auLimStr(null));AU.waitStart=true;if(AU.last&&AU.last.g)auHandle(AU.last,AU.last);else auW('GEN:1')}
+  else{if(AU.apr){AU.apr=false;auW('OFF')}auW(auLimStr(null));AU.waitStart=true;if(AU.last&&AU.last.g&&!(AU.g0&&Date.now()-AU.g0<15000))auHandle(AU.last,AU.last);else{auW('LOST:'+auLostMode());auW('GEN:1')}}   /* v7.44c: kurz nach Session-Ende ist g evtl. noch alt -> Freigabe neu anfragen */
  }
  prepping=true;prepPaused=false;left=10;
  $('phase').textContent='Vorbereitung';$('bpm').textContent='–';$('tier').textContent='Start gleich';
@@ -1112,7 +1247,7 @@ function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 function desc(n){return n.type==='gate'?n.note:n.type==='pause'?(n.edge?'Edge-Stopp ':'Pause ')+fmt(n.dur):(n.rs!==undefined?'Speed '+rS(n.rs)+' · Tiefe '+rT(n.rt)+' · Hub '+rH(n.rh):n.rmax?'Reiten: so schnell du kannst':n.hold?'Reiten: halten':n.type==='cow'?'Reiten '+n.bpm+' BPM · Tiefe '+n.depth+' / Hub '+n.hub+' cm':n.bpm+' BPM')+(n.pat?' · '+n.pat+(n.sens&&n.sens!=='0'?' '+n.sens:''):'')+' · '+n.pos+' · '+n.toy}
 function load(){
  if(idx>=blocks.length){finish();return}
- const b=snPrep();try{schLoad(b)}catch(e){}left=b.dur;if(b.resumeLeft){left=Math.min(left,b.resumeLeft);delete b.resumeLeft}gating=false;paused=false;$('pbtn').textContent='Pause';
+ const b=snPrep();try{schLoad(b)}catch(e){}if(b.gt&&st&&st.gtT){const x=st.gtT.find(y=>y.k===b.gt.k&&y.to===b.gt.to&&!y.run);if(x)x.run=1}left=b.dur;   /* v7.43: Test wirklich gelaufen */if(b.resumeLeft){left=Math.min(left,b.resumeLeft);delete b.resumeLeft}gating=false;paused=false;$('pbtn').textContent='Pause';
  const prevRem=curRem,need=(b.type==='go'&&b.rs!==undefined&&!prepping)?umsNeed(blocks,idx,curRem):0;umsLeft=0;
  $('pbtn').classList.remove('bigbtn');$('main').classList.remove('tap');
  if(b.type==='go'&&!['Aufwärmen','Ausklang','Cool-down','Nachbeben','Nachspüren','Halten'].includes(b.tier)){st.toys.add(b.toy);st.pos.add(b.pos);st.pat.add(b.pat);st.bmin=Math.min(st.bmin,b.bpm);st.bmax=Math.max(st.bmax,b.bpm);const q=ptFor(b.toy);q.pos.add(b.pos);q.pat.add(b.pat);q.bmax=Math.max(q.bmax,b.bpm)}
@@ -1126,7 +1261,9 @@ function load(){
  const SM=auOn()?(($('saym')||{}).value||'n'):'n',blkGo=b.type==='go'&&b.rs!==undefined&&need<=0&&!b.edge&&!b.kcSay;   // nur Maschinen-Bloecke; Cowgirl (Hand) bleibt mit Werten
  if(!prepping&&!b.silent&&SM==='s'&&(blkGo||b.kcSay||b.edge)){if(!blkGo)beep(b.type==='pause'?1:2);}   // Handgriffe bleiben
  else if(!prepping&&!b.silent){beep(b.type==='gate'?3:b.type==='pause'?1:need>0?5:2);   /* v7.9j: silent = Edge-Aufbau des Partners ohne Ansage */
-  if(b.type==='gate'){if(auOn())b.note=String(b.note).replace(/Maschine stoppen,?\s*/g,'Maschine ist aus. ');say(b.note);lubeT=ri(720,900)}
+  if(b.plan&&b.type!=='gate'){const tx=b.plTx||'';   /* v7.30a: Plan-Bloecke sagen nur den Plan-Text (Partner steuert, was du hoerst); ohne M5 zusaetzlich die Werte zum Umstellen */
+   if(b.type==='go'&&need>0)say('Umstellen. '+remSpeech(b,prevRem)+(tx?'. '+tx:''));else if(b.type==='pause')say(tx||'Pause.');else if(b.type==='cow')say(tx?tx+cgEx(b):valSpeech(b));else if(tx)say(tx)}   /* v7.44b: Reiten im Plan erklaert die Bewegung beim ersten Mal (Haken), auch mit Partner-Text und M5 */
+  else if(b.type==='gate'){if(auOn())b.note=String(b.note).replace(/Maschine stoppen,?\s*/g,'Maschine ist aus. ');say(b.note);lubeT=ri(720,900)}
   else if(b.type==='pause')say(b.kund||b.kpos||b.kc?b.note:b.raus?(auOn()?'Raus. Die Maschine zieht ihn ganz raus. Offen lassen, atmen.':'Raus. Maschine stoppen, Toy komplett raus.'):b.edge?'Edge. Maschine steht. Halten und atmen.':b.denial?'Verweigerung. Maschine steht. Halten und atmen.':'Pause.');
   else if(b.edge&&b.kcSay)say(b.kcSay+(need>0?' Umstellen: '+remSpeech(b,prevRem):''));
   else if(need>0)say('Umstellen. '+remSpeech(b,prevRem));
@@ -1154,7 +1291,7 @@ function load(){
   $('pos').textContent=b.pos;$('toy').textContent=b.toy;
   
   $('pat').textContent=b.pat?b.pat+' · '+b.sens+(b.pat==='Teasing or Pounding'?(b.sens.charAt(0)==='+'?' = Pounding':' = Teasing'):''):(b.type==='cow'?'– (selbst reiten)':'– (Maschine steht)');
-  $('mantra').textContent=b.mantra;
+  $('mantra').textContent=b.plan?(b.plTx||''):b.mantra;
   $('note').textContent=(b.task?'Aufgabe: '+b.task+'. ':'')+(b.note?b.note+' ':'')+(b.hands?'Hände weg vom Penis.':'Hände frei (nie Penis).')+' Erregung ≤7.';
   setBpm(b.bpm);
   if(b.type==='go'&&b.rs!==undefined){if(need>0){umsLeft=need;$('phase').textContent='UMSTELLEN · '+((b.anl&&ruth)?b.main:(b.label||b.tier));$('tier').textContent='Block startet in '+need+' s';$('rem').textContent=remDiff(b,prevRem)}curRem=Object.assign(remKey(b),{rx:b.sx!==undefined?b.sx:snSensNum(b.sens),pat:b.pat})}
@@ -1228,10 +1365,12 @@ function standText(){
  const b=blocks[idx];
  return 'zwischendurch bei '+fmt(elapsed)+(b?' ('+(b.type==='go'||b.type==='cow'?(b.label||b.tier)+', '+b.bpm+' BPM, '+b.toy+', '+b.pos:b.type==='gate'?'Stopp-Karte':'Pause')+')':'');
 }
-function report(){
+function report(){try{if(st&&st.pl&&st.pl.id&&!st.plRec){st.plRec=1;planRun(st.pl.id,Math.max(1,Math.round(elapsed/60)))}}catch(e){}   /* v7.32b: Plan merkt sich, wann und wie lange er lief */
+
  if(prepping)return;
  if(!ruth&&!ended&&!resting&&!paused&&!gating)togglePause();   // v7.12i Sicherheit: Bericht pausiert auch die Maschine (vorher nur die Anzeige)
  snapStand=standText();
+ {const has=!ruth&&st&&st.gtT&&st.gtT.some(x=>x.run);$('gtRep').classList.toggle('hidden',!has);if(has)$('gtTxt').textContent=st.gtT.filter(x=>x.run).map(x=>(x.k==='sp'?'Speed '+x.from+'→'+x.to+' BPM':(x.k==='tu'?'Tiefe ':'Hub ')+((x.from*2.45+(x.k==='tu'?baseMm():0))/10).toFixed(1)+'→'+((x.to*2.45+(x.k==='tu'?baseMm():0))/10).toFixed(1)+' cm')+(x.bad?' (abgebrochen)':'')).join('; ')}
  $('eval').classList.remove('hidden');$('evout').value=evalText();
  try{$('eval').scrollIntoView({behavior:'smooth'})}catch(e){}
 }
@@ -1252,10 +1391,10 @@ function endBtn(){
 }
 function histGet(){try{return JSON.parse(localStorage.getItem('maschine_reports')||'[]')}catch(e){return[]}}
 function loadHist(){const h=histGet();$('histsum').textContent='Berichte ('+h.length+')';$('hist').value=h.map(x=>x.t).join('\n\n---\n\n');clrArm=false;$('clrbtn').textContent='Löschen'}
-const SETIDS=['cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180'];
+const SETIDS=['cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','abl'];
 function setList(){const l=SETIDS.slice();PCAT.forEach((p,i)=>l.push('q'+i));Object.keys(PGRP).forEach(g=>l.push('qg_'+g));TM.forEach((t,i)=>l.push('m'+i));TC.forEach((t,i)=>l.push('c'+i));PATS.forEach((t,i)=>l.push('p'+i));return l}
 function allSettings(){const o={};setList().forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.type==='checkbox'?e.checked:e.value});return o}
-function applySettings(o){if(!o)return;setList().forEach(id=>{const e=document.getElementById(id);if(e&&o[id]!==undefined){if(e.type==='checkbox')e.checked=!!o[id];else e.value=o[id]}})}
+function applySettings(o){if(!o)return;setList().forEach(id=>{const e=document.getElementById(id);if(e&&o[id]!==undefined){if(e.type==='checkbox')e.checked=!!o[id];else e.value=o[id]}});try{gtUi()}catch(e){}}
 function saveSettings(){try{localStorage.setItem('maschine_settings',JSON.stringify(allSettings()))}catch(e){}}
 function loadSettings(){try{const o=JSON.parse(localStorage.getItem('maschine_settings')||'null');if(o){applySettings(o);if(o.entry===undefined&&o.base!==undefined&&o.base!=='')$('entry').value=(-(+o.base||0)/10).toFixed(1)}}catch(e){}cmFromUnits()}
 function lastBk(){try{return localStorage.getItem('maschine_lastbackup')||''}catch(e){return''}}
@@ -1271,7 +1410,7 @@ function backupObj(){
  const reps=histGet(),codes=[];
  reps.forEach(x=>{if(x.r&&x.r.code)codes.push({d:x.r.d,code:x.r.code,stufe:x.r.stufe,level:x.r.level,toys:Object.keys(x.r.pt||{})})});
  if(curCode&&!codes.some(c=>c.code===curCode))codes.push({d:new Date().toISOString(),code:curCode,aktuell:true});
- return{app:'maschine-zufall',v:2,d:new Date().toISOString(),settings:allSettings(),profiles:profGet(),reports:reps,codes:codes};
+ return{app:'maschine-zufall',v:2,d:new Date().toISOString(),settings:allSettings(),profiles:profGet(),reports:reps,codes:codes,plans:planGet()};
 }
 async function saveBackup(){
  const o=backupObj(),data=JSON.stringify(o,null,1),fn='maschine-backup-'+new Date().toLocaleDateString('sv-SE')+'.json';
@@ -1314,6 +1453,7 @@ function importBackup(txt){
  h.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
  try{localStorage.setItem('maschine_reports',JSON.stringify(h.slice(-100)))}catch(e){}
  if(settings){applySettings(settings);saveSettings()}
+ if(o&&Array.isArray(o.plans)){const L=planGet();o.plans.forEach(p=>{const q=PLAN.norm(p);q.own=p.own?1:0;if(!L.some(x=>JSON.stringify([x.n,x.b])===JSON.stringify([q.n,q.b])))L.push(q)});planSet(L)}
  if(o&&o.profiles&&typeof o.profiles==='object'){const P=profGet();Object.assign(P,o.profiles);try{localStorage.setItem('maschine_profiles',JSON.stringify(P))}catch(e){}profFill()}
  if(bd){try{localStorage.setItem('maschine_lastbackup',bd)}catch(e){}}
  loadHist();updateBkBar();$('bklabel').classList.remove('glow');
@@ -1325,6 +1465,7 @@ function initBk(){
  if(empty){bkMsg('Alles leer, Backup einlesen?');$('bklabel').classList.add('glow')}
 }
 function saveRep(silent){
+ if(!silent&&$('ev12')&&$('ev12').value)gtApply($('ev12').value);
  const r=repData();const t=textFromData(r);$('evout').value=t;
  const h=histGet();if(!h.length||h[h.length-1].t!==t)h.push({d:r.d,t:t,r:r});
  try{localStorage.setItem('maschine_reports',JSON.stringify(h.slice(-100)))}catch(e){}
@@ -1333,13 +1474,13 @@ function saveRep(silent){
 }
 function copyHist(){const o=$('hist');o.select();try{navigator.clipboard.writeText(o.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(e2){}}}
 function clearHist(){if(!clrArm){clrArm=true;$('clrbtn').textContent='Sicher? Nochmal tippen';return}try{localStorage.removeItem('maschine_reports')}catch(e){}loadHist()}
-function resetEv(){$('ev1').value='0';$('ev2').value='5';$('ev3').value='nein';$('ev5').value='keine';$('ev6').value='keine';$('ev7').value='';$('ev8').value='';$('ev4').value='';$('ev6w').textContent='';$('evout').value='';$('ev9').value='';$('ev10').value='';$('ev11').value=''}
-const DURS=['20','30','45','60','q'],DURA=['20','30','45','60'],WAVES=['n','k','a'],ENZ=['z','o','a'],PRB=['a','s','n','o'],WUS=['n','k','l'],STILS=['n','s','d','x'],HAMV=ENZ,UMSV=['10','5','15','a'],UMSV2=['10','5','15','a','v'],TMODES=['r','2','1'],CGS=['z','j','n'],ARCS=['k','z','d','c'],ARCS13=['k','z','d','c','r'];   /* v7.22: Stufe 13 = Verlauf mit „Nur Cowgirl“ (3 Bit) */
+function resetEv(){$('ev1').value='0';$('ev2').value='5';$('ev3').value='nein';$('ev5').value='keine';$('ev6').value='keine';$('ev7').value='';$('ev8').value='';$('ev4').value='';$('ev6w').textContent='';$('evout').value='';$('ev9').value='';$('ev10').value='';$('ev11').value='';$('ev12').value='';$('gtRep').classList.add('hidden')}
+const DURS=['20','30','45','60','q'],DURA=['20','30','45','60'],WAVES=['n','k','a'],ENZ=['z','o','a'],PRB=['a','s','n','o'],WUS=['n','k','l'],STILS=['n','s','d','x'],HAMV=ENZ,UMSV=['10','5','15','a'],UMSV2=['10','5','15','a','v'],TMODES=['r','2','1'],CGS=['z','j','n'],ARCS=['k','z','d','c'],ARCS13=['k','z','d','c','r','g'];   /* v7.22: Stufe 13 = Verlauf mit „Nur Cowgirl“ (3 Bit) */
 let curCode='';
-function gather(r){return{r:!!r,dur:$('dur').value,m:TM.map((t,i)=>$('m'+i).checked),tmode:$('tmode').value,drnd:$('drnd').checked,c:TC.map((t,i)=>$('c'+i).checked),cg:$('cg').value,vibe:false,   /* v7.18: Damm-Vibe entfernt, Bit im Code bleibt (alte Codes) */dog:$('dog').checked,ext:$('ext').checked,bur:$('bur').checked,wave:$('wave').value,pros:$('pros').value,kante:$('kante').value,deep:$('deep').value,fin:$('fin').checked,arc:$('arc').value,den:$('den').checked,task:$('task').checked,base:Math.max(0,Math.min(63,+$('base').value||0)),p:PATS.map((t,i)=>$('p'+i).checked),hart:hEff,gsp:+$('gsp').value||0,gtf:+$('gtf').value||0,ghb:+$('ghb').value||0,pspk:$('pspk').value,pstp:$('pstp').value,pdep:$('pdep').value,wu:$('wu').value,rot:$('rot').checked,endl:$('endl').checked,raus:$('raus').value,stil:$('stil').value,ums:$('ums').value,ham:$('ham').value,hubv:$('hubv').value,kund:$('kund').value,kdur:$('kdur').value,q:PCAT.map((p,i)=>$('q'+i).checked)}}
+function gather(r){return{r:!!r,dur:$('dur').value,m:TM.map((t,i)=>$('m'+i).checked),tmode:$('tmode').value,drnd:$('drnd').checked,c:TC.map((t,i)=>$('c'+i).checked),cg:$('cg').value,vibe:$('abl').value==='n',   /* v7.18: Damm-Vibe entfernt; v7.29: Bit = Ablauf natuerlich (alte Codes vor v7.18 mit Vibe -> natuerlich) */dog:$('dog').checked,ext:$('ext').checked,bur:$('bur').checked,wave:$('wave').value,pros:$('pros').value,kante:$('kante').value,deep:$('deep').value,fin:$('fin').checked,arc:$('arc').value,den:$('den').checked,task:$('task').checked,base:Math.max(0,Math.min(63,+$('base').value||0)),p:PATS.map((t,i)=>$('p'+i).checked),hart:hEff,gsp:+$('gsp').value||0,gtf:+$('gtf').value||0,ghb:+$('ghb').value||0,pspk:$('pspk').value,pstp:$('pstp').value,pdep:$('pdep').value,wu:$('wu').value,rot:$('rot').checked,endl:$('endl').checked,raus:$('raus').value,stil:$('stil').value,ums:$('ums').value,ham:$('ham').value,hubv:$('hubv').value,kund:$('kund').value,kdur:$('kdur').value,q:PCAT.map((p,i)=>$('q'+i).checked)}}
 function applyCfg(c){
  const sv=(id,v)=>{if(v!==undefined&&v!==null)$(id).value=v},sc=(id,v)=>{if(v!==undefined)$(id).checked=!!v};
- sv('dur',c.dur);TM.forEach((t,i)=>{$('m'+i).checked=!!c.m[i]});sv('tmode',c.tmode);sc('drnd',c.drnd);c.c.forEach((x,i)=>{$('c'+i).checked=x});sv('cg',c.cg);sc('dog',c.dog);sc('ext',c.ext);sc('bur',c.bur);
+ sv('dur',c.dur);TM.forEach((t,i)=>{$('m'+i).checked=!!c.m[i]});sv('tmode',c.tmode);sc('drnd',c.drnd);c.c.forEach((x,i)=>{$('c'+i).checked=x});sv('cg',c.cg);if(c.vibe!==undefined)sv('abl',c.vibe?'n':'b');sc('dog',c.dog);sc('ext',c.ext);sc('bur',c.bur);
  sv('wave',c.wave);sv('pros',c.pros);sv('kante',c.kante);sv('deep',c.deep);sc('fin',c.fin);sv('arc',c.arc);sc('den',c.den);sc('task',c.task);/* v7.1: Eintrittspunkt ist eigene Kalibrierung, Code-Basis wird ignoriert */c.p.forEach((x,i)=>{$('p'+i).checked=x});
  if(c.hart)sv('hart',String(c.hart));if(c.gsp!==undefined){const pT=cmNum('gtfc');$('gsp').value=c.gsp||'';$('gtf').value=c.gtf||'';$('ghb').value=c.ghb||'';$('gtfc').value='';$('ghbc').value='';cmFromUnits();
    /* v7.23a: Code speichert Tiefe max in M5-Einheiten -> mit anderem Eintrittspunkt waere die Grenze im Koerper eine andere (z. B. 12 cm bei Eintritt 4 -> 15,9 cm bei Eintritt 0).
@@ -1497,7 +1638,7 @@ function repData(){
   status:man?'manuell':(snapStand||standText()),dur:man?'':fmt(elapsed),planned:man?'':(st.endl&&!finDone?fmt(elapsed):fmt(T)),hot:st.hot,
   toys:[...st.toys],cow:st.cow,pos:[...st.pos],pat:[...st.pat],bmin:st.bmax?st.bmin:null,bmax:st.bmax||null,
   hard:st.goS?Math.round(st.hardS/st.goS*100):0,
-  zuhart:man?0:(st.zuhart||0),hfb:$('ev11').value,stufe:+$('ev1').value,level:+$('ev2').value,fl:$('ev3').value,menge:$('ev5').value,besch:$('ev6').value,
+  zuhart:man?0:(st.zuhart||0),hfb:$('ev11').value,pl:(!man&&st.pl)?{n:st.pl.n,f:st.pl.f,notes:st.pl.notes,v:st.pl.v,v0:st.pl.v0}:null,gt:(!man&&st.gtT&&st.gtT.length)?{toy:st.gtToy,t:st.gtT.slice(),res:$('ev12').value}:null,stufe:+$('ev1').value,level:+$('ev2').value,fl:$('ev3').value,menge:$('ev5').value,besch:$('ev6').value,
   ausl:$('ev7').value,man:$('ev8').value,note:$('ev4').value,mtoy:$('ev10').value,mmin:+$('ev9').value||0,mach:Math.max(0,elapsed-(st.cowS||0))};
  o.au=(!man&&st.au)?st.au:null;
  if(o.au&&st.sfS){o.au.sfS=st.sfS;o.au.sfN=st.sfN}
@@ -1527,6 +1668,8 @@ function textFromData(r){
   L.push('Stellungen: '+(r.pos.join(' / ')||'-'));
   L.push('BPM: '+(r.bmax?r.bmin+'–'+r.bmax:'-')+' | Patterns: '+(r.pat.join(', ')||'-'));
   L.push('Peak/Burst/Extrem-Anteil: '+r.hard+' %');
+  if(r.pl)L.push('Session-Plan: „'+r.pl.n+'“'+(r.pl.f?' von '+r.pl.f:'')+(r.pl.v?' | Hub-Tempo '+PLAN.HVN[r.pl.v]+(r.pl.v0&&r.pl.v0!==r.pl.v?' (geplant '+PLAN.HVN[r.pl.v0]+', gesenkt)':''):'')+(r.pl.notes&&r.pl.notes.length?' | angepasst: '+r.pl.notes.join('; '):''));
+  if(r.gt)L.push('Grenztest ('+r.gt.toy+'): '+r.gt.t.map(x=>x.k+' '+x.from+'→'+x.to).join(', ')+(r.gt.res?' | '+({p:'passte (Limit übernommen)',g:'grenzwertig',z:'zu viel'})[r.gt.res]:''));
  }
  L.push('Stufe: '+r.stufe+' | Level max: '+r.level+' | Flüssigkeit: '+r.fl+' | Menge: '+r.menge+' | Beschwerden: '+r.besch);
  if(r.ausl)L.push('Auslöser: '+r.ausl);
@@ -1667,7 +1810,7 @@ function snPrep(){
  let T=snTgt(b);
  if(b.anl){const m=blocks[idx+1];if(m&&m.tgt)T=snTgt(m)}
  snSet(b,T);delete b.st;b.sx=T.rx;
- if(!snOn()||!T.rs||b.tier==='Nachspüren')return b;
+ if(!snOn()||!T.rs||b.tier==='Nachspüren'||b.ltK==='sp')return b;   /* v7.44d: Speed-Grenztest hat seine eigene gleichmaessige Rampe – keine Sanft-hoch-Schritte davor (verschob/kappte die Rampe) */
  const S=snPlan(curRem,T);
  if(S.length<=1)return b;
  const afterA=idx>0&&blocks[idx-1]&&blocks[idx-1].anl;
@@ -1757,7 +1900,7 @@ function auFreeBtn(){
   if(running&&AU.sess){alertMsg('Session läuft. Erst die Session beenden.');return}
   AU.apr=false;auW('OFF');auW('GEN:0');auLog('Knopf Freigabe beenden');auUi();return}
  if(!AU.limS)AU.limS=15;
- auW(auLimStr(null));auW('LOST:'+auLostMode());auW('GEN:1');auLog('Knopf Freigabe holen');
+ auW(auLimStr(null));auW('LOST:'+auLostMode());auW('GEN:1');auLog('Knopf Freigabe holen');if(running&&AU.sess){if(prepping||AU.waitStart)AU.waitStart=true;else AU.resumeWait=true;auRunUi()}   /* v7.44c: in der Session wie Start bzw. Fortsetzen */
  alertMsg('Am M5-Display GENERATOR FREIGEBEN antippen (30 s). M5 muss auf Home stehen.');
 }
 function auApproach(){
@@ -1785,6 +1928,7 @@ function auRunUi(){
  const j=AU.last||{};
  $('aurtxt').textContent=!AU.connected?'getrennt':AU.lost?(auLostMode()==='W'?'Verbindung weg – M5 läuft weiter. Mitte an der M5 = Pause.':auLostMode()==='S'?'Verbindung weg – M5 fährt sanft auf 30 BPM.':'Verbindung weg – M5 pausiert.'):AU.waitStart||AU.resumeWait?'Auf dem M5-Display BESTAETIGEN antippen':j.hold?'PAUSE an der M5 – Mitte = weiter':j.g?'steuert'+(j.ov?' (Hand-Werte bis Blockende)':''):'bereit';
  $('aurbtn').classList.toggle('hidden',!AU.lost);
+ $('aurfbtn').classList.toggle('hidden',!(AU.connected&&!AU.lost&&!j.g));   /* v7.44c: Freigabe selbst holen, wenn sie fehlt (z. B. neue Session) */
 }
 async function auConnect(){
  if(!navigator.bluetooth){alertMsg('Kein Bluetooth: Seite in Bluefy öffnen.');return}
@@ -1920,7 +2064,7 @@ function auLimStr(b){
  const vals=Object.values(AU.limD);let D=vals.length?Math.max(...vals):uMax();
  if(b&&b.toy&&AU.limD[b.toy])D=AU.limD[b.toy];
  let H=D;if(b&&b.type==='go'){const T=b.tgt||b;const bm=Math.max(T.rs||0,...((b.ramp||[]).map(r=>r.bpm)));if(bm>=140)H=Math.min(H,AU.hc)}
- if(runLim&&runLim.hb)H=Math.min(H,runLim.hb);
+ if(runLim&&runLim.hb)H=Math.min(H,(b&&b.gt&&b.gt.k==='hb')?Math.max(runLim.hb,b.gt.to):runLim.hb);   /* Grenztest Hub: Geraet laesst genau den Testwert zu */
  return 'LIM:S='+Math.round(AU.limS)+',D='+Math.round(D)+',H='+Math.round(H)+',EM='+Math.round(Math.max(0,cmNum('entry')||0)*10)+',V='+auLimV(b);   // EM: Eintritt fuer Rueckzug (M5 gen-s15f); V: Hub-Grenze mm/s (M5 gen-s17)
 }
 // pro geladenem Block: Werte setzen bzw. Maschine aus
@@ -1959,6 +2103,7 @@ function sfChoose(b,nx){
 function sfMark(B){
  B.forEach(b=>{delete b.sf});SFRATE=null;
  if(!$('stf')||!$('stf').checked)return;
+ if($('arc').value==='g')return;   /* v7.44a: Grenzen testen nie mit Streaming-Formen (nur Simple Stroke) */
  /* v7.23: Test – „Nur diese Form“: jeder geeignete Abschnitt bekommt die gewaehlte Form (Toy-Regel bleibt: „Raus und rein“ nie mit nr-Toys) */
  const only=$('stfOnly')&&$('stfOnly').value;
  if(only){let n=0;B.forEach(b=>{if(b.type==='go'&&b.rs!==undefined&&b.bpm>0&&b.dur>=30&&b.hub>0&&!b.ramp&&!b.rmax&&!(only==='raus'&&((TM.find(t=>t.n===b.toy)||{}).nr))){b.sf=only;n++}});console.log('Streaming-Formen (Test, nur '+only+'): '+n+' Abschnitte');return}
@@ -1991,7 +2136,7 @@ function sfStart(b){
  if(id==='raus'){const d=b.rt*AU_MM,h=Math.max(5,Math.round(d-Math.max(0,E-30)));auW('HM:'+h);wFix={d,h:Math.min(h,d)}}
  SFR.b=b;SFR.r=SF.makeRunner({form:id,fallback:'basis',prefix:SFR.flat?[{f:0,t:3}]:[],   // nach Bluefy-Pause/Verlust/Pause: zuerst langsam flach
   send:(pct,ms)=>auW('ST:'+pct.toFixed(2)+':'+ms),win:()=>wFix||sfWin(b),entry:()=>E,
-  B:()=>b.bpm,ha:()=>Math.max(1,Math.min(5,+(st.hartL||st.hart)||3)),haS:.5,   // fl5: Bloecke sind schon nach Haerte gewaehlt -> halbe Staerke
+  B:()=>b.bpm,ha:()=>Math.max(1,Math.min(5,+(b.sfHa||st.hartL||st.hart)||3)),haS:.5,   // fl5: Bloecke sind schon nach Haerte gewaehlt -> halbe Staerke
 rnd:()=>.5,S:()=>Math.min(AU.limS||240,240),fadeMs:5000,lead:()=>250});
  if(!SFR.r.start()){sfStop();return false}
  SFR.flat=false;
@@ -2100,7 +2245,7 @@ function nextCard(){
  const n=blocks[idx+1],b=blocks[idx];
  const soon=n&&n.type==='gate'&&b&&b.type!=='gate'&&left<=10;
  const pre=soon?null:preInfo();
- const show=!ruth&&!gating&&(soon||pre||($('prev').value==='j'&&n));
+ const show=!ruth&&!gating&&(soon||(!(st&&st.pl&&st.pl.sur)&&(pre||($('prev').value==='j'&&n))));   /* v7.30: Plan vom Mitspieler = Ueberraschung, keine Vorschau */
  $('next').classList.toggle('hidden',!show);
  $('next').textContent=soon?'Als Nächstes in '+left+' s: '+n.note:pre?pre:'Danach: '+(n?desc(n):'Ende');
 }
@@ -2123,7 +2268,7 @@ function tick(){try{sfTick()}catch(e){}if(paused||gating)return;
  {const cb=blocks[idx];if(cb&&cb.type==='go'&&(cb.anl||(cb.st&&cb.st.length&&(cb.dur-left)<=cb.st[cb.st.length-1].t)))st.rampS=(st.rampS||0)+1;}
  {const cb=blocks[idx];if(cb&&cb.type==='go'){st.goS++;if(['Peak','Burst','Extrem','Hammer'].includes(cb.tier))st.hardS++;if(!['Aufwärmen','Ausklang','Cool-down'].includes(cb.tier))ptFor(cb.toy).sec++}
   if(cb&&cb.type==='cow'){ptFor(cb.toy+' (Cowgirl)').sec++;st.cowS++}}
-if(left<=0){idx++;load()}else{upd();nextCard()}}
+if(left<=0){const cb=blocks[idx];if(cb&&cb.plEnd&&!ended){cb.dur+=600;left=600;upd();nextCard();return}if(cb&&cb.plLe&&PLLOOP&&!ended){const C=JSON.parse(PLLOOP);blocks.splice(idx+1,0,...C);total+=C.reduce((a,x)=>a+(x.dur||0),0);cb.plLe=0}idx++;load()}else{upd();nextCard()}}   /* v7.30: letzter Plan-Block endlos */
 function togglePause(){
  if(prepping){if(!prepPaused){prepPaused=true;$('pbtn').textContent='Los'}else begin();return}
  if(gating){if(blocks[idx]&&blocks[idx].kwait){alertMsg('Warten auf Partner-Abend – dein Gegenüber trägt den nächsten Partner ein. Beenden: „Ende“.');return}gating=false;idx++;load();return}
@@ -2144,13 +2289,102 @@ function skip(){
  try{const cu=blocks[idx];schEz('Übersprungen: '+(cu&&(cu.label?String(cu.label).replace(/^Partner \d+: /,''):cu.tier)||'Block'));const k=schKey(cu);if(k&&SCH.k[k])SCH.k[k].skip++}catch(e){}   // v7.14: „einfacher gemacht“
  elapsed+=left;idx++;load();
 }
+
+/* ===== Grenzen testen (G110, v7.43 G127): ein Toy an der Maschine, ab Min. 5 im Abstand 3/4/5 min ein Test, jeder einen Schritt weiter bis zum Plus ===== */
+let GT=null;
+const GTK='gt_lim_v1';
+function gtStore(){try{return JSON.parse(localStorage.getItem(GTK)||'{}')||{}}catch(e){return{}}}
+function gtSaveStore(o){try{localStorage.setItem(GTK,JSON.stringify(o))}catch(e){}}
+function gtToyObj(){const e=$('gtToy');return e?TM.find(t=>t.n===e.value)||null:null}
+function gtOn(){return !PLANRUN&&$('arc').value==='g'&&!!gtToyObj()}   /* v7.44: eigener Ablauf statt Tests in normalen Sessions */
+/* v7.43 (G127): Plus und Schrittweite je Wert waehlbar, jeder Test einen Schritt weiter (statt sanft/mutig + Hard-Limits) */
+function gtCfg(){const v=(id,ok,d)=>{const x=+($(id)&&$(id).value);return ok.includes(x)?x:d};
+ return{tu:{p:v('gtPT',[0,.5,1,1.5,2,2.5,3],2),s:v('gtST',[.5,1],.5)},hb:{p:v('gtPH',[0,.5,1,1.5,2,2.5,3],2),s:v('gtSH',[.5,1],.5)},sp:{p:v('gtPS',[0,10,20,30,40],30),s:v('gtSS',[5,10],10)}}}
+function gtPrep(){GT=null;if(!gtOn())return;const t=gtToyObj(),S=gtStore()[t.n]||{};
+ const b0=baseMm(),cT=v=>v>0?Math.min(uMax(),Math.max(1,Math.floor((v*10-b0)/2.45))):0,cH=v=>v>0?Math.min(uMax(),Math.max(1,Math.floor(v*10/2.45))):0;   /* wie cmSync: Tiefe cm im Koerper, Hub cm */
+ if(S.sp)lim.sp=S.sp;if(S.tuC)lim.tu=cT(S.tuC);if(S.hbC)lim.hb=cH(S.hbC);   /* mit „passte“ gemerkte Grenzen dieses Toys */
+ const C=gtCfg(),u=cm=>Math.max(1,Math.round(cm*10/2.45));   /* cm-Abstand -> Remote-Einheiten */
+ GT={stop:{},toy:t.n,soft:{sp:lim.sp||0,tu:lim.tu||0,hb:lim.hb||0},plus:{tu:C.tu.p?u(C.tu.p):0,hb:C.hb.p?u(C.hb.p):0,sp:C.sp.p},step:{tu:u(C.tu.s),hb:u(C.hb.s),sp:C.sp.s},n:{sp:0,tu:0,hb:0},T:[],last:''}}
+/* Vorschau: ungefaehre Zahl der Tests und was erreicht wird */
+function gtPvUi(){const e=$('gtPv');if(!e)return;if($('arc').value!=='g'){e.textContent='';return}
+ const D={q:10}[$('dur').value]||+$('dur').value||45,gI=(+$('gtI').value||4)*60,C=gtCfg(),tS=(gtStore()[($('gtToy')||{}).value]||{}),has={tu:+$('gtfc').value||tS.tuC,hb:+$('ghbc').value||tS.hbC,sp:+$('gsp').value||tS.sp};
+ const nm0={tu:'Tiefe',hb:'Hub',sp:'Speed'},miss=['tu','hb','sp'].filter(k=>C[k].p>0&&!has[k]),K=['tu','hb','sp'].filter(k=>C[k].p>0&&has[k]),mt=miss.length?' '+miss.map(k=>nm0[k]).join(', ')+': oben keine Grenze eingetragen – wird nicht getestet (Test braucht einen Ausgangswert).':'';
+ if(!K.length){e.textContent=(miss.length?'':'Kein Wert zum Testen gewählt.')+mt;return}
+ const n=D*60>=600?Math.max(0,Math.floor((D*60-240-180)/(gI+50))):0;if(!n){e.textContent='Session zu kurz für Tests (ab ca. 10 min).';return}
+ const nm={tu:'Tiefe',hb:'Hub',sp:'Speed'},un=k=>k==='sp'?' BPM':' cm',f=x=>String(+x.toFixed(1)).replace('.',',');
+ const parts=K.map((k,i)=>{const nk=Math.floor(n/K.length)+(i<n%K.length?1:0),st=Math.ceil(C[k].p/C[k].s-1e-9),got=Math.min(nk,st)*C[k].s;
+  return nm[k]+' '+nk+'× (bis +'+f(Math.min(got,C[k].p))+un(k)+(nk<st?' von +'+f(C[k].p):'')+')'});
+ const short=K.some((k,i)=>{const nk=Math.floor(n/K.length)+(i<n%K.length?1:0);return nk<Math.ceil(C[k].p/C[k].s-1e-9)});
+ e.textContent='Ca. '+n+' Tests in '+D+' min: '+parts.join(', ')+'.'+(short?' Für das volle Plus: längere Session, größere Schritte oder kürzerer Abstand.':'')+' Stellungswechsel kosten etwas Zeit.'+mt}
+/* v7.44 (G128): eigener Ablauf „Grenzen testen“ – Grundwerte 60 BPM / Tiefe+Hub an deinen Grenzen, immer Simple Stroke,
+   im Abstand ein Test (nur ein Wert, jedes Mal einen Schritt weiter bis zum Plus). Speed: 15 s hoch auf die Grenze, 30 s Test, 15 s zurueck. */
+function gtUi(){const g=$('arc').value==='g',bx=$('gtBox'),sl=$('gtSlot');if(bx){if(g&&sl&&bx.parentNode!==sl)sl.appendChild(bx);bx.style.display=g?'':'none'}gtPvUi()}
+const GT_BPM=60;
+function buildLimit(){
+ minTier=0;CT=null;CP=null;HF=(HART[hEff]||HART[3]).f;
+ const quick=$('dur').value==='q',endl=$('endl').checked;
+ total=endl?3600:quick?ri(600,900):+$('dur').value*60;
+ const toy=gtToyObj()||TM[0],base=baseMm(),LR=curLim(),gI=([2,3,4,5].includes(+$('gtI').value)?+$('gtI').value:4)*60;
+ const tcap=Math.min(uMax(),Math.floor((toy.cap*10-base)/2.45));
+ const S=GT?GT.soft:{tu:0,hb:0,sp:0},tu0=Math.max(4,Math.min(S.tu||Math.floor(tcap*.6),tcap)),hb0=Math.max(2,Math.min(S.hb||Math.floor(tu0*.6),tu0));
+ const cmT=u=>(u*2.45+base)/10,cmH=u=>u*2.45/10;   /* Remote-Einheiten -> cm fuer b.depth/b.hub */
+ const inb0=tu0*2.45+base,tuF=f=>Math.max(1,Math.min(tu0,Math.round((Math.max(15,inb0*f)-base)/2.45))),hbF=(f,fh)=>Math.max(1,Math.min(Math.round(hb0*fh),Math.floor((tuF(f)*2.45+Math.min(0,base))/2.45)));   /* Tiefe als Anteil im Koerper (Eintritt beachten), Hub nie laenger als im Koerper */
+ let pp=posPool().filter(q=>{const g=PG(q[0]);return !(g&&(g[3].fix||g[3].wack))&&!/(Knie|Beine) (zusammen|geschlossen)/.test(q[0])}).map(q=>q[0]);if(!pp.length)pp=['Rückenlage, Beine angezogen'];   /* keine fixierten/engen Stellungen (Eng-Regel aendert die Tiefe) */pp=shuf(pp.filter((v,i,a)=>a.indexOf(v)===i));
+ let pi=0,pos=pp[0];
+ const go=(o)=>Object.assign({type:'go',tier:'Standard',pat:'Simple Stroke',sens:'0',bpm:GT_BPM,depth:cmT(tu0),hub:cmH(hb0),pos,toy:toy.n,hands:true,lt:1,mantra:'Ruhig atmen, nur spüren.'},o);
+ const B=[{type:'gate',dur:0,note:'GRENZEN TESTEN mit '+toy.n+'. Grundwerte 60 BPM, Tiefe und Hub an deinen Grenzen, immer gleichmäßig. Ab ca. Minute 5 alle '+(gI/60)+' min ein kurzer Test, immer nur ein Wert. Zu viel? ZU HART. Gleitmittel, Not-Aus griffbereit. Weiter, wenn bereit.'}];
+ const wu=[[90,23,.4,.3,'Aufwärmen 1/3'],[90,40,.7,.5,'Aufwärmen 2/3'],[60,GT_BPM,1,1,'Aufwärmen 3/3']];
+ for(const w of wu)B.push(go({tier:'Aufwärmen',label:w[4],dur:w[0],bpm:RASTER.filter(v=>v<=w[1]).pop()||15,depth:cmT(tuF(w[2])),hub:cmH(hbF(w[2],w[3])),mantra:'Atmen, loslassen, öffnen.'}));
+ let t=B.reduce((a,b)=>a+(b.dur||0),0),posAt=t;const end=total-180;
+ /* v7.44d: fester Takt – Grundblock (genau der Testabstand) → Test → Grundblock → Test …; Stellungswechsel nur vor einem Grundblock */
+ const pickK=()=>{if(!GT)return null;const P=GT.plus,room={tu:tcap-tu0,hb:Math.min(tu0,uMax())-hb0,sp:240-(S.sp||0)},K=[];
+  if(P.tu&&S.tu&&!GT.stop.tu&&room.tu>=1)K.push('tu');if(P.hb&&S.hb&&!GT.stop.hb&&room.hb>=1)K.push('hb');if(P.sp&&S.sp&&!GT.stop.sp&&room.sp>=5)K.push('sp');
+  if(!K.length)return null;const K2=K.filter(x=>x!==GT.last).length?K.filter(x=>x!==GT.last):K,mn=Math.min(...K2.map(x=>GT.n[x]));return {k:pick(K2.filter(x=>GT.n[x]===mn)),room}};
+ let first=true;
+ while(true){
+  const q=pickK(),need=q?(q.k==='sp'?60:40):0;
+  if(!q||t+gI+need+30>end)break;
+  if(!first&&t-posAt>=540&&pp.length>1){pi=(pi+1)%pp.length;pos=pp[pi];B.push({type:'pause',dur:30,note:'Stellungswechsel: '+pos+'. Gleitmittel prüfen.'});t+=30;posAt=t}
+  B.push(go({dur:gI,label:'Grundwerte',note:first?'Grundwerte: 60 BPM, Tiefe und Hub an deinen Grenzen. Erster Test in '+(gI/60)+' min.':'Grundwerte. Nächster Test in '+(gI/60)+' min.'}));t+=gI;first=false;
+  const k=q.k,ST=GT.step,P=GT.plus,add=Math.min((GT.n[k]+1)*ST[k],P[k],q.room[k]);let to;
+  if(k==='sp'){const r=RASTER.filter(v=>v<=Math.min(S.sp+add,240));to=r[r.length-1]}else to=(k==='tu'?tu0:hb0)+add;
+  if(k==='sp'){   /* ein Block: 15 s gleichmaessig hoch auf die Grenze, 30 s Testwert, 15 s gleichmaessig zurueck auf 60 – keine Spruenge */
+   const lin=(a,z,n)=>Array.from({length:n},(_,i)=>{const v=a+(z-a)*(i+1)/n,r=RASTER.reduce((p,c)=>Math.abs(c-v)<Math.abs(p-v)?c:p,RASTER[0]);return r});
+   const up=lin(GT_BPM,S.sp,14),dn=lin(to,GT_BPM,13);   /* jede Sekunde ein kleiner Schritt */
+   const ramp=[...up.map((v,i)=>({t:i+1,bpm:v})),{t:15,bpm:to},...dn.map((v,i)=>({t:44+i,bpm:v}))].filter((r,i,A)=>i===0?r.bpm!==GT_BPM:r.bpm!==A[i-1].bpm);
+   const c=go({dur:60,label:'Grenztest Speed',ltK:'sp',bpm:GT_BPM,ramp,gt:{k:'sp',to,from:S.sp},note:'GRENZTEST Speed: 15 s hoch auf '+S.sp+', 30 s '+to+' BPM, dann zurück auf 60. Nur dieser eine Wert. Zu viel? ZU HART.'});
+   c._ts=t;B.push(c);t+=60}
+  else{const d=ri(30,40),c=go({dur:d,label:'Grenztest '+(k==='tu'?'Tiefe':'Hub'),ltK:k,gt:{k,to,from:k==='tu'?tu0:hb0},hub:k==='hb'?cmT(tu0):cmH(hb0),
+    note:'GRENZTEST: '+(k==='tu'?'Tiefe '+cmT(tu0).toFixed(1)+' → '+cmT(to).toFixed(1):'Hub '+cmH(hb0).toFixed(1)+' → '+cmH(to).toFixed(1))+' cm, '+d+' s bei 60 BPM. Nur dieser eine Wert. Zu viel? ZU HART.'});
+   c._ts=t;B.push(c);t+=d}
+  GT.n[k]++;GT.last=k;GT.T.push({k,from:k==='sp'?S.sp:(k==='tu'?tu0:hb0),to})}
+ if(end-t>=20)B.push(go({dur:end-t,label:'Grundwerte',note:'Grundwerte bis zum Ausklang.'}));t=Math.max(t,end);
+ B.push(go({tier:'Ausklang',label:'Ausklang',dur:Math.max(60,total-t),bpm:15,depth:cmT(tuF(.6)),hub:cmH(hbF(.6,.5)),mantra:'Langsam ausklingen.',lt:1}));
+ B.forEach(b=>{if(b.type==='go'){addRemote(b);if(b.gt&&GT){const act=b.gt.k==='sp'?b.gt.to:(b.gt.k==='tu'?b.rt:b.rh);b.gt.to=act;const x=GT.T.find(y=>y.k===b.gt.k&&y.to!==undefined&&!y.m);if(x){x.to=act;x.m=1}}}});
+ if(GT)GT.T.forEach(x=>delete x.m);
+ plan={kund:null,toys:[toy.n],ps:pp.slice(0,Math.max(1,Math.ceil(total/600))),cd:null,cgMin:0};
+ return B}
+function gtApply(res){   /* aus dem Bericht: p = passte (erreichte Werte als Grenze dieses Toys), g = grenzwertig, z = zu viel (Grenze bleibt) */
+ if(!st||!st.gtT||!st.gtT.length||st.gtDone)return;const S=gtStore(),n=st.gtToy;if(!n)return;const e=S[n]||(S[n]={});
+ const b0=baseMm(),cm=x=>x.k==='sp'?x.to:Math.ceil((x.k==='tu'?(x.to*2.45+b0)/10:x.to*2.45/10)*100)/100,key=x=>x.k==='sp'?'sp':x.k+'C';
+ if(res==='p')st.gtT.forEach(x=>{if(x.run&&!x.bad)e[key(x)]=Math.max(e[key(x)]||0,cm(x))});   /* v7.43: nur gelaufene Tests ohne ZU HART */
+ gtSaveStore(S);st.gtDone=1}
 /* SAFETY (EN): "too hard" – current and all following blocks one level down, hardness -1 for the rest of the session, counted in the report. */
 function zuHart(){
  if(prepping||ended||resting||!blocks.length)return;
  st.zuhart=(st.zuhart||0)+1;try{schEz('„Zu hart“ – Härte eine Stufe runter')}catch(e){}{const z=blocks[idx];if(z)z.soft=true}st.hartL=Math.max(1,(+(st.hartL||st.hart)||3)-1);   // v7.7e: Haerte jetzt -1 (auch fuer Formen)
  
+ const cur=blocks[idx],gtK=cur&&cur.gt?cur.gt.k:(cur&&cur.ltK)||null;
+ if(st&&st.arc==='g'){   /* v7.44 Grenzen testen: im Test nur diesen Wert stoppen, sonst alle Tests weg und Grundtempo 45 */
+  if(cur&&cur.gt){const x=(st.gtT||[]).find(y=>y.k===cur.gt.k&&y.to===cur.gt.to&&y.run&&!y.bad);if(x)x.bad=1}
+  for(let i=idx;i<blocks.length;i++){const b=blocks[i];if(b.type!=='go'||!b.lt)continue;
+   if((b.ltK&&(gtK===null||b.ltK===gtK))||b.gt&&(gtK===null||b.gt.k===gtK)){b.gt=null;b.ltK=null;delete b.ramp;b.bpm=GT_BPM;b.depth=blocks.find(z=>z.lt&&z.tier==='Standard'&&!z.gt&&!z.ltK&&z.depth)?.depth||b.depth;b.hub=blocks.find(z=>z.lt&&z.tier==='Standard'&&!z.gt&&!z.ltK&&z.hub)?.hub||b.hub;b.label='Grundwerte';b.note='Kein Test.';addRemote(b)}
+   if(gtK===null&&b.tier==='Standard'&&b.bpm>45){b.bpm=45;addRemote(b)}}
+  const cb=blocks[idx];if(cb&&cb.type==='go'&&!gating){const L=left;load();left=Math.min(L,cb.dur);upd()}else{upd();nextCard()}
+  alertMsg('Zu hart: '+(gtK?'dieser Wert wird nicht weiter getestet.':'keine Tests mehr, Grundtempo 45.')+' Ruhig atmen, Gleitmittel prüfen.');return}
  const down=b=>{
   if(!b)return;
+  if(b.type==='go'&&b.gt&&(gtK===null||b.gt.k===gtK)){const g=b.gt;b.gt=null;if(g.k==='sp'&&b.bpm>g.from)b.bpm=g.from;if(b===cur){const x=(st.gtT||[]).find(y=>y.k===g.k&&y.to===g.to&&y.run&&!y.bad);if(x)x.bad=1}if(b.rs!==undefined)addRemote(b)}   /* v7.43: ZU HART im Test -> nur dieser Wert nicht weiter; sonst alle Tests weg */   /* Grenztest abbrechen: zurueck auf Soft-Limit, als „zu viel“ gewertet */
   if(b.type==='cow'){if(b.rmax){b.rmax=0;b.bpm=45;b.note='Etwas ruhiger: 45er-Takt.'}else if(b.bpm>15)b.bpm=Math.max(15,Math.round(b.bpm*.75));return}
   if(b.type!=='go'||b.rs===undefined||b.prost||!b.bpm||['Aufwärmen','Ausklang','Nachspüren','Cool-down','Tiefenstoß'].includes(b.tier))return;
   let ti=TIERS.findIndex(t=>t.n===b.tier);
@@ -2187,7 +2421,7 @@ let resting=false;
 function btns(v){['pbtn','hotbtn','mbtn','skbtn'].forEach((id,i)=>{$(id).classList.toggle('hidden',!v[i])});$('hardbtn').classList.toggle('hidden',!v[1])}
 function finish(){
  sfStop();try{schFinal()}catch(e){}
- if(auOn()){auW('OFF');auW('GEN:0');AU.sess=false}
+ if(auOn()){auW('OFF');auW('GEN:0');AU.g0=Date.now();AU.sess=false}
  $('finbtn').classList.add('hidden');
  unlock();clearInterval(timer);setBpm(0);resting=true;left=300;
  $('main').classList.remove('hidden');$('blk').classList.add('hidden');beep(4);say('Ende. Nachruhe.');$('alert').classList.add('hidden');
@@ -2205,7 +2439,7 @@ function done(){
  $('endbtn').textContent='Neue Session';btns([0,0,0,0]);$('eval').classList.remove('hidden');say('Fertig.');
 }
 function stopAll(){
- if(AU.sess&&AU.connected){auW('OFF');auW('GEN:0')}AU.sess=false;AU.lost=false;$('aurun').classList.add('hidden');
+ if(AU.sess&&AU.connected){auW('OFF');auW('GEN:0');AU.g0=Date.now()}AU.sess=false;AU.lost=false;$('aurun').classList.add('hidden');
  lim=LIM0();try{aufRestore()}catch(e){}AUF.on=null;
  resetEv();unlock();clearInterval(timer);resting=false;prepping=false;prepPaused=false;gating=false;ended=false;snapStand='';ruth=false;
  try{speechSynthesis.cancel()}catch(e){}
@@ -2215,7 +2449,7 @@ function stopAll(){
  $('pbtn').classList.remove('bigbtn');$('main').classList.remove('tap');$('repbtn').classList.add('hidden');
  $('run').classList.add('hidden');$('setup').classList.remove('hidden');loadHist();
 }
-loadSettings();initBk();loadHist();updFb();profFill();try{aufUi()}catch(e){}
+loadSettings();initBk();loadHist();updFb();profFill();try{aufUi()}catch(e){}try{planRender()}catch(e){}try{const c=planCtx();localStorage.setItem('gen_plan_ctx',JSON.stringify({m:c.toysM,c:c.toysC,posL:c.posL,mp:c.mp}))}catch(e){}   /* v7.32c: Partner-Seite auf diesem Geraet kennt Toys/Grenzen */
 /* v7.8 R1b: Einstellungs-Code (E-Code) und Partner-Modus (index.html?pm=1, im Partner-iframe).
    E-Code = Session-Code-Format ohne Zufallszahl: Feld „seed“ traegt Zufalls-Haken (RNDIDS), Anzeige-Haken und Kennung 10.
    Nie enthalten/uebernommen: Grenzen, Eintrittspunkt, Basis, Automatik. Toys/Stellungen: nur entfernen, nie hinzufuegen. */

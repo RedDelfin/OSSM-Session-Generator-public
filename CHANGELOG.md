@@ -3,6 +3,12 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+- **Session plans** (generator and partner page): set blocks exactly – machine (tempo, pattern, sensation, depth, stroke, position), streaming shape, riding (depth, stroke, grind/hump/tilt/circle, sit and hold), hold, toy change, pause, cool-down, loops (2–20× or endless), preview with metronome, check display, plan stroke speed. Plans as codes (P1.…); **building blocks** (B1.…) incl. ready-made ones (hammer, burst, edge, finale …).
+- **Limit test** as its own flow: base values 60 BPM / your depth and stroke limits, Simple Stroke only; every 2–5 min a test of exactly one value, one step further each time up to the chosen plus; speed test as a smooth 15 s ramp, 30 s test value, 15 s ramp down; TOO HARD stops that value; report “fit” stores the reached values per toy.
+- **Flow “natural”**: one big arc instead of many small ones, tempo varies within a block.
+- **Minimum stroke 1 cm** in standard/intense/peak (deeper within your limits, otherwise below 80 BPM); tight positions (knees/legs together) only show a lube hint and no longer get shallower.
+- Partner page: **paste codes** for plans (P1.…) and orders (A1.…) – backup and new phone.
+- M5: **“Request control”** button also during a session; a new session right after the previous one reliably asks for control again.
 - **Remote connection more robust:** the partner page shows why joining was refused (link expired/invalid, player slot taken, too many viewers); a hanging player connection is freed after 6 s; signalling for up to 4 cameras is no longer throttled; the link stays valid while the generator is connected and expires 12 h after the session ends.
 - New button **"Free the player slot"** in the generator (also during a session): disconnects only the player, link, cameras and viewers stay; the partner page offers **"Rejoin"**.
 - New announcement pack **neutral · trainer** (German and English): no role, no gender, calm coaching; texts without penis/cage, "spot" instead of prostate. **Default for new devices: English + neutral · trainer.**
