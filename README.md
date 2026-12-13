@@ -68,7 +68,7 @@ These are aids, not a guarantee. Read [`docs/en/SAFETY.md`](docs/en/SAFETY.md).
 ## Getting started
 1. **Read** [`docs/en/SAFETY.md`](docs/en/SAFETY.md).
 2. **Flash** the OSSM and the M5 Core2 – [`docs/en/SETUP.md`](docs/en/SETUP.md), step 1.
-3. **Fork** this repo and deploy it to Cloudflare as a **Worker** (not Pages) – step 2.
+3. **Fork** this repo and deploy it to Cloudflare as a **Worker** (not Pages) – step 2, or click by click: [`docs/en/CLOUDFLARE.md`](docs/en/CLOUDFLARE.md).
 4. **First start without a body**, set your limits and the entry point – steps 3 and 4.
 5. **Make it yours:** toys, announcement packs, language, defaults – [`docs/en/CUSTOMIZE.md`](docs/en/CUSTOMIZE.md).
 

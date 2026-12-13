@@ -34,10 +34,12 @@ The release contains one M5 file per model (`M5-core2_…`, `M5-cores3_…`) and
 5. Do not change the DIP switches on the servo.
 
 ## 2. Deploy to Cloudflare (Worker)
+> **New to GitHub or Cloudflare?** Follow **[`CLOUDFLARE.md`](CLOUDFLARE.md)** – the same as below, one click at a time.
+
 > The generator runs as a **Cloudflare Worker** (with a small storage for the remote-control room), **not** as a Cloudflare *Pages* project. Do not use *Create → Pages*.
 
 1. **Fork** the repository on GitHub (button "Fork" top right) – this is your own copy that you can change. (If the repository is already in your own account, skip this – you cannot fork your own repository and you do not need to.)
-2. dash.cloudflare.com → **Workers & Pages** → **Create** → **Import a repository**.
+2. dash.cloudflare.com → **Workers & Pages** → **Create application** → **GitHub** (on some screens: **Import a repository**). Do not search GitHub or the Marketplace for the Cloudflare app – step 3 offers it.
 3. **Connect GitHub (only the first time).** If your fork is not in the list, use the button to connect/add a GitHub account. GitHub then asks you to install the **Cloudflare Workers and Pages** app: choose the account that owns your fork → *Only select repositories* → your fork (or *All repositories*) → **Install & Authorize**. Back in Cloudflare, choose your fork.
    - You do not need to do anything on GitHub beforehand. Until this step, GitHub shows "There aren't any GitHub Apps installed on this repository" – that is expected.
    - Fork still missing later: https://github.com/settings/installations → **Cloudflare Workers and Pages** → **Configure** → add your fork → **Save**.
