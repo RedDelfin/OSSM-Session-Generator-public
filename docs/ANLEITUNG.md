@@ -32,10 +32,12 @@ Im Release je M5-Modell eine Datei (`M5-core2_…`, `M5-cores3_…`) und je Moto
 5. DIP-Schalter am Servo nicht verändern.
 
 ## 2. Bei Cloudflare ausrollen (Worker)
+> **Neu bei GitHub oder Cloudflare?** Folge **[`CLOUDFLARE.md`](CLOUDFLARE.md)** – dasselbe wie unten, Klick für Klick.
+
 > Der Generator läuft als **Cloudflare Worker** (mit kleinem Speicher für den Fernbedienungs-Raum), **nicht** als Cloudflare-*Pages*-Projekt. Nicht *Erstellen → Pages* benutzen.
 
 1. Repository auf GitHub **forken** (Knopf „Fork“ oben rechts) – deine eigene Kopie, die du ändern kannst. (Liegt das Repository schon in deinem eigenen Konto: überspringen – das eigene Repository kann und muss man nicht forken.)
-2. dash.cloudflare.com → **Workers & Pages** → **Erstellen** → **Repository importieren** (Import a repository).
+2. dash.cloudflare.com → **Workers & Pages** → **Create application** → **GitHub** (in manchen Ansichten: **Import a repository**). Nicht auf GitHub oder im Marketplace nach der Cloudflare-App suchen – Schritt 3 bietet sie an.
 3. **GitHub verbinden (nur beim ersten Mal).** Steht dein Fork nicht in der Liste: über den Knopf ein GitHub-Konto verbinden/hinzufügen. GitHub fragt dann, ob die App **Cloudflare Workers and Pages** installiert werden soll: das Konto mit deinem Fork wählen → *Only select repositories* → deinen Fork (oder *All repositories*) → **Install & Authorize**. Zurück bei Cloudflare den Fork wählen.
    - Vorher musst du auf GitHub nichts tun. Bis zu diesem Schritt zeigt GitHub „There aren't any GitHub Apps installed on this repository“ – das ist richtig so.
    - Fork fehlt später trotzdem: https://github.com/settings/installations → **Cloudflare Workers and Pages** → **Configure** → Fork hinzufügen → **Save**.
