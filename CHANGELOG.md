@@ -3,6 +3,9 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+- **First-time setup** (required before the first start): entry point via the M5 or by hand, your own toys (example toys block the start; a small form creates your `toys.json`), your limits with careful suggestions (100 BPM, depth = toy length, stroke 8 cm), safety notes. Can be reopened any time (**Setup**). Thanks for the feedback that people rarely read long settings.
+- **Simple mode** by default: only the M5 card, backup, help, duration/course/hardness and Start. **Show all settings** reveals the rest (remembered).
+- **Safer defaults** for new devices: hammer off, stroke limit “careful”.
 - **M5 card** (contributed by @D4rkS1gns): inline status and next-step hints, buttons greyed out when they cannot work, clear Bluetooth error messages (Bluetooth off, no M5 found, permission blocked, M5 unreachable; Brave needs `brave://flags`), Android/PC hint (Chrome or Edge). Docs: “what to do when” overview, Cloudflare Worker setup matching the current dashboard (project name, Advanced settings → path `/web`), more troubleshooting.
 - **Session plans** (generator and partner page): set blocks exactly – machine (tempo, pattern, sensation, depth, stroke, position), streaming shape, riding (depth, stroke, grind/hump/tilt/circle, sit and hold), hold, toy change, pause, cool-down, loops (2–20× or endless), preview with metronome, check display, plan stroke speed. Plans as codes (P1.…); **building blocks** (B1.…) incl. ready-made ones (hammer, burst, edge, finale …).
 - **Limit test** as its own flow: base values 60 BPM / your depth and stroke limits, Simple Stroke only; every 2–5 min a test of exactly one value, one step further each time up to the chosen plus; speed test as a smooth 15 s ramp, 30 s test value, 15 s ramp down; TOO HARD stops that value; report “fit” stores the reached values per toy.

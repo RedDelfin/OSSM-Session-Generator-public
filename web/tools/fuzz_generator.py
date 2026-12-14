@@ -135,7 +135,7 @@ def main():
             pg = b.new_page()
             pg.on('pageerror', lambda e: errs.append(str(e)))
             pg.on('dialog', lambda d: d.accept())
-            pg.add_init_script("try{localStorage.clear()}catch(e){}")
+            pg.add_init_script("try{localStorage.clear()}catch(e){};window.WIZ_OFF=1")
             pg.goto(f'http://localhost:{PORT}/index.html')
             pg.wait_for_timeout(1500)
             done, step = 0, 50

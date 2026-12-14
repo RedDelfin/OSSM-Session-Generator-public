@@ -41,9 +41,11 @@ select{font-size:16px;padding:6px;border-radius:8px}
 textarea{font:14px system-ui,sans-serif;width:100%;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);padding:6px;margin:6px 0}
 details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-type{border-top:0}details.hlp p{margin:8px 0;font-size:14px}.hlp b{color:var(--fg)}
 .grp>summary{padding:10px 0;font-size:16px;cursor:pointer}
+body.simple .adv{display:none!important}
+#wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.46</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.46b</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -60,6 +62,21 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <div class="k" id="offst" style="margin-top:4px;font-size:12px">Offline-Speicher: prüfe …</div>
 <div class="mut" id="auhint" style="margin-top:4px">iPhone/iPad: nur in Bluefy. Android/PC: Chrome oder Edge. Vorher an der M5 mit der OSSM verbinden und im Home-Screen bleiben.</div>
 </div>
+<div class="card" id="wiz"><b>Ersteinrichtung</b> <span class="mut">– einmalig, dauert 2 Minuten. Ohne sie kein Start.</span>
+<div class="wz"><b>1. Eintrittspunkt</b> <span id="wz1s"></span>
+<div class="mut">Die M5-Tiefe, bei der der Kopf des Toys (breiteste Stelle) gerade drin ist. Alle Tiefen im Generator zählen ab hier – nur so bleibt das Toy bei schnellen Stößen sicher drin.</div>
+<div class="mut" style="margin-top:4px">Mit M5 (oben verbunden): „Freigabe holen“, Toy mit dem Tiefen-Knopf vorfahren, bis der Kopf drin ist, dann:</div><button class="s" onclick="wizEntryM5()">Eintritt hier (M5)</button>
+<div class="mut" style="margin-top:4px">Oder per Hand (M5-Tiefe in cm, am Display ablesen):</div><input type="number" id="wzE" step="0.1" min="0.5" max="60" style="width:80px;font-size:16px"> cm <button class="s" onclick="wizEntryHand()">Übernehmen</button></div>
+<div class="wz"><b>2. Deine Toys</b> <span id="wz2s"></span><div id="wzT"></div></div>
+<div class="wz"><b>3. Deine Grenzen</b> <span id="wz3s"></span>
+<div class="mut">Vorsichtige Vorschläge. Später änderbar unter „Härte im Detail“.</div>
+<label>Speed max <input type="number" id="wzS" min="15" max="240" style="width:64px;font-size:16px"> BPM</label><br><label>Tiefe max <input type="number" id="wzD" min="0.5" max="40" step="0.5" style="width:64px;font-size:16px"> cm im Körper</label><br><label>Hub max <input type="number" id="wzH" min="0.5" max="40" step="0.5" style="width:64px;font-size:16px"> cm</label><br>
+<button class="s" onclick="wizLim()">Übernehmen</button></div>
+<div class="wz"><b>4. Sicherheit</b> <span id="wz4s"></span>
+<ul class="mut" style="margin:4px 0 4px 18px;padding:0"><li>Mitte-Knopf an der M5 = sofort Pause. Not-Aus griffbereit.</li><li>Bei Schmerz, Taubheit oder Blut sofort stoppen.</li><li>„ZU HART“ senkt alles eine Stufe. Erregung über 7: „Kurz vorm Kommen“.</li><li>Gleitmittel nachlegen. Große oder neue Toys nie erzwingen.</li></ul>
+<label><input type="checkbox" id="wzOk" onchange="wizSafe()"> Gelesen und verstanden</label></div>
+<div id="wzFin" class="hidden" style="margin-top:6px"><b class="ok">✔ Einrichtung fertig.</b> <button class="s" onclick="wizClose()">Schließen</button></div>
+<input type="hidden" id="wizok"><input type="hidden" id="uiadv"></div>
 <div class="card" id="bkbar">
 <div id="bkinfo" class="v">Letztes Backup: nie</div>
 <button class="s" onclick="saveBackup()">Backup speichern</button>
@@ -67,10 +84,10 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <div class="mut" id="bkmsg"></div>
 <details id="bkdet"><summary class="mut">Backup einfügen oder anzeigen</summary><textarea id="bktxt" rows="4" placeholder="Backup-JSON hier einfügen"></textarea><button class="s" onclick="importBackup($('bktxt').value)">Einfügen übernehmen</button></details>
 </div>
-<div class="card"><b>Profil</b> <select id="prof" style="max-width:100%"></select> <button onclick="profLoad()">Laden</button>
+<div class="card adv"><b>Profil</b> <select id="prof" style="max-width:100%"></select> <button onclick="profLoad()">Laden</button>
 <div style="margin-top:6px"><input id="profname" placeholder="Name für eigenes Profil" style="font-size:16px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg);max-width:100%"> <button class="s" onclick="profSave()">Speichern</button> <button class="s" onclick="profDel()">Löschen</button></div>
 <div class="mut" id="profmsg">Lädt eine fertige Einstellung. Eigene Profile speichern die aktuellen Einstellungen.</div></div>
-<div class="card"><b>Owned</b> <select id="mmode"><option value="n">normal</option><option value="g">gnadenlos</option></select> <button onclick="mistress()">Owned</button><div class="mut">Alle Einstellungen zufällig, Start sofort. Gnadenlos: Zeit, Fortschritt und Vorschau aus, nur steigend, kaum Pausen, ohne das kleinste Toy.</div></div>
+<div class="card adv"><b>Owned</b> <select id="mmode"><option value="n">normal</option><option value="g">gnadenlos</option></select> <button onclick="mistress()">Owned</button><div class="mut">Alle Einstellungen zufällig, Start sofort. Gnadenlos: Zeit, Fortschritt und Vorschau aus, nur steigend, kaum Pausen, ohne das kleinste Toy.</div></div>
 <details class="card" id="hilfe"><summary><b>Hilfe</b></summary><div class="hlp">
 <p><b>Schnellstart</b><br>1. Backup speichern (oben). 2. Profil laden, z. B. „Abwechslungsreich“, oder Owned drücken. 3. Start. 4. Am Ende Bericht ausfüllen und speichern.</p>
 <p><b>Anzeige im Block</b><br>Groß: Tempo in BPM. Darunter die Zeile mit den Remote-Werten (Speed, Tiefe, Hub) zum Einstellen. Die Felder Tiefe und Hub zeigen die echten cm. Bei Wechsel zeigt die Umstellzeit, was du in welcher Reihenfolge änderst: Speed → Tiefe → Hub → Pattern. Die Block-Uhr läuft erst danach.</p>
@@ -116,7 +133,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label><input type="checkbox" id="fb" checked onchange="updFb()"> nach letztem Bericht anpassen</label><div id="fbmsg" class="mut"></div>
 <label><input type="checkbox" id="rhide"> Überraschung: Zufallswerte erst im Bericht zeigen</label> <button class="s" onclick="allRnd()">Alles auf Zufall</button><br>
 </div></details>
-<details class="grp"><summary><b>Toys und Cowgirl</b></summary><div style="padding:4px 0 8px">
+<details class="grp adv"><summary><b>Toys und Cowgirl</b></summary><div style="padding:4px 0 8px">
 <div class="k" style="margin-top:8px">Maschine: Toys</div>
 <div id="mt"></div>
 <label><input type="checkbox" id="drnd"> Alle Dildos zufällig (Maschine + Cowgirl)</label><br>
@@ -127,7 +144,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <div id="ct"></div>
 
 </div></details>
-<details class="grp"><summary><b>Härte im Detail: Grenzen, Hammer, Welle, Spezial</b></summary><div style="padding:4px 0 8px">
+<details class="grp adv"><summary><b>Härte im Detail: Grenzen, Hammer, Welle, Spezial</b></summary><div style="padding:4px 0 8px">
 <label><input type="checkbox" id="bur"> Burst-Stufe 120–140 BPM (max 60 s, Hub nach Hub-Grenze)</label><br>
 <label><input type="checkbox" id="ext"> Extrem-Stufe 160–240 BPM (max 30 s, Hub nach Hub-Grenze)</label><br>
 <div class="k" style="margin-top:8px">Meine Grenzen (Remote-Werte, leer = keine)</div>
@@ -141,13 +158,13 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label>Hub max ab 140 BPM (cm) <input type="number" id="hc140c" min="0.5" max="60" step="0.5" value="7.5" style="width:64px;font-size:16px" onchange="cmSync()"></label><input type="hidden" id="hc140" value="31">
 <div class="k" style="margin-top:8px"><label><input type="checkbox" id="sanft" checked> Sanft hoch: Erhöhungen in Schritten (Tiefe + Hub gemeinsam → Speed)</label> <select id="snm"><option value="r">Hochfahren realistisch (ein Schritt pro Stoß, Tempo +15 BPM/s; sanft nur bei Aufwärmen, nach Wechsel, Zu hart/Kurz vorm Kommen)</option><option value="s">Hochfahren immer sanft (wie bisher, 10 s je Schritt)</option></select></div>
 <div class="k" style="margin-top:8px">Hub-Grenze (Hub × Tempo; ab 80 BPM bleibt das Toy immer mind. 2 cm drin)</div>
-<select id="hubv"><option value="n">normal (0,45 m/s, Porno-Grundwerte)</option><option value="c">vorsichtig (0,35 m/s)</option><option value="m">mehr (0,6 m/s)</option><option value="p">Porno-Spitze (0,75 m/s in Blöcken bis 40 s)</option></select>
+<select id="hubv"><option value="n">normal (0,45 m/s, Porno-Grundwerte)</option><option value="c" selected>vorsichtig (0,35 m/s)</option><option value="m">mehr (0,6 m/s)</option><option value="p">Porno-Spitze (0,75 m/s in Blöcken bis 40 s)</option></select>
 <div class="k" style="margin-top:8px">Wahrscheinlichkeiten (auto = nach Härte)</div>
 <label>Spike <select id="pspk"><option value="a">auto</option><option value="s">selten</option><option value="n">normal</option><option value="o">oft</option><option value="?">Zufall</option></select></label>
 <label>Stopp vor Spike <select id="pstp"><option value="a">auto</option><option value="s">selten</option><option value="n">normal</option><option value="o">oft</option><option value="?">Zufall</option></select></label>
 <label>Volle Tiefe <select id="pdep"><option value="a">auto</option><option value="s">selten</option><option value="n">normal</option><option value="o">oft</option><option value="?">Zufall</option></select></label>
 <div class="k" style="margin-top:8px">Hammer (90–140 BPM, Hub 4–10 cm) / Maschinengewehr (200–240 BPM, Hub 4–6 cm, nur mit Extrem)</div>
-<select id="ham"><option value="z">ab und zu</option><option value="o">öfter</option><option value="a">aus</option><option value="?">Zufall</option></select>
+<select id="ham"><option value="z">ab und zu</option><option value="o">öfter</option><option value="a" selected>aus</option><option value="?">Zufall</option></select>
 <div class="k" style="margin-top:8px">Welle (Spike, danach Absturz)</div>
 <select id="wave"><option value="n">an: nach Peak/Burst/Extrem 30–90 s Slow/Standard</option><option value="k">an: nach Peak/Burst/Extrem nur kurzes Standard, dann direkt wieder hart</option><option value="a">aus</option><option value="?">Zufall</option></select>
 <div class="k" style="margin-top:8px">Raus-und-rein (Toy ganz raus, dann sofort volle Tiefe)</div>
@@ -161,18 +178,18 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label><input type="checkbox" id="fin" checked> Finale (Crescendo) mit Stopp + Nachbeben am Ende</label><br>
 <label><input type="checkbox" id="den"> Verweigerung (Maschine stoppt, Toy bleibt)</label>
 </div></details>
-<details class="grp"><summary><b>Partner-Abend</b></summary><div style="padding:4px 0 8px">
+<details class="grp adv"><summary><b>Partner-Abend</b></summary><div style="padding:4px 0 8px">
 <div class="k" style="margin-top:8px">Partner-Abend: Anzahl Partner</div>
 <select id="kund"><option value="t">nach Zeit (so viele wie in die Dauer passen)</option><option value="3">3 Partner</option><option value="5">5 Partner</option><option value="8">8 Partner</option></select>
 <select id="kdur"><option value="q">Ausdauer: Quickie (×0,6)</option><option value="r" selected>Ausdauer: realistisch</option><option value="p">Ausdauer: Porno (×1,4)</option><option value="m">Ausdauer: Marathon (×2)</option><option value="?">Ausdauer: Zufall</option></select>
 <label><input type="checkbox" id="kdj" checked> Doppelpack / Junggesellenabschied</label><br>
 <label><input type="checkbox" id="kpart"> Partner bestimmt die Partner (Fernbedienung: Warteschlange, Türsteher)</label>
 </div></details>
-<details class="grp"><summary><b>Stellungen</b></summary><div style="padding:4px 0 8px">
+<details class="grp adv"><summary><b>Stellungen</b></summary><div style="padding:4px 0 8px">
 <label><input type="checkbox" id="dog"> Doggy only (Stute): nur kniende Stellungen, Knie breit/zusammen</label><br>
 <details style="margin:6px 0"><summary>Stellungen heute verfügbar (nach Aufbau)</summary><div id="posl"></div></details>
 </div></details>
-<details class="grp"><summary><b>Ansagen und Anzeige</b></summary><div style="padding:4px 0 8px">
+<details class="grp adv"><summary><b>Ansagen und Anzeige</b></summary><div style="padding:4px 0 8px">
 <div class="k" style="margin-top:8px">Ansagen-Stil (Mantras, bei dominant/dreckig auch gesprochen)</div>
 <select id="stil"><option value="n">gemischt</option><option value="s">sanft</option><option value="d">dominant</option><option value="x">dreckig</option><option value="?">Zufall</option></select>
 <div class="k" style="margin-top:8px">Umstellzeit an der Fernbedienung (Block-Uhr startet erst danach)</div>
@@ -189,7 +206,7 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <label><input type="checkbox" id="lube" checked> Gleitmittel-Erinnerung</label>
 <label><input type="checkbox" id="task" checked> Mini-Aufgaben</label>
 </div></details>
-<details class="grp"><summary><b>Technik: Basis, Patterns</b></summary><div style="padding:4px 0 8px">
+<details class="grp adv"><summary><b>Technik: Basis, Patterns</b></summary><div style="padding:4px 0 8px">
 <label>Ablauf <select id="abl"><option value="b">wie bisher</option><option value="n">natürlich (ein großer Bogen, Tempo schwankt im Block)</option></select></label><br><span class="mut">Natürlich: Stufen folgen einem großen Bogen mit 1–2 Tälern statt vieler kleiner Bögen; innerhalb eines Blocks schwankt das Tempo alle 20–45 s um ±5–15 BPM (ohne M5-Automatik seltener) und darf kurz in die Nachbarstufe schwimmen – nie über Speed max, über 110 BPM nur mit Burst. Nicht bei gnadenlos, Hammer, Prostata, Edge, Reiten. Hub richtet sich nach dem höchsten Tempo im Block.</span><br>
 <label>Eintrittspunkt (M5-Tiefe, cm) <input type="number" id="entry" value="0" step="0.1" min="-6" max="60" style="width:64px;font-size:16px" onchange="cmSync()"></label> <button onclick="entryHere()">Eintritt hier</button><input type="hidden" id="base" value="0"><br><label>Spot: Tiefe (cm im Körper, ab Eintritt) <input type="number" id="spot" step="0.1" min="1" max="20" placeholder="leer" style="width:64px;font-size:16px"></label> <button onclick="spotHere()">Spot hier</button> <label>Hub (cm) <input type="number" id="spoth" step="0.1" min="0.5" max="20" placeholder="4,9" style="width:64px;font-size:16px"></label><br><span class="mut">Leer = wie bisher (Tiefe 25 / Hub 20 M5-Einheiten, ohne Eintritt). Mit Tiefe: Spot-Blöcke fahren genau diese Tiefe und diesen Hub (leer = 4,9 cm wie bisher); mit Edge auch Edging am Spot.</span><br><span class="mut">Spot finden: „Langsam auf Tiefe fahren“ (fährt mit 10 BPM und 0,5 cm Hub), am M5 die Tiefe in kleinen Schritten drehen, bis es genau trifft, dann „Spot hier“ – zählt der tiefste Punkt des Stoßes. Hub eintragen, nicht zu klein: mehr Hub wirkt intensiver, unter 2 cm kaum (leer = 4,9 cm). In einer kurzen Session prüfen; trifft es nicht, Spot-Feld um 0,5 cm ändern.</span><br>
 <span class="k" style="font-size:12px">Vor die Maschine stellen, am M5 mit dem Tiefen-Knopf vorfahren, bis der Kopf des Toys (breiteste Stelle, z. B. Eichel-Kranz) ganz drin ist – also den Eingang passiert hat (anal: Schließmuskel, vaginal: Scheideneingang) –, dann „Eintritt hier“. Alle Tiefen im Generator gelten ab diesem Punkt („im Körper“); bis hierhin fährt die Maschine nur langsam (20 mm/s). Jedes Toy so ausrichten, dass der Eintritt bei derselben M5-Tiefe liegt, sonst neu setzen.</span><br>
@@ -197,18 +214,19 @@ details.grp{border-top:1px solid var(--bd);padding:2px 0}details.grp:first-of-ty
 <div id="pt"></div>
 </div></details>
 </div>
-<button onclick="startMain()">Start</button>
-<div class="card" style="margin-top:8px"><b>Session- / Einstellungs-Code</b><input id="code" placeholder="B-… (Session) oder E-… (Einstellungen)" autocapitalize="characters" style="width:100%;font-size:16px;padding:8px;margin:6px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="startCode()">Code laden</button> <span class="mut" id="codeerr"></span><div class="mut">Der Code enthält alle Einstellungen und den Zufall. Gleicher Code = gleiche Session.</div></div>
-<div class="card" style="margin-top:8px" id="aufCard"><b>Aufträge</b> <span class="mut">vom Mitspieler – Partner bleiben Überraschung</span>
+<button class="s" id="advbtn" onclick="advToggle()" style="margin:6px 0">Alle Einstellungen zeigen</button> <button class="s" onclick="wizOpen()" style="margin:6px 0">Einrichtung</button><br>
+<div id="wizneed" class="mut hidden" style="margin:4px 0">Start erst nach der Ersteinrichtung (oben).</div><button onclick="startMain()" id="startbtn">Start</button>
+<div class="card adv" style="margin-top:8px"><b>Session- / Einstellungs-Code</b><input id="code" placeholder="B-… (Session) oder E-… (Einstellungen)" autocapitalize="characters" style="width:100%;font-size:16px;padding:8px;margin:6px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="startCode()">Code laden</button> <span class="mut" id="codeerr"></span><div class="mut">Der Code enthält alle Einstellungen und den Zufall. Gleicher Code = gleiche Session.</div></div>
+<div class="card adv" style="margin-top:8px" id="aufCard"><b>Aufträge</b> <span class="mut">vom Mitspieler – Partner bleiben Überraschung</span>
 <div id="aufList" class="mut" style="margin:6px 0">keine</div>
 <input id="aufIn" placeholder="Auftrags-Code einfügen (A1.…)" style="width:100%;font-size:16px;padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="aufImport()">Auftrag übernehmen</button> <span class="mut" id="aufMsg"></span></div>
-<div class="card" style="margin-top:8px" id="planCard"><b>Session-Pläne</b> <span class="mut">Blöcke genau vorgeben – eigene oder vom Mitspieler (dessen Pläne bleiben Überraschung)</span>
+<div class="card adv" style="margin-top:8px" id="planCard"><b>Session-Pläne</b> <span class="mut">Blöcke genau vorgeben – eigene oder vom Mitspieler (dessen Pläne bleiben Überraschung)</span>
 <div id="planList" class="mut" style="margin:6px 0">keine</div>
 <button class="s" onclick="planNew()">Neuer Plan</button>
 <input id="planIn" placeholder="Plan-Code einfügen (P1.…)" style="width:100%;font-size:16px;padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="planImport()">Plan übernehmen</button> <span class="mut" id="planMsg"></span>
 <div id="planLib"></div><div id="planEd"></div><div id="planChk"></div></div>
-<button class="s" onclick="manualReport()">Bericht ohne Session</button>
-<details style="margin-top:8px"><summary id="histsum">Berichte</summary><textarea id="hist" rows="8" readonly></textarea><button class="s" onclick="copyHist()">Alle kopieren</button><button class="s" onclick="copyJson()">Daten (JSON)</button><button class="s" id="clrbtn" onclick="clearHist()">Löschen</button></details>
+<button class="s adv" onclick="manualReport()">Bericht ohne Session</button>
+<details class="adv" style="margin-top:8px"><summary id="histsum">Berichte</summary><textarea id="hist" rows="8" readonly></textarea><button class="s" onclick="copyHist()">Alle kopieren</button><button class="s" onclick="copyJson()">Daten (JSON)</button><button class="s" id="clrbtn" onclick="clearHist()">Löschen</button></details>
 <p class="warn">Cage bleibt an. Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung &gt;7 = „Kurz vorm Kommen“. Große oder neue Toys: nichts erzwingen. Ein Toy nie an der Maschine und beim Reiten in derselben Session.</p>
 </div>
 
@@ -1162,7 +1180,7 @@ function buildRide(){
  return B;
 }
 let prepping=false,prepPaused=false,gating=false,ruth=false,minTier=0,ended=false,snapStand='',clrArm=false;
-function start(r,seed,noFb){AU.maxDM={};   // v7.12f: tiefste Tiefe je Toy neu je Session
+function start(r,seed,noFb){if(!wizDone()){alertMsg('Erst die Ersteinrichtung abschließen (oben).');try{wizOpen()}catch(e){}return}AU.maxDM={};   // v7.12f: tiefste Tiefe je Toy neu je Session
 
  cmSync();saveSettings();schReset();
  AU.sess=!!$('auto').checked;AU.waitStart=false;AU.lost=false;AU.resumeWait=false;
@@ -1394,7 +1412,7 @@ function endBtn(){
 }
 function histGet(){try{return JSON.parse(localStorage.getItem('maschine_reports')||'[]')}catch(e){return[]}}
 function loadHist(){const h=histGet();$('histsum').textContent='Berichte ('+h.length+')';$('hist').value=h.map(x=>x.t).join('\n\n---\n\n');clrArm=false;$('clrbtn').textContent='Löschen'}
-const SETIDS=['cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','abl'];
+const SETIDS=['cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','wizok','uiadv','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','abl'];
 function setList(){const l=SETIDS.slice();PCAT.forEach((p,i)=>l.push('q'+i));Object.keys(PGRP).forEach(g=>l.push('qg_'+g));TM.forEach((t,i)=>l.push('m'+i));TC.forEach((t,i)=>l.push('c'+i));PATS.forEach((t,i)=>l.push('p'+i));return l}
 function allSettings(){const o={};setList().forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.type==='checkbox'?e.checked:e.value});return o}
 function applySettings(o){if(!o)return;setList().forEach(id=>{const e=document.getElementById(id);if(e&&o[id]!==undefined){if(e.type==='checkbox')e.checked=!!o[id];else e.value=o[id]}});try{gtUi()}catch(e){}}
@@ -1627,7 +1645,49 @@ function schFinal(){if(SCH.sent||!blocks.length)return;if(SCH.pz)schPause(false)
   try{if(window.fhBericht)window.fhBericht(SCH.txt)}catch(e){}
   aufRun(st.aborted?'abgebrochen':'erledigt',SCH.txt);aufRestore()}
 function schCopy(){const o=$('schOut');o.select();try{navigator.clipboard.writeText(o.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(e2){}}}
+
+/* v7.48 (G137, nur oeffentlich): Ersteinrichtung (Pflicht vor dem Start), einfacher Modus, sichere Voreinstellungen (Hammer aus, Hub-Grenze vorsichtig) */
+function wizF(){const o={};String($('wizok').value||'').split(';').forEach(p=>{const i=p.indexOf(':');if(i>0)o[p.slice(0,i)]=p.slice(i+1)});return o}
+function wizSet(k,v){const o=wizF();if(v===null)delete o[k];else o[k]=v;$('wizok').value=Object.keys(o).map(x=>x+':'+o[x]).join(';');saveSettings();wizUi()}
+function toyHash(){return (window.TOYS_EXT&&window.TOYS_EXT.hash)||'x'}
+function toyExample(){return TM.concat(TC).some(t=>/^(Beispiel|Example)\b/i.test(t.n))}
+function wizState(){const o=wizF(),e=cmNum('entry')||0;return{e:!!o.e&&e>=0.5,t:o.t===toyHash()&&!toyExample(),g:!!o.g&&!!$('gsp').value,s:!!o.s}}
+function wizDone(){if(window.WIZ_OFF)return true;const w=wizState();return w.e&&w.t&&w.g&&w.s}
+function wizMark(id,ok){const el=$(id);if(el){el.textContent=ok?'✔':'✗ offen';el.className=ok?'ok':'no'}}
+function wizUi(){const w=wizState(),d=wizDone();wizMark('wz1s',w.e);wizMark('wz2s',w.t);wizMark('wz3s',w.g);wizMark('wz4s',w.s);
+ $('wzFin').classList.toggle('hidden',!d);$('wizneed').classList.toggle('hidden',d);$('startbtn').disabled=!d;
+ if(!$('wzE').value&&(cmNum('entry')||0)>0)$('wzE').value=cmNum('entry');$('wzOk').checked=w.s;
+ if(!$('wzS').value)$('wzS').value=$('gsp').value||100;
+ if(!$('wzD').value){const c=$('gtfc').value||Math.max(0,...TM.filter(t=>t.on).map(t=>t.cap));$('wzD').value=c||''}
+ if(!$('wzH').value)$('wzH').value=$('ghbc').value||8;
+ wizToys()}
+function wizToys(){const ex=toyExample(),ok=wizState().t;
+ const li=TM.map(t=>'<li>'+t.n+' – Maschine bis '+t.cap+' cm'+(t.on?'':' (abgewählt)')+'</li>').join('')+TC.map(t=>'<li>'+t.n+' – Reiten '+t.cap+' cm</li>').join('');
+ let h='<ul class="mut" style="margin:4px 0 4px 18px;padding:0">'+li+'</ul>';
+ if(ex)h+='<div class="no">Das sind Beispiel-Toys. Trage deine eigenen ein – sonst stimmen die Tiefen nicht.</div>'+
+  '<div class="mut">Hier eintragen, „Datei erzeugen“, dann in deinem Fork auf GitHub die Datei <b>web/public/toys.json</b> öffnen → Stift → alles ersetzen → „Commit changes“. Nach 1–2 Minuten diese Seite neu laden.</div><div class="mut">Einführbar = Spitze bis Halterung. Bis Kopf = Spitze bis zur breitesten Stelle des Kopfs. Ø = Durchmesser.</div><div id="wzTB"></div>'+
+  '<button class="s" onclick="wizTRow()">+ Toy</button> <button class="s" onclick="wizTGen()">Datei erzeugen</button><textarea id="wzTJ" rows="5" class="hidden" readonly style="width:100%"></textarea><button class="s hidden" id="wzTC" onclick="wizTCopy()">Kopieren</button>';
+ else if(!ok)h+='<button class="s" onclick="wizSet(\'t\',toyHash())">Das sind meine Toys, Längen stimmen</button>';
+ const box=$('wzT');const keep=box.querySelector('#wzTB')?box.querySelector('#wzTB').innerHTML:'';if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h;if(keep&&$('wzTB'))$('wzTB').innerHTML=keep;else if(ex&&$('wzTB')&&!$('wzTB').children.length)wizTRow()}}
+function wizTRow(){const d=document.createElement('div');d.className='row wzr';d.style.cssText='flex-wrap:wrap;gap:4px;margin:4px 0';
+ d.innerHTML='<input placeholder="Name" class="tn" style="width:100%;font-size:16px"> <input type="number" class="te" placeholder="einführbar cm" step="0.5" style="width:31%;font-size:16px"> <input type="number" class="tk" placeholder="bis Kopf cm" step="0.5" style="width:31%;font-size:16px"> <input type="number" class="td" placeholder="Ø cm" step="0.1" style="width:31%;font-size:16px"> <select class="tt"><option value="maschine">Maschine</option><option value="reiten">Reiten</option><option value="beide">beide</option></select>';$('wzTB').appendChild(d)}
+function wizTGen(){const L=[];document.querySelectorAll('#wzTB .wzr').forEach(r=>{const n=r.querySelector('.tn').value.trim(),e=+r.querySelector('.te').value,k=+r.querySelector('.tk').value,dm=+r.querySelector('.td').value;if(!n||!(e>=3))return;const o={name:n.slice(0,40),einfuehrbar:e,typ:r.querySelector('.tt').value};if(k>0)o.bisKranz=k;if(dm>0)o.durchmesser=dm;L.push(o)});
+ const hasM=L.some(t=>t.typ!=='reiten'),hasR=L.some(t=>t.typ!=='maschine');
+ if(!hasM||!hasR){alertMsg('Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“).');return}
+ const t=$('wzTJ');t.value=JSON.stringify({toys:L},null,1);t.classList.remove('hidden');$('wzTC').classList.remove('hidden')}
+function wizTCopy(){const t=$('wzTJ');t.select();try{navigator.clipboard.writeText(t.value);alertMsg('Kopiert. Jetzt in deinem Fork toys.json ersetzen.')}catch(e){try{document.execCommand('copy')}catch(e2){}}}
+function wizEntryM5(){entryHere();if((cmNum('entry')||0)>=0.5&&AU.connected){$('wzE').value=cmNum('entry');wizSet('e','m')}}
+function wizEntryHand(){const v=+String($('wzE').value).replace(',','.');if(!(v>=0.5&&v<=60)){alertMsg('Eintrittspunkt: 0,5 bis 60 cm (M5-Tiefe).');return}$('entry').value=v.toFixed(1);cmSync();wizSet('e','h')}
+function wizLim(){const sp=Math.round(+$('wzS').value),d=+$('wzD').value,h=+$('wzH').value;
+ if(!(sp>=15&&sp<=240)){alertMsg('Speed max: 15 bis 240 BPM.');return}if(!(d>=0.5&&d<=40)){alertMsg('Tiefe max: 0,5 bis 40 cm.');return}if(!(h>=0.5&&h<=40)){alertMsg('Hub max: 0,5 bis 40 cm.');return}
+ $('gsp').value=sp;$('gtfc').value=d;$('ghbc').value=Math.min(h,d);cmSync();wizSet('g','1')}
+function wizSafe(){wizSet('s',$('wzOk').checked?'1':null)}
+function wizClose(){$('wiz').classList.add('hidden')}
+function wizOpen(){$('wiz').classList.remove('hidden');wizUi();$('wiz').scrollIntoView({behavior:'smooth'})}
+function advApply(){const on=$('uiadv').value==='1';document.body.classList.toggle('simple',!on);$('advbtn').textContent=on?'Weniger Einstellungen':'Alle Einstellungen zeigen'}
+function advToggle(){$('uiadv').value=$('uiadv').value==='1'?'':'1';saveSettings();advApply()}
 function startMain(){
+ if(!wizDone()){alertMsg('Erst die Ersteinrichtung abschließen (oben).');wizOpen();return}
  AUF.on=null;
  start(false,undefined,pmNoFb);   // v7.8: Haerte vom Partner genau so
 }
@@ -2491,7 +2551,7 @@ function stopAll(){
  $('pbtn').classList.remove('bigbtn');$('main').classList.remove('tap');$('repbtn').classList.add('hidden');
  $('run').classList.add('hidden');$('setup').classList.remove('hidden');loadHist();
 }
-loadSettings();initBk();loadHist();updFb();profFill();try{aufUi()}catch(e){}try{planRender()}catch(e){}try{const c=planCtx();localStorage.setItem('gen_plan_ctx',JSON.stringify({m:c.toysM,c:c.toysC,posL:c.posL,mp:c.mp}))}catch(e){}   /* v7.32c: Partner-Seite auf diesem Geraet kennt Toys/Grenzen */
+loadSettings();try{advApply();wizUi();if(wizDone())wizClose()}catch(e){}initBk();loadHist();updFb();profFill();try{aufUi()}catch(e){}try{planRender()}catch(e){}try{const c=planCtx();localStorage.setItem('gen_plan_ctx',JSON.stringify({m:c.toysM,c:c.toysC,posL:c.posL,mp:c.mp}))}catch(e){}   /* v7.32c: Partner-Seite auf diesem Geraet kennt Toys/Grenzen */
 /* v7.8 R1b: Einstellungs-Code (E-Code) und Partner-Modus (index.html?pm=1, im Partner-iframe).
    E-Code = Session-Code-Format ohne Zufallszahl: Feld „seed“ traegt Zufalls-Haken (RNDIDS), Anzeige-Haken und Kennung 10.
    Nie enthalten/uebernommen: Grenzen, Eintrittspunkt, Basis, Automatik. Toys/Stellungen: nur entfernen, nie hinzufuegen. */

@@ -70,7 +70,7 @@ The release contains one M5 file per model (`M5-core2_…`, `M5-cores3_…`) and
 1. Switch on the OSSM, nothing in front of the machine: it homes (drives to both ends).
 2. Switch on the M5 → **Verbinden** (connect; pairs with the OSSM).
 3. Phone, Bluefy: `<your-link>/` → **M5 verbinden** (connect M5) → **Freigabe holen** (request arming) → tap the red button on the M5.
-4. Set **Meine Grenzen** (my limits: Speed max, depth max inside the body). Start small.
+4. Complete the **first-time setup** on the page (no start without it): entry point (via the M5 or by hand, see step 4), your toys (if the example toys are still there, the page helps you create your own `toys.json`), your limits (suggestion: 100 BPM, depth = toy length, stroke 8 cm), safety notes. Afterwards the page shows only the essentials; everything else is under **Show all settings**.
 5. Check **„iPhone weg“** (phone lost): default is "soft to 30 BPM, pause after 60 s" (from `config.json`); "pause immediately" is fine too. "keep running" is not recommended.
 6. Test session without a body: short duration, hardness 1–2. Check: the M5 middle button pauses immediately, generator **Ende** (end) stops, closing Bluefy → the machine reacts as set.
 
