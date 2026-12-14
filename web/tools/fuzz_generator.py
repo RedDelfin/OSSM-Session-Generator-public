@@ -77,12 +77,25 @@ FUZZ_JS = r"""
    else start(ruth,seed,true);
    Object.assign(info,{kund:$('kund').value,kdur:$('kdur').value,nq:PCAT.filter((p,i)=>{const e=$('q'+i);return e&&e.checked}).length,nm:TM.filter((t,i)=>$('m'+i).checked).length,mode,arc:$('arc').value,hart:$('hart').value,dur:$('dur').value,endl:$('endl').checked,entry:$('entry').value,ruth});
    if(!blocks||!blocks.length){res.push(Object.assign(info,{r:'LEER',m:'keine Blöcke'}));continue}
+   // v7.47 R15: Knoepfe „Mehr“/„Länger“/„Zu hart“ zufaellig druecken (nicht bei Grenzen testen); danach gelten alle Regeln weiter
+   info.ml='';if(typeof mehr==='function'&&$('arc').value!=='g'&&R()<.4){const run0=running,pr0=prepping,en0=ended,rs0=resting;running=true;prepping=false;ended=false;resting=false;
+    const K=()=>JSON.stringify(blocks.filter(b=>b.tier!=='Anlauf').slice(0).map(b=>[b.type,b.tier,b.tgt?b.tgt.rs:b.bpm,b.pat,b.label||'',b.sfHa||0]));
+    try{let i=Math.floor(R()*blocks.length);for(let k=0;k<6&&i<blocks.length;k++){idx=i;try{load()}catch(e){}st.mehrLock=0;const u=R();
+      if(u<.4){const kb=JSON.stringify(blocks.slice(idx).filter(b=>b.tier!=='Anlauf').map(b=>[b.type,b.tier,b.tgt?b.tgt.rs:b.bpm,b.pat,b.label||'',b.sfHa||0]));const n0=(st.mehrSt||[]).length;mehr();info.ml+='M';
+        if(R()<.5&&(st.mehrSt||[]).length>n0){zuHart();info.ml+='Z';const ka=JSON.stringify(blocks.slice(idx).filter(b=>b.tier!=='Anlauf').map(b=>[b.type,b.tier,b.tgt?b.tgt.rs:b.bpm,b.pat,b.label||'',b.sfHa||0]));if(ka!==kb)tag('R15','Zu hart nach Mehr stellt nicht exakt wieder her',blocks[idx])}}
+      else if(u<.8){laenger();info.ml+='L'}else{zuHart();info.ml+='Z'}
+      i+=1+Math.floor(R()*4)}}catch(e){tag('R15','Crash '+String(e).slice(0,120),null)}
+    blocks.forEach(b=>{if((b.xL||0)>3)tag('R15','mehr als 3x verlängert',b);if(b.type==='go'&&b.rs!==undefined&&b.bpm>240)tag('R15','BPM > 240',b);
+     if(b.type==='go'&&b.rs!==undefined&&!b.prost){const LRx=runLim||lim,CPx=PG(b.pos),pc=CPx&&CPx[3].fix?95:(CPx&&CPx[3].wack?110:999),tt=TM.find(t=>t.n===b.toy),bm=Math.max(b.bpm||0,(b.tgt&&b.tgt.rs)||0);if((b.ml1||0)&&0){}
+      if(LRx.sp&&bm>LRx.sp&&!(b.gt&&b.gt.k==='sp')&&!b.plan)tag('R15','BPM '+bm+' > Grenze '+LRx.sp,b)}});
+    running=run0;prepping=pr0;ended=en0;resting=rs0;idx=0}
    // --- Regeln wie check_generator.py ---
    const U=2.45,LR=runLim||lim,uM=uMax(),L120=lbMax(120),L180=lbMax(180),E=Math.max(0,cmNum('entry')||0)*10;
    const mt=new Set(blocks.filter(b=>b.type==='go'&&b.toy).map(b=>b.toy));let inFin=false;
    const tag=(r,msg,b)=>res.push(Object.assign({},info,{r,m:msg+(b?' | '+(b.label||b.tier||b.type):'')}));
    blocks.forEach((b,i)=>{
     if(/^Finale/.test(b.label||''))inFin=true;
+    if(info.ml&&(b.anl||b.st)){if(b.tgt){const U2=2.45,E2=Math.max(0,cmNum('entry')||0)*10,dI=b.tgt.rt*U2-E2,hM=b.tgt.rh*U2;if(b.tgt.rs>=80&&!b.prost&&!b.pv&&E2>0&&dI-hM<17)tag('R15','Ziel nur '+((dI-hM)/10).toFixed(1)+' cm drin',b)}return}   /* geladener Block: rt/rh sind Hochfahr-Schritte, Ziel steht in tgt */
     if(b.type==='go'&&b.rt!==undefined){
      const bm=Math.max(b.bpm||0,...((b.ramp||[]).map(r=>r.bpm||0)),(b.tgt&&b.tgt.rs)||0),dIn=b.rt*U-E,hMm=b.rh*U;
      if(b.rh>b.rt)tag('R1','Hub > Tiefe (Einheiten)',b);
@@ -91,7 +104,7 @@ FUZZ_JS = r"""
      if(LR.tu&&b.rt>LR.tu&&!(b.gt&&b.gt.k==='tu'))tag('R2','Tiefe '+b.rt+' > Grenze '+LR.tu,b);
      const toy=TM.find(t=>t.n===b.toy);
      if(toy&&!b.prost&&dIn>toy.cap*10+3)tag('R2','im Körper '+(dIn/10).toFixed(1)+' > Toy '+toy.cap,b);
-     {const Lx=bm>180?Math.min(L120,L180):L120;if(bm>120&&b.dur>Lx&&!b.plan&&b.ltK!=='sp')tag('R3',bm+' BPM '+b.dur+' s > '+Lx,b)}
+     {const Lx=bm>180?Math.min(L120,L180):L120;if(bm>120&&b.dur>Lx*(b.lbX||1)&&!b.plan&&b.ltK!=='sp')tag('R3',bm+' BPM '+b.dur+' s > '+Lx,b)}
      if(bm>0&&!b.prost){const V=hubVfor(b)*1000,v=hMm*bm/30;if(v>V*1.06+5)tag('R4',v.toFixed(0)+' > '+V.toFixed(0)+' mm/s',b)}
      if(bm>=80&&!b.prost&&!b.pv&&E>0&&dIn-hMm<17)tag('R5','nur '+((dIn-hMm)/10).toFixed(1)+' cm drin',b);
      if(['Standard','Intensiv','Peak'].includes(b.tier)&&!b.plan&&!b.ham&&!b.gt&&!b.ltK&&!b.prost&&!b.pv&&b.rh<4&&!(LR.hb&&LR.hb<4)&&!(+(($('hc140')||{}).value)<4&&bm>=140)&&!((bm||0)>=200))tag('R14','Hub nur '+(b.rh*2.45/10).toFixed(1)+' cm bei '+bm+' BPM, Tiefe '+(dIn/10).toFixed(1)+' cm drin',b);   // v7.45 Mindest-Hub
@@ -109,7 +122,7 @@ FUZZ_JS = r"""
    if(typeof GT!=='undefined'&&GT){const gt0=blocks.filter(b=>b.gt);window.__gtS=(window.__gtS||0)+1;window.__gtN=(window.__gtN||0)+gt0.length;let tt=0,lastT=-1e9;blocks.forEach(b=>{if(b.type==='go'&&b.toy&&b.toy!==GT.toy&&b.tier!=='Anlauf')tag('R13','anderes Toy '+b.toy+' statt '+GT.toy,b);if(b.type==='cow')tag('R13','Reiten im Testmodus',b);if(b.gt){const gI=(+(document.getElementById('gtI')||{}).value||4)*60,T0=b._ts!==undefined?b._ts:tt;if(T0<270)tag('R13','Test vor Minute 4:30 ('+T0+' s)',b);if(T0-lastT<gI-30+25)tag('R13','Tests zu dicht '+(T0-lastT)+' s (Abstand '+gI+')',b);lastT=T0}tt+=b.dur||0})}
    if($('arc').value==='g'&&!PLANRUN&&GT){blocks.forEach(b=>{if(b.type==='go'){if(b.pat!=='Simple Stroke')tag('R13','Grenzen testen: Muster '+b.pat,b);if(b.sf)tag('R13','Grenzen testen: Streaming-Form '+b.sf,b);if(!b.ltK&&!b.gt&&b.bpm>60)tag('R13','Grenzen testen: Grundtempo '+b.bpm,b);if(b.type==='go'&&b.toy&&GT&&b.toy!==GT.toy)tag('R13','Grenzen testen: anderes Toy',b)}if(b.type==='cow')tag('R13','Grenzen testen: Reiten',b)})}   // v7.44
    // R12: Code stellt dieselbe Session wieder her
-   if(curCode&&mode!=='mistress'&&mode!=='plan'&&!(typeof GT!=='undefined'&&GT)){
+   if(curCode&&!info.ml&&mode!=='mistress'&&mode!=='plan'&&!(typeof GT!=='undefined'&&GT)){
     info.kund=$('kund').value;info.kdur=$('kdur').value;info.tq=TM.filter((t,i)=>$('m'+i).checked).length;info.cg=$('cg').value;
     const sig=()=>JSON.stringify(blocks.map(b=>[b.type,b.tier,b.dur,b.bpm,b.rt,b.rh,b.toy,b.pos]));
     const b1=blocks.map(b=>JSON.stringify([b.type,b.tier,b.dur,b.bpm,b.rt,b.rh,b.toy,b.pos])),s1=sig(),code=curCode,g1=gather(false);$('code').value=code;startCode();const s2=sig();
