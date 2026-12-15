@@ -1667,7 +1667,7 @@ function wizToys(){const ex=toyExample(),ok=wizState().t;
  let h='<ul class="mut" style="margin:4px 0 4px 18px;padding:0">'+li+'</ul>';
  if(ex)h+='<div class="no">Das sind Beispiel-Toys. Trage deine eigenen ein – sonst stimmen die Tiefen nicht.</div>'+
   '<div class="mut">Hier eintragen, „Datei erzeugen“, dann in deinem Fork auf GitHub die Datei <b>web/public/toys.json</b> öffnen → Stift → alles ersetzen → „Commit changes“. Nach 1–2 Minuten diese Seite neu laden.</div><div class="mut">Einführbar = Spitze bis Halterung. Bis Kopf = Spitze bis zur breitesten Stelle des Kopfs. Ø = Durchmesser.</div><div id="wzTB"></div>'+
-  '<button class="s" onclick="wizTRow()">+ Toy</button> <button class="s" onclick="wizTGen()">Datei erzeugen</button><textarea id="wzTJ" rows="5" class="hidden" readonly style="width:100%"></textarea><button class="s hidden" id="wzTC" onclick="wizTCopy()">Kopieren</button>';
+  '<div class="mut">Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.</div><button class="s" onclick="wizTRow()">+ Toy</button> <button class="s" onclick="wizTGen()">Datei erzeugen</button><textarea id="wzTJ" rows="5" class="hidden" readonly style="width:100%"></textarea><button class="s hidden" id="wzTC" onclick="wizTCopy()">Kopieren</button>';
  else if(!ok)h+='<button class="s" onclick="wizSet(\'t\',toyHash())">Das sind meine Toys, Längen stimmen</button>';
  const box=$('wzT');const keep=box.querySelector('#wzTB')?box.querySelector('#wzTB').innerHTML:'';if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h;if(keep&&$('wzTB'))$('wzTB').innerHTML=keep;else if(ex&&$('wzTB')&&!$('wzTB').children.length)wizTRow()}}
 function wizTRow(){const d=document.createElement('div');d.className='row wzr';d.style.cssText='flex-wrap:wrap;gap:4px;margin:4px 0';
@@ -1675,7 +1675,8 @@ function wizTRow(){const d=document.createElement('div');d.className='row wzr';d
 function wizTGen(){const L=[];document.querySelectorAll('#wzTB .wzr').forEach(r=>{const n=r.querySelector('.tn').value.trim(),e=+r.querySelector('.te').value,k=+r.querySelector('.tk').value,dm=+r.querySelector('.td').value;if(!n||!(e>=3))return;const o={name:n.slice(0,40),einfuehrbar:e,typ:r.querySelector('.tt').value};if(k>0)o.bisKranz=k;if(dm>0)o.durchmesser=dm;L.push(o)});
  const hasM=L.some(t=>t.typ!=='reiten'),hasR=L.some(t=>t.typ!=='maschine');
  if(!hasM||!hasR){alertMsg('Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“).');return}
- const t=$('wzTJ');t.value=JSON.stringify({toys:L},null,1);t.classList.remove('hidden');$('wzTC').classList.remove('hidden')}
+ const t=$('wzTJ');t.value=JSON.stringify({toys:L},null,1);t.classList.remove('hidden');$('wzTC').classList.remove('hidden');
+ alertMsg('Datei erzeugt – noch nicht aktiv. Kopieren, in deinem Fork toys.json ersetzen, Seite neu laden. Erst dann gibt es hier ein ✔.')}
 function wizTCopy(){const t=$('wzTJ');t.select();try{navigator.clipboard.writeText(t.value);alertMsg('Kopiert. Jetzt in deinem Fork toys.json ersetzen.')}catch(e){try{document.execCommand('copy')}catch(e2){}}}
 function wizEntryM5(){entryHere();if((cmNum('entry')||0)>=0.5&&AU.connected){$('wzE').value=cmNum('entry');wizSet('e','m')}}
 function wizEntryHand(){const v=+String($('wzE').value).replace(',','.');if(!(v>=0.5&&v<=60)){alertMsg('Eintrittspunkt: 0,5 bis 60 cm (M5-Tiefe).');return}$('entry').value=v.toFixed(1);cmSync();wizSet('e','h')}

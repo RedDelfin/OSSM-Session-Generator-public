@@ -1604,7 +1604,9 @@
   "„Mehr“ – Härte #": "“More” – hardness #",
   "„Zu hart“ – letztes „Mehr“ zurück": "“Too hard” – last “More” undone",
   "Mehr: eine Stufe höher.": "More: one level up.",
-  "Mehr: etwas schneller.": "More: a bit faster."
+  "Mehr: etwas schneller.": "More: a bit faster.",
+  "Datei erzeugt – noch nicht aktiv. Kopieren, in deinem Fork toys.json ersetzen, Seite neu laden. Erst dann gibt es hier ein ✔.": "File created – not active yet. Copy it, replace toys.json in your fork, reload the page. Only then you get a ✔ here.",
+  "Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.": "At least one toy for the machine and one for riding (or one toy with “both”). The ✔ only appears once the new file is in your fork and you reload the page."
  },
  "phrasen": {
   "Danach: ": "Next: ",
