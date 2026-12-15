@@ -1652,7 +1652,7 @@ function wizF(){const o={};String($('wizok').value||'').split(';').forEach(p=>{c
 function wizSet(k,v){const o=wizF();if(v===null)delete o[k];else o[k]=v;$('wizok').value=Object.keys(o).map(x=>x+':'+o[x]).join(';');saveSettings();wizUi()}
 function toyHash(){return (window.TOYS_EXT&&window.TOYS_EXT.hash)||'x'}
 function toyExample(){return TM.concat(TC).some(t=>/^(Beispiel|Example)\b/i.test(t.n))}
-function wizState(){const o=wizF(),e=cmNum('entry')||0;return{e:!!o.e&&e>=0.5,t:o.t===toyHash()&&!toyExample(),g:!!o.g&&!!$('gsp').value,s:!!o.s}}
+function wizState(){const o=wizF(),e=cmNum('entry')||0;return{e:!!o.e&&e>=0.5,t:toyExample()?o.t===toyHash()+'x':o.t===toyHash(),g:!!o.g&&!!$('gsp').value,s:!!o.s}}
 function wizDone(){if(window.WIZ_OFF)return true;const w=wizState();return w.e&&w.t&&w.g&&w.s}
 function wizMark(id,ok){const el=$(id);if(el){el.textContent=ok?'✔':'✗ offen';el.className=ok?'ok':'no'}}
 function wizUi(){const w=wizState(),d=wizDone();wizMark('wz1s',w.e);wizMark('wz2s',w.t);wizMark('wz3s',w.g);wizMark('wz4s',w.s);
@@ -1661,15 +1661,16 @@ function wizUi(){const w=wizState(),d=wizDone();wizMark('wz1s',w.e);wizMark('wz2
  if(!$('wzS').value)$('wzS').value=$('gsp').value||100;
  if(!$('wzD').value){const c=$('gtfc').value||Math.max(0,...TM.filter(t=>t.on).map(t=>t.cap));$('wzD').value=c||''}
  if(!$('wzH').value)$('wzH').value=$('ghbc').value||8;
- wizToys()}
+ wizToys();if($('wzTX'))$('wzTX').checked=w.t&&toyExample()}
 function wizToys(){const ex=toyExample(),ok=wizState().t;
  const li=TM.map(t=>'<li>'+t.n+' – Maschine bis '+t.cap+' cm'+(t.on?'':' (abgewählt)')+'</li>').join('')+TC.map(t=>'<li>'+t.n+' – Reiten '+t.cap+' cm</li>').join('');
  let h='<ul class="mut" style="margin:4px 0 4px 18px;padding:0">'+li+'</ul>';
- if(ex)h+='<div class="no">Das sind Beispiel-Toys. Trage deine eigenen ein – sonst stimmen die Tiefen nicht.</div>'+
-  '<div class="mut">Hier eintragen, „Datei erzeugen“, dann in deinem Fork auf GitHub die Datei <b>web/public/toys.json</b> öffnen → Stift → alles ersetzen → „Commit changes“. Nach 1–2 Minuten diese Seite neu laden.</div><div class="mut">Einführbar = Spitze bis Halterung. Bis Kopf = Spitze bis zur breitesten Stelle des Kopfs. Ø = Durchmesser.</div><div id="wzTB"></div>'+
-  '<div class="mut">Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.</div><button class="s" onclick="wizTRow()">+ Toy</button> <button class="s" onclick="wizTGen()">Datei erzeugen</button><textarea id="wzTJ" rows="5" class="hidden" readonly style="width:100%"></textarea><button class="s hidden" id="wzTC" onclick="wizTCopy()">Kopieren</button>';
+ if(ex)h+='<div class="no">Das sind Beispiel-Toys. Benutze sie nur, wenn ihre Längen zu deinen Toys passen – sonst trag deine eigenen ein.</div>'+
+  '<div style="margin:6px 0"><b>Beispiel-Toys benutzen:</b> <label><input type="checkbox" id="wzTX"> Geprüft: Diese Längen sind nicht länger als meine echten Toys.</label> <button class="s" onclick="wizTEx()">Beispiel-Toys benutzen</button></div>'+
+  '<div class="mut"><b>Oder eigene Toys eintragen</b> (besser): Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.</div><div class="mut">Hier eintragen, „Datei erzeugen“, dann in deinem Fork auf GitHub die Datei <b>web/public/toys.json</b> öffnen → Stift → alles ersetzen → „Commit changes“. Nach 1–2 Minuten diese Seite neu laden.</div><div class="mut">Einführbar = Spitze bis Halterung. Bis Kopf = Spitze bis zur breitesten Stelle des Kopfs. Ø = Durchmesser.</div><div id="wzTB"></div><button class="s" onclick="wizTRow()">+ Toy</button> <button class="s" onclick="wizTGen()">Datei erzeugen</button><textarea id="wzTJ" rows="5" class="hidden" readonly style="width:100%"></textarea><button class="s hidden" id="wzTC" onclick="wizTCopy()">Kopieren</button>';
  else if(!ok)h+='<button class="s" onclick="wizSet(\'t\',toyHash())">Das sind meine Toys, Längen stimmen</button>';
  const box=$('wzT');const keep=box.querySelector('#wzTB')?box.querySelector('#wzTB').innerHTML:'';if(box.dataset.h!==h){box.innerHTML=h;box.dataset.h=h;if(keep&&$('wzTB'))$('wzTB').innerHTML=keep;else if(ex&&$('wzTB')&&!$('wzTB').children.length)wizTRow()}}
+function wizTEx(){if(!$('wzTX').checked){alertMsg('Erst bestätigen, dass die Beispiel-Längen nicht länger sind als deine Toys.');return}wizSet('t',toyHash()+'x')}   /* v7.47a: Beispiel-Toys bewusst nutzen (Demo, ohne Messen) */
 function wizTRow(){const d=document.createElement('div');d.className='row wzr';d.style.cssText='flex-wrap:wrap;gap:4px;margin:4px 0';
  d.innerHTML='<input placeholder="Name" class="tn" style="width:100%;font-size:16px"> <input type="number" class="te" placeholder="einführbar cm" step="0.5" style="width:31%;font-size:16px"> <input type="number" class="tk" placeholder="bis Kopf cm" step="0.5" style="width:31%;font-size:16px"> <input type="number" class="td" placeholder="Ø cm" step="0.1" style="width:31%;font-size:16px"> <select class="tt"><option value="maschine">Maschine</option><option value="reiten">Reiten</option><option value="beide">beide</option></select>';$('wzTB').appendChild(d)}
 function wizTGen(){const L=[];document.querySelectorAll('#wzTB .wzr').forEach(r=>{const n=r.querySelector('.tn').value.trim(),e=+r.querySelector('.te').value,k=+r.querySelector('.tk').value,dm=+r.querySelector('.td').value;if(!n||!(e>=3))return;const o={name:n.slice(0,40),einfuehrbar:e,typ:r.querySelector('.tt').value};if(k>0)o.bisKranz=k;if(dm>0)o.durchmesser=dm;L.push(o)});

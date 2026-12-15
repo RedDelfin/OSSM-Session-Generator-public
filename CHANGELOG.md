@@ -3,6 +3,7 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+- First-time setup, step 2: **Use example toys** – use the example toys without measuring after confirming that their lengths are not longer than your real toys (e.g. for a demo page). Entering your own toys stays the better choice.
 - New session buttons **Longer** and **More** (next to TOO HARD, not in the limit test): *Longer* adds 60 s to the current block (max. 3× per block, the button shows how often it is still possible); *More* moves all remaining blocks one level up (burst/extreme only if enabled, never above your limits), the preview updates immediately. *TOO HARD* first undoes the last *More* exactly; afterwards *More* is locked for 3 min. Above 120/180 BPM a block may run up to 3× your time limit when you press the buttons.
 - Fix: after a ramp-up, the full-speed phase above 120/180 BPM now respects your time limit (was at least 20 s).
 - **First-time setup** (required before the first start): entry point via the M5 or by hand, your own toys (example toys block the start; a small form creates your `toys.json`), your limits with careful suggestions (100 BPM, depth = toy length, stroke 8 cm), safety notes. Can be reopened any time (**Setup**). Thanks for the feedback that people rarely read long settings.

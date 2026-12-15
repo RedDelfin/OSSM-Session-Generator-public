@@ -1606,7 +1606,14 @@
   "Mehr: eine Stufe höher.": "More: one level up.",
   "Mehr: etwas schneller.": "More: a bit faster.",
   "Datei erzeugt – noch nicht aktiv. Kopieren, in deinem Fork toys.json ersetzen, Seite neu laden. Erst dann gibt es hier ein ✔.": "File created – not active yet. Copy it, replace toys.json in your fork, reload the page. Only then you get a ✔ here.",
-  "Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.": "At least one toy for the machine and one for riding (or one toy with “both”). The ✔ only appears once the new file is in your fork and you reload the page."
+  "Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.": "At least one toy for the machine and one for riding (or one toy with “both”). The ✔ only appears once the new file is in your fork and you reload the page.",
+  "Das sind Beispiel-Toys. Benutze sie nur, wenn ihre Längen zu deinen Toys passen – sonst trag deine eigenen ein.": "These are example toys. Only use them if their lengths fit your toys – otherwise enter your own.",
+  "Beispiel-Toys benutzen:": "Use example toys:",
+  "Beispiel-Toys benutzen": "Use example toys",
+  "Geprüft: Diese Längen sind nicht länger als meine echten Toys.": "I checked: these lengths are not longer than my real toys.",
+  "Oder eigene Toys eintragen": "Or enter your own toys",
+  "(besser): Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.": "(better): at least one toy for the machine and one for riding (or one toy with “both”). The ✔ only appears once the new file is in your fork and you reload the page.",
+  "Erst bestätigen, dass die Beispiel-Längen nicht länger sind als deine Toys.": "First confirm that the example lengths are not longer than your toys."
  },
  "phrasen": {
   "Danach: ": "Next: ",
