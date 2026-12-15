@@ -1613,7 +1613,11 @@
   "Geprüft: Diese Längen sind nicht länger als meine echten Toys.": "I checked: these lengths are not longer than my real toys.",
   "Oder eigene Toys eintragen": "Or enter your own toys",
   "(besser): Mindestens ein Toy für die Maschine und eins zum Reiten (oder ein Toy mit „beide“). Das ✔ kommt erst, wenn die neue Datei im Fork ist und du die Seite neu lädst.": "(better): at least one toy for the machine and one for riding (or one toy with “both”). The ✔ only appears once the new file is in your fork and you reload the page.",
-  "Erst bestätigen, dass die Beispiel-Längen nicht länger sind als deine Toys.": "First confirm that the example lengths are not longer than your toys."
+  "Erst bestätigen, dass die Beispiel-Längen nicht länger sind als deine Toys.": "First confirm that the example lengths are not longer than your toys.",
+  "Toys bearbeiten (toys.json erzeugen)": "Edit toys (create toys.json)",
+  "Lädt deine aktuelle toys.json. Ändern, ergänzen oder löschen (✕), dann „Datei erzeugen“ und in deinem Fork": "Loads your current toys.json. Change, add or delete (✕), then “Create file” and in your fork replace",
+  "ersetzen. Nach dem Neuladen bestätigst du die Toys in der Ersteinrichtung einmal neu.": ". After reloading, confirm the toys once more in the first-time setup.",
+  "löschen": "delete"
  },
  "phrasen": {
   "Danach: ": "Next: ",

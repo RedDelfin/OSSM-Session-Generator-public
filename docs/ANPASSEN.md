@@ -67,6 +67,6 @@ Im Generator unter „Sprachansagen“: **Sprache**, **Ansagen** (Paket) und **S
 Hinweis: Bisher sind nur Mantras, Aufgaben und Stil-Sätze in den Paketen. Block-Ansagen und die Oberfläche sind noch deutsch.
 
 ## Toys – `web/public/toys.json`
-Der Generator liest diese Datei beim Start. Felder je Toy: `name`, `durchmesser` (cm, auch „3,6–6,1“), `laenge`, `einfuehrbar` (Spitze bis Halter), `bisKranz` (Spitze bis breiteste Stelle), `typ` (`maschine`/`reiten`/`beide`), `komplettRaus`; optional `aktiv` (false = nicht vorgewählt), `spot` (gut für Prostata/G-Punkt), `gross`, `maxTiefe` (cm), `maxBpm`. Maschinen-Tiefe = einführbar − bis Kranz. Session-Codes gelten nur für dieselbe Toy-Liste.
+Bequemer: im Generator unter „Alle Einstellungen zeigen“ → „Toys und Cowgirl“ → **Toys bearbeiten** ändern und die erzeugte Datei hier einfügen. Zahlen in der Datei immer mit Punkt (`6.5`, nicht `6,5`). Der Generator liest diese Datei beim Start. Felder je Toy: `name`, `durchmesser` (cm, auch „3,6–6,1“), `laenge`, `einfuehrbar` (Spitze bis Halter), `bisKranz` (Spitze bis breiteste Stelle), `typ` (`maschine`/`reiten`/`beide`), `komplettRaus`; optional `aktiv` (false = nicht vorgewählt), `spot` (gut für Prostata/G-Punkt), `gross`, `maxTiefe` (cm), `maxBpm`. Maschinen-Tiefe = einführbar − bis Kranz. Session-Codes gelten nur für dieselbe Toy-Liste.
 
 *(folgt mit dem nächsten Ausbau)* Name, Länge, Durchmesser, Typ (Maschine/Reiten) und Lieblings-Toy. Jedes Toy so montieren, dass der Eintrittspunkt bei derselben M5-Tiefe liegt (siehe `SICHERHEIT.md`).

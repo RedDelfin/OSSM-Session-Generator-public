@@ -3,6 +3,7 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+- **Edit toys** (Show all settings → Toys and cowgirl): loads your current `toys.json` into a small editor (change, add, delete), then creates the new file to replace in your fork. Extra fields like `aktiv`, `spot` or `maxTiefe` are kept.
 - First-time setup, step 2: **Use example toys** – use the example toys without measuring after confirming that their lengths are not longer than your real toys (e.g. for a demo page). Entering your own toys stays the better choice.
 - New session buttons **Longer** and **More** (next to TOO HARD, not in the limit test): *Longer* adds 60 s to the current block (max. 3× per block, the button shows how often it is still possible); *More* moves all remaining blocks one level up (burst/extreme only if enabled, never above your limits), the preview updates immediately. *TOO HARD* first undoes the last *More* exactly; afterwards *More* is locked for 3 min. Above 120/180 BPM a block may run up to 3× your time limit when you press the buttons.
 - Fix: after a ramp-up, the full-speed phase above 120/180 BPM now respects your time limit (was at least 20 s).
