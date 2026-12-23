@@ -27,8 +27,8 @@ FUZZ_JS = r"""
 (a)=>{
  let s=a.seed>>>0;const R=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
  const pk=L=>L[Math.floor(R()*L.length)];
- const SEL=['gtI','dur','wu','arc','hart','tmode','cg','snm','hubv','pspk','pstp','pdep','ham','wave','raus','deep','kante','pros','kund','kdur','stil','ums','stfOnly'];
- const CB=['stf','drnd','bur','ext','sanft','fin','den','kdj','kpart','dog','skz','mcow','cgex','task'];
+ const SEL=['kTief','gtI','dur','wu','arc','hart','tmode','cg','snm','hubv','pspk','pstp','pdep','ham','wave','raus','deep','kante','pros','kund','kdur','stil','ums','stfOnly'];
+ const CB=['gwOn','stf','drnd','bur','ext','sanft','fin','den','kdj','kpart','dog','skz','mcow','cgex','task'];
  const res=[];
  for(let k=0;k<a.n;k++){
   const info={k};let mode='zufall';
@@ -77,6 +77,7 @@ FUZZ_JS = r"""
    else start(ruth,seed,true);
    Object.assign(info,{kund:$('kund').value,kdur:$('kdur').value,nq:PCAT.filter((p,i)=>{const e=$('q'+i);return e&&e.checked}).length,nm:TM.filter((t,i)=>$('m'+i).checked).length,mode,arc:$('arc').value,hart:$('hart').value,dur:$('dur').value,endl:$('endl').checked,entry:$('entry').value,ruth});
    if(!blocks||!blocks.length){res.push(Object.assign(info,{r:'LEER',m:'keine Blöcke'}));continue}
+   const tag=(r,msg,b)=>res.push(Object.assign({},info,{r,m:msg+(b?' | '+(b.label||b.tier||b.type):'')}));
    // v7.47 R15: Knoepfe „Mehr“/„Länger“/„Zu hart“ zufaellig druecken (nicht bei Grenzen testen); danach gelten alle Regeln weiter
    info.ml='';if(typeof mehr==='function'&&$('arc').value!=='g'&&R()<.4){const run0=running,pr0=prepping,en0=ended,rs0=resting;running=true;prepping=false;ended=false;resting=false;
     const K=()=>JSON.stringify(blocks.filter(b=>b.tier!=='Anlauf').slice(0).map(b=>[b.type,b.tier,b.tgt?b.tgt.rs:b.bpm,b.pat,b.label||'',b.sfHa||0]));
@@ -92,7 +93,6 @@ FUZZ_JS = r"""
    // --- Regeln wie check_generator.py ---
    const U=2.45,LR=runLim||lim,uM=uMax(),L120=lbMax(120),L180=lbMax(180),E=Math.max(0,cmNum('entry')||0)*10;
    const mt=new Set(blocks.filter(b=>b.type==='go'&&b.toy).map(b=>b.toy));let inFin=false;
-   const tag=(r,msg,b)=>res.push(Object.assign({},info,{r,m:msg+(b?' | '+(b.label||b.tier||b.type):'')}));
    blocks.forEach((b,i)=>{
     if(/^Finale/.test(b.label||''))inFin=true;
     if(info.ml&&(b.anl||b.st)){if(b.tgt){const U2=2.45,E2=Math.max(0,cmNum('entry')||0)*10,dI=b.tgt.rt*U2-E2,hM=b.tgt.rh*U2;if(b.tgt.rs>=80&&!b.prost&&!b.pv&&E2>0&&dI-hM<17)tag('R15','Ziel nur '+((dI-hM)/10).toFixed(1)+' cm drin',b)}return}   /* geladener Block: rt/rh sind Hochfahr-Schritte, Ziel steht in tgt */
@@ -107,7 +107,7 @@ FUZZ_JS = r"""
      {const Lx=bm>180?Math.min(L120,L180):L120;if(bm>120&&b.dur>Lx*(b.lbX||1)&&!b.plan&&b.ltK!=='sp')tag('R3',bm+' BPM '+b.dur+' s > '+Lx,b)}
      if(bm>0&&!b.prost){const V=hubVfor(b)*1000,v=hMm*bm/30;if(v>V*1.06+5)tag('R4',v.toFixed(0)+' > '+V.toFixed(0)+' mm/s',b)}
      if(bm>=80&&!b.prost&&!b.pv&&E>0&&dIn-hMm<17)tag('R5','nur '+((dIn-hMm)/10).toFixed(1)+' cm drin',b);
-     if(['Standard','Intensiv','Peak'].includes(b.tier)&&!b.plan&&!b.ham&&!b.gt&&!b.ltK&&!b.prost&&!b.pv&&b.rh<4&&!(LR.hb&&LR.hb<4)&&!(+(($('hc140')||{}).value)<4&&bm>=140)&&!((bm||0)>=200))tag('R14','Hub nur '+(b.rh*2.45/10).toFixed(1)+' cm bei '+bm+' BPM, Tiefe '+(dIn/10).toFixed(1)+' cm drin',b);   // v7.45 Mindest-Hub
+     if(['Standard','Intensiv','Peak'].includes(b.tier)&&!b.plan&&!b.ham&&!b.gt&&!b.ltK&&!b.prost&&!b.pv&&!b.tgt&&b.rh<4&&!(LR.hb&&LR.hb<4)&&!(+(($('hc140')||{}).value)<4&&bm>=140)&&!((bm||0)>=200))tag('R14','Hub nur '+(b.rh*2.45/10).toFixed(1)+' cm bei '+bm+' BPM, Tiefe '+(dIn/10).toFixed(1)+' cm drin',b);   // v7.45 Mindest-Hub
      if(bm>240||(b.bpm||0)<0)tag('R6','BPM '+bm,b);
      if(LR.sp&&bm>LR.sp&&!(b.gt&&b.gt.k==='sp'))tag('R6','BPM '+bm+' > Speed max '+LR.sp,b);
      if(b.gt){const G=(typeof GT!=='undefined'&&GT)?GT:null,tc=TM.find(t=>t.n===b.toy);if(G){const k=b.gt.k,v=k==='sp'?bm:(k==='tu'?b.rt:b.rh);if(v>G.soft[k]+G.plus[k])tag('R13','Test '+k+' '+v+' > Soft+Plus '+(G.soft[k]+G.plus[k]),b);if(!G.plus[k])tag('R13','Test '+k+' obwohl nicht gewaehlt',b);if(bm>240)tag('R13','Test BPM > 240',b);}if(b.gt.k==='sp'&&bm<=LR.sp)tag('R13','Speed-Test nicht ueber Soft-Limit',b);if(b.ltK==='sp'?b.dur!==60:((b.dur<25&&bm<=120)||b.dur>40))tag('R13','Testdauer '+b.dur,b);if(b.ltK==='sp'&&b.ramp&&b.ramp.some((r,i,A)=>i&&Math.abs(r.bpm-A[i-1].bpm)>Math.max(20,(b.gt.to-b.gt.from)+5)))tag('R13','Speed-Rampe springt',b);if(['Burst','Extrem','Hammer','Prostata'].includes(b.tier))tag('R13','Test in hartem Block',b)}

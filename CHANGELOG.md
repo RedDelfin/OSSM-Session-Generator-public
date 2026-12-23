@@ -3,6 +3,27 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.49a – 2026-12-23
+- **Safety – please update:** a pause could be lifted by accident. *TOO HARD*, *More* and *Almost coming* restarted the machine while paused; they now take effect only after *Continue*. All session and partner buttons were checked in simulation in many states (cards, pauses, hold blocks, preparation):
+  - *Stop* from the partner never starts anything; your own pause can only be lifted by you.
+  - *Skip* during a pause keeps the machine still; nothing keeps moving after *Pause*; partner sliders do nothing while the machine stands still.
+  - *Almost coming* on a card or in a pause extends the pause instead of starting the machine.
+  - *Continue* in a hold block no longer starts thrusting. *TOO HARD* never gets faster.
+  - After a block above 120 BPM the machine coasts for 5 s before a streaming shape starts (the zero point could be lost).
+  - Hold, pull-out and stop cards after a streaming shape switch back to the stroke engine first (commands were ignored before).
+  - *Longer* no longer extends fast long-stroke blocks beyond 40 s.
+- **Clear hardness levels 1–5:** 1 and 2 are really gentle (1: no hammer; 2: rare and max. 110 BPM), also on partner nights.
+- **New warm-up** in steps (20–25, 30–35, 35–40 BPM) with depth increasing step by step up to your setting; calm "breathe" blocks instead of silent pauses.
+- **Habituation** (tempo rises slightly within a level, can be switched off) and a **climax phase** at the end with selectable depth.
+- **Note buttons** during the session (good, not good, close, fluid, climax, urge to pee, closer / away) – they only take notes, the machine keeps running unchanged.
+- **Report with timeline** and comparison values, and an **evaluation** of your saved reports (Show all settings).
+- After the end the toy moves out slowly (20 mm/s). Clearer messages when the connection is lost.
+- Fast hammer and nailing patterns (only with *Extreme*, from hardness 3).
+- Your own **building blocks** are now part of the backup.
+- Limits on the M5 now follow partners who join during the session (they were capped at the tempo of the initial plan).
+- No new M5 firmware needed. Checked in simulation only, not yet on a real machine in this version: do your first run without a toy.
+
+### Earlier
 - **Edit toys** (Show all settings → Toys and cowgirl): loads your current `toys.json` into a small editor (change, add, delete), then creates the new file to replace in your fork. Extra fields like `aktiv`, `spot` or `maxTiefe` are kept.
 - First-time setup, step 2: **Use example toys** – use the example toys without measuring after confirming that their lengths are not longer than your real toys (e.g. for a demo page). Entering your own toys stays the better choice.
 - New session buttons **Longer** and **More** (next to TOO HARD, not in the limit test): *Longer* adds 60 s to the current block (max. 3× per block, the button shows how often it is still possible); *More* moves all remaining blocks one level up (burst/extreme only if enabled, never above your limits), the preview updates immediately. *TOO HARD* first undoes the last *More* exactly; afterwards *More* is locked for 3 min. Above 120/180 BPM a block may run up to 3× your time limit when you press the buttons.

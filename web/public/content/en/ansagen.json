@@ -2,6 +2,30 @@
  "_hinweis": "Übersetzung der gesprochenen Ansagen (Generator-Texte sind deutsch). Regeln der Reihe nach: [Muster (regulärer Ausdruck), Ersatz]. Was nicht passt, bleibt deutsch.",
  "regeln": [
   [
+   "Draußen\\.",
+   "Out."
+  ],
+  [
+   "Durchatmen\\. Beckenboden lösen, weiter spüren\\.",
+   "Breathe. Relax the pelvic floor, keep feeling."
+  ],
+  [
+   "Schneller Hammer: schnell, tief, feste Stöße\\. Nur empfangen\\.",
+   "Fast hammer: fast, deep, firm thrusts. Just receive."
+  ],
+  [
+   "Nageln: schnell, kurz, ganz tief\\. Nur empfangen\\.",
+   "Nailing: fast, short, very deep. Just receive."
+  ],
+  [
+   "Gemerkt\\. Die Maschine bleibt stehen, es gilt nach „Weiter“\\.",
+   "Noted. The machine stays still until you continue."
+  ],
+  [
+   "Kurz vorm Kommen: gerade steht die Maschine\\.",
+   "Almost coming: the machine is standing still."
+  ],
+  [
    "Er kommt\\. Still halten\\.",
    "He comes. Hold still."
   ],

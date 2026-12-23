@@ -149,7 +149,7 @@ function abW(t){(FH.orig||auW)(t,'mit')}
 function abortSess(){if(AB.on)return;AB.on=true;const mit=!!MS.on,dir=!!FH.on;
   auLog('Fernbedienung: ABBRUCH vom Mitspieler');try{say('Abbruch. Maschine fährt raus.')}catch(e){}
   if(dir){FH.seq=null;FH.tgt.run=false;FH.sent.on=false}
-  if(mit){try{window.PZSRC='Mitspieler';if(!paused&&!gating)togglePause()}catch(e){}window.PZSRC='';msEv('Mitspieler: ABBRUCH – Maschine fährt raus',true)}
+  if(mit){try{window.PZSRC='Mitspieler';pauseNow()}catch(e){}window.PZSRC='';msEv('Mitspieler: ABBRUCH – Maschine fährt raus',true)}
   try{if(typeof sfStop==='function')sfStop()}catch(e){}abW('OFF');
   const note=(t,done)=>wsSend({t:'state',mode:'mitspielen',note:t,abort:done?2:1});   // ohne phase: Partner zeigt nur die Meldung
   note('Abbruch: Maschine fährt langsam raus …');
@@ -348,8 +348,10 @@ function msTick(){
   if(now<MS.lock){o.p=Math.min(o.p,0);o.d=Math.min(o.d,0);o.h=Math.min(o.h,0)}
   const B=MS.base,want={b:B.b!==null?B.b*o.p/100:0,d:o.d*10,h:o.h*10};MS.want=want;
   // Erhoehungen sanft: +1 BPM und +1 mm je 200 ms (= 5 BPM/s, 0,5 cm/s); Senkungen sofort
-  for(const k of ['b','d','h']){if(want[k]<a[k])a[k]=want[k];else if(want[k]>a[k])a[k]=Math.min(want[k],a[k]+1)}
-  msFlush();
+  // v7.49: steht die Maschine (Pause, Karte, Halten, Sicherheitswort), bewegen auch Schieber nichts; danach geht es sanft weiter
+  const ruht=paused||gating||resting||ended||!!window.SWSTOP||!!(AU.last&&AU.last.hold)||stehtB(blocks[idx]);
+  if(!ruht){for(const k of ['b','d','h']){if(want[k]<a[k])a[k]=want[k];else if(want[k]>a[k])a[k]=Math.min(want[k],a[k]+1)}
+  msFlush()}
   for(const k of ['p','d','h'])if(Math.abs(o[k])>Math.abs((st.fern&&st.fern.offMax[k])||0)){msStat('_');st.fern.offMax[k]=o[k]}
   msState(now)}
 function msState(now){
@@ -390,6 +392,7 @@ function msShift(dir){
   const now=Date.now();if(now-MS.lastTier<30000)return 'erst in '+Math.ceil((30000-(now-MS.lastTier))/1000)+' s wieder';
   if(dir>0&&now<MS.lock)return 'gesperrt (zu hart)';
   if(gating||prepping)return 'gerade nicht';
+  if(dir<0&&paused&&!window.SWSTOP){let r=null;inPause(()=>{r=msShift(dir)});return r}   // v7.49: sanfter in der Pause: gilt ab „Weiter“, Maschine bleibt stehen
   const h0=msHart();if(dir>0&&h0>=5)return 'schon Härte 5';if(dir<0&&h0<=1)return 'schon Härte 1';
   
   const maxI=$('ext').checked?5:$('bur').checked?4:3;let n=0;
@@ -397,7 +400,8 @@ function msShift(dir){
     if(!b||b.type!=='go'||b.rs===undefined||b.prost||!b.bpm||['Aufwärmen','Ausklang','Nachspüren','Cool-down','Tiefenstoß','Anlauf'].includes(b.tier))continue;
     const ti=TIERS.findIndex(t=>t.n===b.tier);if(ti<0)continue;const ni=ti+dir;if(ni<0||ni>maxI)continue;
     const t=TIERS[ni];CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);
-    b.tier=t.n;b.bpm=pickR(t.a,t.b);if(t.max)b.dur=Math.min(b.dur,t.max);delete b.ramp;
+    if(dir>0&&t.a>Math.min(curLim().sp||999,(CT&&CT.maxb)||999,cpMx(),240))continue;   // v7.49: Stufe passt nicht unter die Grenze (fiel sonst auf 15 BPM)
+    b.tier=t.n;{const v0=Math.max(b.bpm||0,(b.tgt&&b.tgt.rs)||0),v=pickR(t.a,t.b);b.bpm=dir<0?Math.min(v,v0):Math.max(v,v0)}if(t.max)b.dur=Math.min(b.dur,t.max);delete b.ramp;
     if(b.label)b.label=String(b.label).replace(' · Spitze','');addRemote(b);n++}
   
   const fa=!!blocks.slice(idx).find(b=>b&&b.sf);   // Formen nehmen die Haerte als Auspraegung
@@ -425,7 +429,11 @@ function msExt(){const b=blocks[idx];if(!b||gating)return 'gerade nicht';
   left+=60;b.dur+=60;upd();return null}
 function msNext(){const b=blocks[idx];if(!b||b.type!=='go'||gating||prepping)return 'gerade nicht';skip();return null}
 function msForm(){const b=blocks[idx];if(!b||!SFR||!SFR.r||!b.sf)return 'keine Form aktiv';const old=b.sf;for(let i=0;i<6&&b.sf===old;i++)b.sf=sfChoose(b,blocks[idx+1]);if(b.sf===old)return 'keine andere Form';sfStart(b);return null}
+const pzDein=()=>typeof paused!=='undefined'&&paused&&!gating&&!prepping&&AU.pzVon!=='Mitspieler';   // v7.49: Pause vom Nutzer (oder Sicherheitswort) hebt nur er selbst auf
 function msAct(a,m){let r=null,t='';
+  if(paused&&!gating&&!prepping&&['harder','kante','next','form','fin','kcome'].includes(a)){wsSend({t:'state',mode:'mitspielen',note:'Nicht möglich: gerade Pause'});return}
+  if((a==='weiter'||a==='pause')&&(pzDein()||window.SWSTOP)){wsSend({t:'state',mode:'mitspielen',note:'Nicht möglich: Dein Gegenüber hat pausiert – nur er kann weitermachen'});return}
+  if((a==='weiter'||a==='pause')&&prepping){if(a==='pause'&&!prepPaused){window.PZSRC='Mitspieler';try{pauseNow()}finally{window.PZSRC=''}msEv('Mitspieler: Pause',true)}else wsSend({t:'state',mode:'mitspielen',note:'Nicht möglich: Start drückt dein Gegenüber'});return}
   if(a==='harder'){r=msShift(1);t='Mitspieler: härter'}
   else if(a==='softer'){r=msShift(-1);t='Mitspieler: sanfter'}
   else if(a==='kante'){r=msKante();t='Mitspieler: Edge'}
@@ -447,7 +455,7 @@ function msAct(a,m){let r=null,t='';
   if(a==='harder'||a==='softer')t+=' → Härte '+msHart();
   msStat({harder:'hart',softer:'sanft',kante:'kante',ext:'ext',next:'next',form:'form',fin:'fin',pause:'pause',weiter:'pause',reset:'_',kcome:'kcome',hh:'hh',fa:'_',kq:'_'}[a]);if(st.fern){st.fern.h0=+st.hart||3;st.fern.h1=msHart()}if(a!=='kante'&&t)msEv(t,a!=='reset');MS.stMs=0}   // Edge: nichts anzeigen/ansagen (Ueberraschung), die Stopp-Karte kommt von selbst   // Edge: keine Ansage (Ueberraschung)
 function msIntent(m){
-  if(m.stop===true){window.PZSRC='Mitspieler';if(!paused&&!gating)togglePause();window.PZSRC='';msEv('Mitspieler: STOPP',true);return}
+  if(m.stop===true){window.PZSRC='Mitspieler';try{pauseNow()}finally{window.PZSRC=''}msEv('Mitspieler: STOPP',true);return}
   if(!FH.allowed)return;
   if(typeof m.act==='string'){msAct(m.act,m);return}
   if('offP' in m||'offD' in m||'offH' in m){const now=Date.now(),o=MS.off;

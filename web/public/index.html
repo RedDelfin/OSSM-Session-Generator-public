@@ -7,7 +7,7 @@ Anleitung: docs/ANLEITUNG.md · Sicherheit: docs/SICHERHEIT.md · Anpassen: docs
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>OSSM Session Generator</title>
-<style>
+<style>html,body{overscroll-behavior-y:contain}
 select{max-width:100%}
 
 :root{--bg:#faf7fa;--fg:#241a28;--card:#fff;--ac:#a0287a;--mut:#7a6d80;--bd:#e4d8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,7 +45,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.47</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49a</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -128,7 +128,7 @@ body.simple .adv{display:none!important}
 <div class="k">Verlauf</div>
 <select id="arc"><option value="k">Steigerung + Zufall</option><option value="z">voll zufällig</option><option value="d">durchgenommen (lang, tief, hart)</option><option value="c">Partner-Abend (Rollenspiel: Partner nacheinander)</option><option value="r">Nur Cowgirl (selbst reiten, ohne Maschine)</option><option value="g">Grenzen testen (ein Toy, 60 BPM)</option><option value="?">Zufall</option></select>
 <div id="gtSlot"></div>
-<div class="k" style="margin-top:8px">Härte (1 sanft … 5 sehr hart)</div>
+<div class="k" style="margin-top:8px">Härte (1 sanft … 5 sehr hart) – <i>wie fordernd soll die Session sein?</i> (Tempo-Mix, wie oft Peak/Hammer/Pounding, wie viel Ruhe)</div>
 <select id="hart" onchange="updFb()"><option value="1">1 sanft</option><option value="2">2</option><option value="3" selected>3 normal</option><option value="4">4</option><option value="5">5 sehr hart</option><option value="?">Zufall (2–4)</option></select>
 <label><input type="checkbox" id="fb" checked onchange="updFb()"> nach letztem Bericht anpassen</label><div id="fbmsg" class="mut"></div>
 <label><input type="checkbox" id="rhide"> Überraschung: Zufallswerte erst im Bericht zeigen</label> <button class="s" onclick="allRnd()">Alles auf Zufall</button><br>
@@ -159,14 +159,17 @@ body.simple .adv{display:none!important}
 <label>Höchstdauer am Stück über 120 BPM (s) <input type="number" id="lb120" min="10" max="900" step="5" placeholder="60" style="width:64px;font-size:16px"></label> <label>über 180 BPM (s) <input type="number" id="lb180" min="10" max="900" step="5" placeholder="30" style="width:64px;font-size:16px"></label><br><span class="mut">Leer = 60 / 30 s. Gilt auch für die Länge von Burst-/Extrem-Blöcken. Längere Werte auf eigene Verantwortung: Reibung, Wärme an Haut und Motor, Riemen.</span><br>
 <label>Hub max ab 140 BPM (cm) <input type="number" id="hc140c" min="0.5" max="60" step="0.5" value="7.5" style="width:64px;font-size:16px" onchange="cmSync()"></label><input type="hidden" id="hc140" value="31">
 <div class="k" style="margin-top:8px"><label><input type="checkbox" id="sanft" checked> Sanft hoch: Erhöhungen in Schritten (Tiefe + Hub gemeinsam → Speed)</label> <select id="snm"><option value="r">Hochfahren realistisch (ein Schritt pro Stoß, Tempo +15 BPM/s; sanft nur bei Aufwärmen, nach Wechsel, Zu hart/Kurz vorm Kommen)</option><option value="s">Hochfahren immer sanft (wie bisher, 10 s je Schritt)</option></select></div>
-<div class="k" style="margin-top:8px">Hub-Grenze (Hub × Tempo; ab 80 BPM bleibt das Toy immer mind. 2 cm drin)</div>
+<div class="k" style="margin-top:8px">Stoßkraft (Hub bei Tempo) – <i>wie wuchtig dürfen die Stöße sein?</i> (Hub × Tempo; ab 80 BPM bleibt das Toy immer mind. 2 cm drin)</div>
 <select id="hubv"><option value="n">normal (0,45 m/s, Porno-Grundwerte)</option><option value="c" selected>vorsichtig (0,35 m/s)</option><option value="m">mehr (0,6 m/s)</option><option value="p">Porno-Spitze (0,75 m/s in Blöcken bis 40 s)</option></select>
 <div class="k" style="margin-top:8px">Wahrscheinlichkeiten (auto = nach Härte)</div>
 <label>Spike <select id="pspk"><option value="a">auto</option><option value="s">selten</option><option value="n">normal</option><option value="o">oft</option><option value="?">Zufall</option></select></label>
 <label>Stopp vor Spike <select id="pstp"><option value="a">auto</option><option value="s">selten</option><option value="n">normal</option><option value="o">oft</option><option value="?">Zufall</option></select></label>
 <label>Volle Tiefe <select id="pdep"><option value="a">auto</option><option value="s">selten</option><option value="n">normal</option><option value="o">oft</option><option value="?">Zufall</option></select></label>
-<div class="k" style="margin-top:8px">Hammer (90–140 BPM, Hub 4–10 cm) / Maschinengewehr (200–240 BPM, Hub 4–6 cm, nur mit Extrem)</div>
+<div class="k" style="margin-top:8px">Hammer (90–140 BPM; Simple mit Hub 7–10 cm oder Pounding mit Hub 5–6,5 cm) / schneller Hammer (160–180 BPM, Hub ca. 7 cm, nur mit Extrem) / Nageln (160–240 BPM, Hub 3–4 cm, ganz tief, nur mit Extrem) / Maschinengewehr (200–240 BPM, Hub 4–6 cm, nur mit Extrem)</div>
 <select id="ham"><option value="z">ab und zu</option><option value="o">öfter</option><option value="a" selected>aus</option><option value="?">Zufall</option></select>
+<label style="display:block;margin-top:8px"><input type="checkbox" id="gwOn" checked> Gewöhnung: Tempo steigt im Lauf der Session innerhalb der Stufe</label>
+<div class="k" style="margin-top:8px">Kommen-Tiefe (Kommen-Phase am Ende)</div>
+<select id="kTief"><option value="g">gemischt (Zufall)</option><option value="p">Spot (Spot-Tiefe unter Toys)</option><option value="t">tief (vorher zur Toilette, drückt auf die Blase)</option></select>
 <div class="k" style="margin-top:8px">Welle (Spike, danach Absturz)</div>
 <select id="wave"><option value="n">an: nach Peak/Burst/Extrem 30–90 s Slow/Standard</option><option value="k">an: nach Peak/Burst/Extrem nur kurzes Standard, dann direkt wieder hart</option><option value="a">aus</option><option value="?">Zufall</option></select>
 <div class="k" style="margin-top:8px">Raus-und-rein (Toy ganz raus, dann sofort volle Tiefe)</div>
@@ -175,7 +178,7 @@ body.simple .adv{display:none!important}
 <select id="deep"><option value="z">ab und zu (max. 3)</option><option value="o">öfter (max. 6)</option><option value="a">aus</option><option value="?">Zufall</option></select>
 <div class="k" style="margin-top:8px">Edge (2–3 Zyklen Aufbau, Stopp)</div>
 <select id="kante"><option value="z">ab und zu (max. 1 pro Session)</option><option value="o">öfter (max. 2)</option><option value="a">aus</option><option value="?">Zufall</option></select>
-<div class="k" style="margin-top:8px">Prostata-Fokus (Spot-Tiefe und -Hub; ohne Spot: Tiefe 25, Hub 20; kurzer Block)</div>
+<div class="k" style="margin-top:8px">Prostata-Fokus (Spot-Tiefe und -Hub; ohne Spot: Tiefe ca. 6,1 cm, Hub ca. 4,9 cm; kurzer Block)</div>
 <select id="pros"><option value="z">ab und zu (ca. 10 % pro Block, max. 2)</option><option value="o">öfter (ca. 20 % pro Block, max. 4)</option><option value="v">Schwerpunkt: ca. 75 % der Blöcke auf dem Spot (ohne Spot: um Tiefe 25 / Hub 20)</option><option value="a">aus</option><option value="?">Zufall</option></select>
 <label><input type="checkbox" id="fin" checked> Finale (Crescendo) mit Stopp + Nachbeben am Ende</label><br>
 <label><input type="checkbox" id="den"> Verweigerung (Maschine stoppt, Toy bleibt)</label>
@@ -210,7 +213,7 @@ body.simple .adv{display:none!important}
 </div></details>
 <details class="grp adv"><summary><b>Technik: Basis, Patterns</b></summary><div style="padding:4px 0 8px">
 <label>Ablauf <select id="abl"><option value="b">wie bisher</option><option value="n">natürlich (ein großer Bogen, Tempo schwankt im Block)</option></select></label><br><span class="mut">Natürlich: Stufen folgen einem großen Bogen mit 1–2 Tälern statt vieler kleiner Bögen; innerhalb eines Blocks schwankt das Tempo alle 20–45 s um ±5–15 BPM (ohne M5-Automatik seltener) und darf kurz in die Nachbarstufe schwimmen – nie über Speed max, über 110 BPM nur mit Burst. Nicht bei gnadenlos, Hammer, Prostata, Edge, Reiten. Hub richtet sich nach dem höchsten Tempo im Block.</span><br>
-<label>Eintrittspunkt (M5-Tiefe, cm) <input type="number" id="entry" value="0" step="0.1" min="-6" max="60" style="width:64px;font-size:16px" onchange="cmSync()"></label> <button onclick="entryHere()">Eintritt hier</button><input type="hidden" id="base" value="0"><br><label>Spot: Tiefe (cm im Körper, ab Eintritt) <input type="number" id="spot" step="0.1" min="1" max="20" placeholder="leer" style="width:64px;font-size:16px"></label> <button onclick="spotHere()">Spot hier</button> <label>Hub (cm) <input type="number" id="spoth" step="0.1" min="0.5" max="20" placeholder="4,9" style="width:64px;font-size:16px"></label><br><span class="mut">Leer = wie bisher (Tiefe 25 / Hub 20 M5-Einheiten, ohne Eintritt). Mit Tiefe: Spot-Blöcke fahren genau diese Tiefe und diesen Hub (leer = 4,9 cm wie bisher); mit Edge auch Edging am Spot.</span><br><span class="mut">Spot finden: „Langsam auf Tiefe fahren“ (fährt mit 10 BPM und 0,5 cm Hub), am M5 die Tiefe in kleinen Schritten drehen, bis es genau trifft, dann „Spot hier“ – zählt der tiefste Punkt des Stoßes. Hub eintragen, nicht zu klein: mehr Hub wirkt intensiver, unter 2 cm kaum (leer = 4,9 cm). In einer kurzen Session prüfen; trifft es nicht, Spot-Feld um 0,5 cm ändern.</span><br>
+<label>Eintrittspunkt (M5-Tiefe, cm) <input type="number" id="entry" value="0" step="0.1" min="-6" max="60" style="width:64px;font-size:16px" onchange="cmSync()"></label> <button onclick="entryHere()">Eintritt hier</button><input type="hidden" id="base" value="0"><br><label>Spot: Tiefe (cm im Körper, ab Eintritt) <input type="number" id="spot" step="0.1" min="1" max="20" placeholder="leer" style="width:64px;font-size:16px"></label> <button onclick="spotHere()">Spot hier</button> <label>Hub (cm) <input type="number" id="spoth" step="0.1" min="0.5" max="20" placeholder="4,9" style="width:64px;font-size:16px"></label><br><span class="mut">Leer = wie bisher (Tiefe ca. 6,1 cm / Hub ca. 4,9 cm ab M5-Nullpunkt, ohne Eintritt). Mit Tiefe: Spot-Blöcke fahren genau diese Tiefe und diesen Hub (leer = 4,9 cm wie bisher); mit Edge auch Edging am Spot.</span><br><span class="mut">Spot finden: „Langsam auf Tiefe fahren“ (fährt mit 10 BPM und 0,5 cm Hub), am M5 die Tiefe in kleinen Schritten drehen, bis es genau trifft, dann „Spot hier“ – zählt der tiefste Punkt des Stoßes. Hub eintragen, nicht zu klein: mehr Hub wirkt intensiver, unter 2 cm kaum (leer = 4,9 cm). In einer kurzen Session prüfen; trifft es nicht, Spot-Feld um 0,5 cm ändern.</span><br>
 <span class="k" style="font-size:12px">Vor die Maschine stellen, am M5 mit dem Tiefen-Knopf vorfahren, bis der Kopf des Toys (breiteste Stelle, z. B. Eichel-Kranz) ganz drin ist – also den Eingang passiert hat (anal: Schließmuskel, vaginal: Scheideneingang) –, dann „Eintritt hier“. Alle Tiefen im Generator gelten ab diesem Punkt („im Körper“); bis hierhin fährt die Maschine nur langsam (20 mm/s). Jedes Toy so ausrichten, dass der Eintritt bei derselben M5-Tiefe liegt, sonst neu setzen.</span><br>
 <div class="k" style="margin-top:8px">Patterns (abhaken was am Display fehlt)</div>
 <div id="pt"></div>
@@ -229,6 +232,12 @@ body.simple .adv{display:none!important}
 <div id="planLib"></div><div id="planEd"></div><div id="planChk"></div></div>
 <button class="s adv" onclick="manualReport()">Bericht ohne Session</button>
 <details class="adv" style="margin-top:8px"><summary id="histsum">Berichte</summary><textarea id="hist" rows="8" readonly></textarea><button class="s" onclick="copyHist()">Alle kopieren</button><button class="s" onclick="copyJson()">Daten (JSON)</button><button class="s" id="clrbtn" onclick="clearHist()">Löschen</button></details>
+<details id="auswDet" class="adv" style="margin-top:8px" ontoggle="if(this.open)auswRender()"><summary>Auswertung Höhepunkte &amp; Richtung</summary>
+<div class="card" style="margin:8px 0">
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:4px 0"><select id="auswF" onchange="auswRender()" style="font-size:16px"><option value="alle">alle</option><option value="10">letzte 10</option><option value="test">nur Test-Skripte</option></select> <button class="s" onclick="auswCopy()">Als Text kopieren</button> <span class="mut" id="auswMsg"></span></div>
+<div id="auswOut"></div>
+<textarea id="auswTxt" rows="6" readonly class="hidden" style="width:100%;margin-top:6px"></textarea>
+</div></details>
 <p class="warn">Cage bleibt an. Hände weg vom Penis. Not-Aus griffbereit. Stopp bei Schmerz, Taubheit, Blut. Gleitmittel nachlegen. Erregung &gt;7 = „Kurz vorm Kommen“. Große oder neue Toys: nichts erzwingen. Ein Toy nie an der Maschine und beim Reiten in derselben Session.</p>
 </div>
 
@@ -261,9 +270,12 @@ body.simple .adv{display:none!important}
 
 <button id="hardbtn" onclick="zuHart()">ZU HART – eine Stufe runter</button>
 <div id="mlrow" style="display:flex;gap:6px;margin-bottom:8px"><button class="s" id="lgbtn" onclick="laenger()" style="flex:1">Länger</button><button class="s" id="mhbtn" onclick="mehr()" style="flex:1">Mehr</button></div>
-<button class="s" id="hotbtn" onclick="hot()">Kurz vorm Kommen</button>
+<div id="kwBox" class="hidden" style="position:fixed;left:0;right:0;top:0;z-index:50;background:#1b1b1f;color:#fff;border-bottom:2px solid #888;padding:6px 8px;box-shadow:0 2px 12px #000a;max-height:60vh;overflow:auto"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b id="kwT" style="color:#fff">Gekommen – wie war es?</b><button class="s" id="kwOk" onclick="kwClose()" style="flex:none;width:auto;min-width:120px;min-height:48px;margin:0;font-size:17px;font-weight:700;background:#2e7d32;color:#fff">Fertig</button></div><div class="k" style="margin:4px 0 2px;color:#ddd">Was</div><div id="kwA" style="display:grid;grid-template-columns:1fr 1fr;gap:5px"></div><div class="k" style="margin:4px 0 2px;color:#ddd">Wo</div><div id="kwW" style="display:grid;grid-template-columns:repeat(4,1fr);gap:5px"></div><div class="k" style="margin:4px 0 2px;color:#ddd">Stärke</div><div id="kwS" style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px"></div></div>
+<div id="slrow" class="hidden" style="margin-bottom:8px"><div class="k">Nur merken (Maschine läuft unverändert weiter)</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:6px"><button class="s" onclick="slMark('g',this)">👍 Gut</button><button class="s" onclick="slMark('n',this)">👎 Nicht gut</button><button class="s" onclick="slMark('d',this)">Kurz davor</button><button class="s" onclick="slMark('f',this)">💧 Flüssigkeit</button><button class="s" style="grid-column:span 2" onclick="slMark('c',this)">Gekommen (Höhepunkt)</button><button class="s" style="grid-column:span 2" onclick="slMark('u',this)">🚽 Harndrang</button><button class="s" style="min-height:56px;font-size:18px" onclick="slMark('up',this)">↑ näher</button><button class="s" style="min-height:56px;font-size:18px" onclick="slMark('dn',this)">↓ raus</button></div></div>
+<button class="s" id="hotbtn" onclick="hot()">Kurz vorm Kommen – 2 min Cool-down</button>
 <button id="pbtn" onclick="togglePause()">Pause</button>
 <button class="s" id="skbtn" onclick="skip()">Überspringen</button>
+<button class="s hidden" id="rausbtn" onclick="nachRaus()">Toy langsam rausfahren</button>
 <button class="s" id="mbtn" onclick="toggleMetro()">Ton</button>
 <button class="s hidden" id="repbtn" onclick="report()">Bericht</button>
 <button class="hidden" id="finbtn" onclick="finaleNow()">Finale</button>
@@ -279,6 +291,10 @@ Level max <select id="ev2"><option>1</option><option>2</option><option>3</option
 Flüssigkeit <select id="ev3"><option>nein</option><option>klar</option><option>milchig</option><option>Sperma</option></select>
 Menge <select id="ev5"><option>keine</option><option>wenig</option><option>mittel</option><option>viel</option></select><br>
 Beschwerden <select id="ev6" onchange="$('ev6w').textContent=this.selectedIndex>=2?'Pause. Bei Blut, Brennen oder anhaltendem Schmerz: Arzt.':''"><option>keine</option><option>Haut gerötet/empfindlich</option><option>Brennen</option><option>Schmerz</option><option>Blut</option></select> <span class="mut" id="ev6w"></span><br>Härte war <select id="ev11"><option value="">–</option><option value="s">zu sanft</option><option value="p">passend</option><option value="h">zu hart</option></select>
+<br>Session gut <select id="evG"><option value="">–</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select> (5 = top)
+Abwechslung <select id="evA"><option value="">–</option><option>zu wenig</option><option>passt</option><option>zu unruhig</option></select><br>Verlauf <select id="evV"><option value="">–</option><option>passt</option><option>Aufbau zu schnell</option><option>Aufbau zu langsam</option><option>Höhepunkt fehlte</option><option>Ende passte nicht</option></select> Gegenüber <select id="evP"><option value="">–</option><option>nein</option><option>etwas</option><option>ja</option></select>
+<div id="kaBox" class="hidden" style="margin:8px 0"><div class="k">Höhepunkte – Art</div><div id="kaList"></div></div>
+<details id="slBox" class="hidden" style="margin:8px 0"><summary>Abschnitte bewerten (freiwillig)</summary><div id="slList"></div></details>
 <input id="ev7" placeholder="Auslöser (Toy, Stellung, Bewegung)" style="width:100%;font-size:16px;padding:6px;margin:6px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)">
 <textarea id="ev8" rows="2" placeholder="Ohne Generator: Toy, Stellung, Dauer, Tempo"></textarea>
 <div class="mut">Nur bei Bericht ohne Session:</div>
@@ -437,11 +453,11 @@ $('mt').innerHTML=TM.map((t,i)=>`<label><input type="checkbox" id="m${i}" ${t.on
 $('ct').innerHTML=TC.map((t,i)=>`<label><input type="checkbox" id="c${i}" ${t.on?'checked':''}>${t.n}</label>`).join('');
 
 const PATS=[['Simple Stroke',1],['Deeper',1],["Stop'n'Go",1],["Half'n'Half",1],['Teasing or Pounding',1],['Insist',1]];
-const PT={Slow:[['Deeper',2],["Stop'n'Go",2],['Simple Stroke',1.5],['Teasing or Pounding',.4]],Standard:[['Simple Stroke',2],["Half'n'Half",2],['Deeper',1.5],['Teasing or Pounding',.4]],Intensiv:[['Teasing or Pounding',2.5],['Simple Stroke',2],["Half'n'Half",1.5],['Insist',1.5]],Peak:[['Teasing or Pounding',3],['Simple Stroke',2],['Insist',1.5]],Burst:[['Simple Stroke',1.5],['Insist',1]],Extrem:[['Simple Stroke',2],['Insist',3]]};
+const PT={Slow:[['Deeper',2],["Stop'n'Go",2],['Simple Stroke',1.5],['Teasing or Pounding',.4]],Standard:[['Simple Stroke',2.5],["Half'n'Half",1],['Deeper',1],['Teasing or Pounding',.9]],Intensiv:[['Teasing or Pounding',2.5],['Simple Stroke',2],["Half'n'Half",.8],['Insist',1]],Peak:[['Teasing or Pounding',3],['Simple Stroke',2],['Insist',1.5]],Burst:[['Simple Stroke',1.5],['Insist',1]],Extrem:[['Simple Stroke',2],['Insist',3]]};
 $('posl').innerHTML=Object.keys(PGRP).map(g=>'<div class="k" style="margin-top:6px"><label><input type="checkbox" id="qg_'+g+'" checked onchange="PCAT.forEach((p,i)=>{if(p[1]===\''+g+'\')$(\'q\'+i).checked=this.checked})"> <b>'+PGRP[g]+'</b></label></div>'+PCAT.map((p,i)=>p[1]===g?'<label style="display:'+(p[3].off?'none':'flex')+';align-items:center;gap:6px;margin-left:18px"><input type="checkbox" id="q'+i+'" checked>'+skSVG(p[0],56)+'<span>'+p[0]+'</span></label>':'').join('')).join('');
 $('pt').innerHTML=PATS.map((t,i)=>`<label><input type="checkbox" id="p${i}" ${t[1]?'checked':''}>${t[0]}</label>`).join('');
 function sensFor(name,tn){
- if(name==='Teasing or Pounding')return(tn==='Intensiv'||tn==='Peak')?'+100':'-100';
+ if(name==='Teasing or Pounding'){if(tn==='Standard')return'+40';if(tn!=='Intensiv'&&tn!=='Peak')return'-100';    const r=RND(),w=tn==='Peak'?[.4,.65,.85]:[.55,.75,.9];return r<w[0]?'+60':r<w[1]?'+70':r<w[2]?'+90':'+100'}
  if(name==="Half'n'Half"){const r=RND();return tn==='Intensiv'?(r<.5?'+50':'0'):(r<.6?'0':'-100')}
  if(name==='Insist'){if(tn==='Burst'||tn==='Extrem')return'0';const r=RND();return r<.55?'+70':r<.9?'+50':'-50'}
  if(name==='Deeper')return(tn==='Slow'&&RND()<.15)?'-100':'0';
@@ -495,7 +511,6 @@ function hubVfor(b){if(b&&b.plV)return b.plV;   /* v7.32: Plan-Bloecke: Hub-Temp
    M5 travel, tight positions, stroke speed limit (stroke x BPM / 30 <= V), keep >= 2 cm inside from 80 BPM, user stroke limits,
    and finally stroke <= depth inside the body. tools/check_generator.py verifies these rules on ~2000 generated sessions. */
 function addRemote(b){
- /* v7.12b: Maschinen-Belastung (21.11.): ueber 120 BPM max. 60 s, ueber 180 BPM max. 30 s am Stueck – fuer JEDEN Block (auch Hammer/Maschinengewehr, Partner „haerter“) */
  if(b.type==='go'&&b.dur>0&&!b.plan&&b.ltK!=='sp'){const bmx=Math.max(b.bpm||0,...((b.ramp||[]).map(r=>r.bpm||0)));const L1=lbMax(120),L2=lbMax(180);if(bmx>120)b.dur=Math.min(b.dur,(bmx>180?Math.min(L1,L2):L1)*(b.lbX||1))}   /* v7.47 (G136): per „Länger“/„Mehr“ bis 3-fach */   /* v7.27b: ueber 180 BPM gilt auch die 120er-Grenze, wenn sie strenger ist */
  const LR=curLim();   /* v7.10n: waehrend der Session immer die Session-Grenzen (Tiefe/Hub max), auch fuer Partner-/Fernbedienungs-Bloecke */
  const base=baseMm();
@@ -512,7 +527,7 @@ function addRemote(b){
  {const tt=b.type==='go'&&!b.prost&&b.toy?TM.find(t=>t.n===b.toy):null;if(tt){const mx=Math.max(1,Math.round((tt.cap*10-base)/2.45));if(tU>mx){tU=mx;hU=Math.min(hU,tU)}}}
  {const bm=b.ramp&&b.ramp.length?Math.max(b.bpm,...b.ramp.map(r=>r.bpm)):b.bpm;
   if(!b.prost&&bm>0){const V=hubVfor(b),cap=Math.max(1,Math.floor(V*3000/bm*10/2.45));hU=Math.min(hU,cap);
-   if(bm>=80&&!b.pv&&base<0){const tc=TM.find(t=>t.n===b.toy),need=Math.ceil((20-base)/2.45)+1;if(tU<need)tU=Math.max(tU,Math.min(need,LR.tu||uMax(),uMax(),tc?Math.floor((tc.cap*10-base)/2.45):uMax()))}   /* Fix 02.12. (R5): enge Stellung/flache Planung – ab 80 BPM mind. 2 cm + Hub im Koerper, soweit Grenzen erlauben */
+   if(bm>=80&&!b.pv&&base<0){const tc=TM.find(t=>t.n===b.toy),need=Math.ceil((20-base)/2.45)+1;if(tU<need)tU=Math.max(tU,Math.min(need,LR.tu||uMax(),uMax(),tc?Math.floor((tc.cap*10-base)/2.45):uMax()))}
    let keep=bm>=80?Math.max(1,Math.floor((tU*2.45+base-20)/2.45)):tU;hU=Math.min(hU,keep);
    /* v7.45 (G132): Mindest-Hub 1 cm in Standard/Intensiv/Peak – sonst wirkungslos (z. B. 2,4 cm drin, 2 cm muessen drin bleiben -> 0,2 cm Hub).
       Erst tiefer (nur bis Tiefe-Grenze/Toy-Tiefe), sonst Tempo unter 80 (dann gilt die 2-cm-Regel nicht). */
@@ -524,7 +539,7 @@ function addRemote(b){
      keep=bm>=80?Math.max(1,Math.floor((tU*2.45+base-20)/2.45)):tU;hU=Math.min(hP,cap,keep);
      if(hU<MH&&bm>=80){const r=RASTER.filter(v=>v<80);const nb=r[r.length-1]||75;b.bpm=Math.min(b.bpm,nb);if(b.ramp){b.ramp=b.ramp.filter(x=>x.bpm<80);if(!b.ramp.length)delete b.ramp}
       const cap2=Math.max(1,Math.floor(V*3000/b.bpm*10/2.45));hU=Math.min(hP,cap2,tU);b.mh=1}}}
-   if((b.dmin||b.ham)&&bm>=45){const mn=Math.min(17,tU,cap,keep);if(hU<mn)hU=mn}}}
+   if((b.dmin||b.ham)&&!b.nagel&&bm>=45){const mn=Math.min(17,tU,cap,keep);if(hU<mn)hU=mn}    }}
  if(b.prost&&b.spot){hU=Math.max(1,Math.min(tU,Math.round(spotHub()*10/2.45)));if(base<0)hU=Math.max(1,Math.min(hU,Math.floor((tU*2.45+base)/2.45)))}
  else if(b.prost){tU=Math.min(25,LR.tu||uMax());hU=20;if(LR.dm){const mx=Math.floor((LR.dm*10-base)/2.45);if(mx<tU){tU=Math.max(1,mx);hU=Math.min(hU,tU)}}}
  const hUraw=hU;
@@ -535,12 +550,14 @@ function addRemote(b){
  hU=Math.max(1,Math.min(hU,tU));
  /* v7.7c: Hub nie groesser als die Tiefe im Koerper (Eintrittspunkt), sonst zieht der Stoss raus */
  if(base<0)hU=Math.max(1,Math.min(hU,Math.floor((tU*2.45+base)/2.45)));
- if(b.pat==='Teasing or Pounding'&&(b.sens==='+100'||b.sens==='+50'))b.sens=(hU<=tU/2||(b.p100&&b.bpm>0&&b.bpm<=80))?'+100':'+50';   /* v7.10k: Ausnahme Finish „Tief rein“: langer Hub mit +100 nur bis 80 BPM */
+ if(b.type==='go'&&b.pat==='Insist'){const s0=snSensNum(b.sens);if(s0){const bm3=b.ramp&&b.ramp.length?Math.max(b.bpm,...b.ramp.map(r=>r.bpm)):b.bpm,hc2=Math.round(hU*2.45)/10,em=bm3>125?3:bm3>110?2.5:1.8;if(hc2*(100-Math.abs(s0))/100<em-.05){const a=Math.max(0,Math.floor(100*(1-em/hc2)+1e-6)),n2=a>0?(s0<0?-a:a):0;b.sens=n2?(n2>0?'+':'')+n2:'0';if(b.sx!==undefined)b.sx=n2;b.sensLog='Insist-Sensation '+(s0>0?'+':'')+s0+'→'+(n2>0?'+':'')+n2+' (Weg '+(Math.round(hc2*Math.max(0,100-Math.abs(n2)))/100)+' cm)'}}}
+ if(b.pat==='Teasing or Pounding'&&b.ps&&+b.ps>50)b.sens=(hU<=tU/2||(b.p100&&b.bpm>0&&b.bpm<=80))?b.ps:'+50';
+ else if(b.pat==='Teasing or Pounding'&&(b.sens==='+100'||b.sens==='+50'))b.sens=(hU<=tU/2||(b.p100&&b.bpm>0&&b.bpm<=80))?'+100':'+50';   /* v7.10k: Ausnahme Finish „Tief rein“: langer Hub mit +100 nur bis 80 BPM */
  b.limT=!!((LR.tu&&tU>=LR.tu)||tU>=uMax());b.limH=!!(LR.hb&&hU>=LR.hb);   /* v7.10n: Anzeige „Grenze“ */
  b.depth=Math.round((tU*2.45+base))/10;
  b.hub=Math.round(hU*2.45)/10;
  b.rt=tU;b.rh=hU;
- if(b.pat==='Deeper'&&b.bpm>0&&b.bpm<30)b.bpm=Math.min(30,curLim().sp||240);   /* v7.12c: Deeper immer mind. 30 BPM (darunter zu wenig Kraft) */
+ if(b.pat==='Deeper'&&b.bpm>0&&b.bpm<30)b.bpm=Math.min(30,curLim().sp||240);if(b.pat==='Deeper'&&b.ramp){const lo=Math.min(30,curLim().sp||240);b.ramp=b.ramp.map(r=>r.bpm>0&&r.bpm<lo?Object.assign({},r,{bpm:lo}):r)}   /* v7.12c: Deeper immer mind. 30 BPM (darunter zu wenig Kraft) */
  b.rs=b.bpm;
  b.tgt={rs:b.rs,rt:b.rt,rh:b.rh};delete b.st;
 }
@@ -599,7 +616,7 @@ function planResolve(P){
    lastC=v;items.push({k:i,typ:'c',wish:P.b[i].toy,val:v.n,ask,why});x.toy=v.n}});
  return{P2,items}}
 function planConflict(P){const m=new Set([P.t]),c=new Set();P.b.forEach(x=>{if(x.t==='w')m.add(x.toy);if(x.t==='r')c.add(x.toy)});return [...c].filter(n=>m.has(n))}
-function planStart(i){const P=planGet()[i];if(!P)return;$('planEd').innerHTML='';const R=planResolve(P),A=R.items.filter(x=>x.ask);
+function planStart(i,go){const P=typeof i==='object'?i:planGet()[i];if(!P)return;$('planEd').innerHTML='';const R=planResolve(P),A=R.items.filter(x=>x.ask);
  const box=$('planChk'),V0=PLAN.HV[P.hv]?P.hv:'n',VK=Object.keys(PLAN.HV).filter(k=>PLAN.HV[k]<=PLAN.HV[V0]);
  box.innerHTML='<div style="border:1px solid var(--bd);border-radius:8px;padding:8px;margin:6px 0"><b>„'+plE(P.n)+'“</b>'+(P.own?' · '+PLAN.dauer(P):'')+'<br>Hub-Tempo dieses Plans: <b>'+PLAN.HVN[V0]+'</b> ('+String(PLAN.HV[V0]).replace('.',',')+' m/s)'+(VK.length>1?' – heute senken auf <select id="planV" style="font-size:16px">'+VK.map(k=>'<option value="'+k+'"'+(k===V0?' selected':'')+'>'+PLAN.HVN[k]+'</option>').join('')+'</select>':'')+'<div class="mut">Senken: gleiche Blöcke, bei hohem Tempo kürzerer Hub.</div>'+(A.length||planConflict(R.P2).length?'<b>Toys</b>':'')+R.items.map((x,j)=>!x.ask&&!planConflict(R.P2).includes(x.val)?'':
    '<div style="border-top:1px solid var(--bd);padding:5px 0">'+(x.k==='t'?'Start-Toy':(x.typ==='c'?'Reiten':'Toywechsel'))+(x.wish?' · Wunsch: <b>'+plE(PLAN.toyTxt(x.wish))+'</b>':'')+' <span class="mut">('+plE(x.why||'Maschine und Reiten nicht dasselbe Toy')+')</span><br>'+
@@ -607,13 +624,22 @@ function planStart(i){const P=planGet()[i];if(!P)return;$('planEd').innerHTML=''
   '<div class="warn" id="planWarn"></div><button class="s" id="planGoB">Los</button> <button class="s sec" onclick="$(\'planChk\').innerHTML=\'\'">Abbrechen</button></div>';
  const apply=()=>{box.querySelectorAll('select[data-j]').forEach(e=>{const x=R.items[+e.dataset.j];x.val=e.value;if(x.k==='t')R.P2.t=e.value;else R.P2.b[x.k].toy=e.value});const c=planConflict(R.P2);$('planWarn').textContent=c.length?'Ein Toy nie an der Maschine und beim Reiten in derselben Session: '+c.join(', '):'';return !c.length};
  box.querySelectorAll('select[data-j]').forEach(e=>e.onchange=apply);apply();
- $('planGoB').onclick=()=>{if(!apply())return;const e=$('planV');R.P2.hv0=V0;if(e)R.P2.hv=e.value;box.innerHTML='';planGo(R.P2,!P.own)}}
+ $('planGoB').onclick=()=>{if(!apply())return;const e=$('planV');R.P2.hv0=V0;if(e)R.P2.hv=e.value;box.innerHTML='';(go||planGo)(R.P2,!P.own)}}
+const plTier=v=>v<=42?'Slow':v<=70?'Standard':v<=97?'Intensiv':v<=115?'Peak':v<=150?'Burst':'Extrem';
+function plMk(x,i,cur,pos,P,N){
+  const g=PG(pos),pc=g&&g[3].fix?95:g&&g[3].wack?110:999;
+  const capB=Math.min(curLim().sp||240,cur.maxb||240,240,pc);   /* v7.31: im Plan kein 110er-Deckel ohne Burst/Extrem (bewusst geplant) */
+  let bpm=x.bpm;if(bpm>capB){N.push('Block '+(i+1)+': '+bpm+' → '+capB+' BPM');bpm=capB}
+  let d=x.d;if(d<2){N.push('Block '+(i+1)+': Tiefe '+d+' → 2 cm');d=2}if(d>cur.cap){N.push('Block '+(i+1)+': Tiefe '+d+' → '+cur.cap+' cm (Toy)');d=cur.cap}
+  const mk=(dur,bp,dd,lab)=>{const b={type:'go',tier:plTier(bp),label:lab,pat:x.t==='f'?'Simple Stroke':x.pat,sens:(x.t==='m'&&x.sx&&x.pat!=='Simple Stroke')?(x.sx>0?'+':'')+x.sx:'0',bpm:bp,depth:dd,hub:Math.min(x.h,dd),pos,toy:cur.n,dur,mantra:'',hands:false,note:'',plTx:x.tx||'',plan:1};
+   if(x.t==='f'){b.sf=(x.form==='raus'&&cur.nr)?'basis':((window.SF&&SF.byId(x.form))?x.form:'basis');b.sfHa=x.ha}b.plV=PLAN.HV[P.hv]||PLAN.HV.n;return b};
+  return{bpm,d,mk}}
+function plFin(b,N){addRemote(b);if(b.pat==='Teasing or Pounding'&&+b.sens>50&&b.rh>b.rt/2){N.push((b.label||'')+': Pounding '+b.sens+' → +50 (Hub über halber Tiefe)');b.sens='+50'}}
 function planGo(P,sur){PLANRUN={p:P,sur:!!sur};try{start(false)}finally{PLANRUN=null}}
 function buildPlan(P){
  minTier=0;CT=null;CP=null;HF=(HART[hEff]||HART[3]).f;
  const B=[],N=[];let mode='',cur=TM.find(t=>t.n===P.t)||planTicked()[0],warm=0,pos=null,lastC=null,lastM=null;
  const push=b=>{B.push(b);return b};
- const tierOf=v=>v<=42?'Slow':v<=70?'Standard':v<=97?'Intensiv':v<=115?'Peak':v<=150?'Burst':'Extrem';
  /* v7.31 Schleifen: n Durchgaenge werden ausgerollt; endlose Schleife = ein Durchgang + Kopie zur Laufzeit (plLe) */
  const F=[];let LOOP=null;
  for(let i=0;i<P.b.length;i++){const x=P.b[i];
@@ -649,17 +675,12 @@ function buildPlan(P){
   if(mode==='r')push({type:'gate',dur:0,note:'ZURÜCK AN DIE MASCHINE: '+cur.n+'. Gleitmittel. Weiter, wenn bereit.'});
   mode='m';
   if(x.pos)pos=x.pos;else if(!pos){const pp=posPool(),nt=pp.filter(q=>{const g=PG(q[0]);return !(g&&(g[3].fix||g[3].wack))&&!/(Knie|Beine) (zusammen|geschlossen)/.test(q[0])});pos=nt.length?pick(nt)[0]:pp.length?pick(pp)[0]:PCAT[0][0]}   /* ohne Wunsch: neutrale Stellung, damit die Editor-Pruefung stimmt */
-  const g=PG(pos),pc=g&&g[3].fix?95:g&&g[3].wack?110:999;
-  const capB=Math.min(curLim().sp||240,cur.maxb||240,240,pc);   /* v7.31: im Plan kein 110er-Deckel ohne Burst/Extrem (bewusst geplant) */
-  let bpm=x.bpm;if(bpm>capB){N.push('Block '+(i+1)+': '+bpm+' → '+capB+' BPM');bpm=capB}
-  let d=x.d;if(d<2){N.push('Block '+(i+1)+': Tiefe '+d+' → 2 cm');d=2}if(d>cur.cap){N.push('Block '+(i+1)+': Tiefe '+d+' → '+cur.cap+' cm (Toy)');d=cur.cap}
-  const mk=(dur,bp,dd,lab)=>{const b={type:'go',tier:tierOf(bp),label:lab,pat:x.t==='f'?'Simple Stroke':x.pat,sens:(x.t==='m'&&x.sx&&x.pat!=='Simple Stroke')?(x.sx>0?'+':'')+x.sx:'0',bpm:bp,depth:dd,hub:Math.min(x.h,dd),pos,toy:cur.n,dur,mantra:'',hands:false,note:'',plTx:x.tx||'',plan:1};
-   if(x.t==='f'){b.sf=(x.form==='raus'&&cur.nr)?'basis':((window.SF&&SF.byId(x.form))?x.form:'basis');b.sfHa=x.ha}b.plV=PLAN.HV[P.hv]||PLAN.HV.n;return b};
+  const {bpm,d,mk}=plMk(x,i,cur,pos,P,N);
   let s=x.s;
   if(warm>0){const w=Math.min(warm,s);warm-=w;s-=w;lastM=push(mk(w,Math.min(bpm,40),Math.min(d,Math.max(2,Math.round(cur.cap*.6))),'Block '+(i+1)+RS+' · eingewöhnen'));if(s<=0)return}
   const b=lastM=push(mk(s,bpm,d,'Block '+(i+1)+RS+(x.t==='f'?' · Form':'')));
   if(endl)b.plEnd=1});
- B.forEach(b=>{if(b.type==='go'){addRemote(b);if(b.pat==='Teasing or Pounding'&&+b.sens>50&&b.rh>b.rt/2){N.push((b.label||'')+': Pounding '+b.sens+' → +50 (Hub über halber Tiefe)');b.sens='+50'}}});   /* v7.34: wie v7.10k */
+ B.forEach(b=>{if(b.type==='go')plFin(b,N)});   /* v7.34: wie v7.10k */
  PLLOOP=(LOOP&&LOOP.e!==undefined)?JSON.stringify(LOOP.W.concat(B.slice(LOOP.s,LOOP.e+1))):'';
  total=Math.max(60,B.reduce((a,b)=>a+(b.dur||0),0));
  CGSAID.clear();
@@ -671,13 +692,15 @@ function natOn(){return !!$('abl')&&$('abl').value==='n'&&!ruth}
 function natL(prog){const g=(c,w)=>Math.exp(-((prog-c)**2)/(2*w*w));return Math.max(0,Math.min(3.8,.5+3.0*Math.pow(prog,1.15)-1.3*g(.42,.045)-1.1*g(.7,.04)))}
 function wpick(prog,hard,fin){
  if(fin)prog=Math.max(prog,.97);
- let ws,fbk;
+ let ws,fbk;const HO=({1:-.9,2:-.25,3:0,4:1.0,5:1.6})[hEff]||0;
  if(ruth){const L=1+prog*3.2;ws=TIERS.map((t,i)=>i<minTier?0:Math.exp(-((i-L)**2)/.9)*xw(t));fbk=Math.min(3,Math.max(minTier,1))}
- else if(isD()&&natOn()&&!fin){const L=Math.max(1.6,Math.min(3.8,natL(prog)+.9));ws=TIERS.map((t,i)=>Math.exp(-((i-L)**2)/.3)*xw(t));if(hard){ws[0]=0;ws[1]=0}fbk=2}
+ else if($('arc').value==='z'&&!fin){ws=TIERS.map((t,i)=>t.w*xw(t)*Math.exp(HO*.8*(i-2)));fbk=1}
+ else if(isD()&&natOn()&&!fin){const L=Math.max(1.2,Math.min(4.4,natL(prog)+.9+HO*.7));ws=TIERS.map((t,i)=>Math.exp(-((i-L)**2)/.3)*xw(t));if(hard){ws[0]=0;ws[1]=0}fbk=2}
  else if(isD()){ws=[.3*(1-prog),2,1.5+2*prog,.6+1.2*prog,$('bur').checked&&!wv()?.3+.8*prog:0,$('ext').checked&&!wv()?.15+.4*prog:0];if(hard||fin){ws[0]=0;ws[1]=0}fbk=2}
- else if(natOn()&&!fin){const L=natL(prog);ws=TIERS.map((t,i)=>Math.exp(-((i-L)**2)/.3)*xw(t));fbk=0}
- else{const curve=fin||($('arc').value==='k'&&RND()>.25);const L=prog>.85?3.8:.4+prog*3.3;ws=TIERS.map((t,i)=>(curve?Math.exp(-((i-L)**2)/1.1):t.w)*xw(t));fbk=0}
+ else if(natOn()&&!fin){const L=Math.max(0,Math.min(4.6,natL(prog)+HO));ws=TIERS.map((t,i)=>Math.exp(-((i-L)**2)/.3)*xw(t));fbk=0}
+ else{const curve=fin||($('arc').value==='k'&&RND()>.25);const L=Math.max(0,Math.min(4.6,(prog>.85?3.8:.4+prog*3.3)+HO));ws=TIERS.map((t,i)=>(curve?Math.exp(-((i-L)**2)/1.1):t.w)*xw(t));fbk=0}
  ws=ws.map((w,i)=>w*Math.pow(HF,[-1.5,-.5,.5,1.5,1.5,1.5][i]));
+ if(!ruth){const cI=hCapI();ws=ws.map((w,i)=>i>cI?0:w);if(hEff===2)ws[3]*=.4;if(hEff===4)ws[3]*=1.4;if(hEff===5){ws[1]*=.5;ws[4]*=1.6}}
  const S=ws.reduce((a,b)=>a+b,0);if(!(S>0))return TIERS[fbk];
  let r=RND()*S;
  for(let i=0;i<TIERS.length;i++){r-=ws[i];if(r<=0&&ws[i]>0)return TIERS[i]}
@@ -696,29 +719,44 @@ function wposes(n){
 function mkM(tier,toy,pos,vOK){
  const mp=pos.startsWith('Mating');
  const D=isD();
- const dLo=ruth?Math.max(6,toy.cap-6):(D?Math.max(8,toy.cap-5):4);
+ const dLo=ruth?Math.max(6,toy.cap-6):(D?Math.max(8,toy.cap-5):(tier.n==='Standard'?Math.min(6,toy.cap):4));
  /* SAFETY (01.12., G107): nie tiefer als das Toy – auch bei Mating (4/8..12) und Untergrenze dLo (6/8 cm) mit kurzen Toys */const depth=Math.min(toy.cap,mp?ri(Math.min(toy.cap,ruth||D?8:4),Math.min(12,toy.cap)):(RND()<Math.min(.92,(D?.65:.35)*fp('pdep'))?toy.cap:ri(Math.min(dLo,toy.cap),Math.max(Math.min(dLo,toy.cap),Math.round(toy.cap*.75)))));
  const hm=1,hubCap=Math.max(2,Math.min(depth,Math.floor(depth*hm))),loB=ruth?Math.ceil(depth/2):(D?Math.ceil(depth*.6):2);
  const hub0=mp?Math.min(hubCap,ri(2,Math.min(depth,4))):(tier.short?ri(Math.min(hubCap,Math.max(2,Math.ceil(hubCap*.6))),hubCap):ri(Math.min(loB,hubCap),hubCap));
  let dur=D?ri(180,360):ri(120,300);if(tier.max)dur=Math.min(dur,tier.max<60?ri(15,tier.max):ri(60,tier.max));if((D||tier.short)&&tier.dr)dur=ri(tier.dr[0],tier.dr[1]);
  {const hc=Math.min(1.4,Math.max(.7,HF));if(tier.n==='Intensiv'||tier.n==='Peak')dur=Math.round(dur*hc);else if(tier.n==='Slow'||tier.n==='Standard')dur=Math.round(dur/hc)}
- const pt=pickPat(tier.n);const bpm=pickR(tier.a,tier.b);let hub=hub0;if(pt[0]==='Teasing or Pounding'&&pt[1]==='+100'&&hub>depth*.5)pt[1]='+50';
- return{type:'go',tier:tier.n,dmin:D?1:0,pat:pt[0],sens:pt[1],bpm:bpm,depth,hub,pos,toy:toy.n,dur,mantra:pick(mpool(D)),hands:RND()<.5};
+ let pt=pickPat(tier.n);let bpm=pickR(tier.a,tier.b);let hub=hub0;
+ if(!mp&&['Standard','Intensiv','Peak','Burst'].includes(tier.n))hub=Math.max(hub,Math.min(4,depth));
+ if(tier.n==='Standard'&&pt[0]==='Teasing or Pounding'&&pt[1]==='+40'){const b2=pickR(55,tier.b);if(b2>=55)bpm=Math.max(bpm,b2)}
+ pt=deepFix(pt,bpm,tier.n);
+ if((tier.n==='Burst'||tier.n==='Extrem')&&!mp&&bpm>0)hub=Math.min(hubCap,Math.max(hub,Math.round(Math.min(.36,.8*(HUBV[$('hubv').value]||.45))*3000/bpm*10)/10));        const ps=pt[0]==='Teasing or Pounding'&&+pt[1]>50?pt[1]:'';if(ps&&hub>depth*.5)pt[1]='+50';
+ return{type:'go',tier:tier.n,dmin:D?1:0,pat:pt[0],sens:pt[1],ps,bpm:bpm,depth,hub,pos,toy:toy.n,dur,mantra:pick(mpool(D)),hands:RND()<.5};
 }
+function deepFix(pt,bpm,tn){
+ if(pt[0]!=='Deeper'||!(bpm>70))return pt;
+ const on=n=>{const i=PATS.findIndex(x=>x[0]===n);return i>=0&&$('p'+i).checked};
+ const n=['Teasing or Pounding','Insist','Simple Stroke'].find(on)||'Simple Stroke';
+ return[n,n==='Simple Stroke'?'0':sensFor(n,tn)]}
 function mkT(toy,pos){
  const pt=$('p0').checked?['Simple Stroke','0']:($('p1').checked?['Deeper','0']:pickPat('Standard'));
  return{type:'go',tier:'Tiefenstoß',label:'Tief',deepx:1,pat:pt[0],sens:pt[1],bpm:pickR(15,22),depth:toy.cap,hub:toy.cap,pos:pos,toy:toy.n,dur:ri(8,12),mantra:pick(mpool(false)),hands:RND()<.5,note:'Zwei, drei volle, langsame Stöße. Danach normal weiter.'};
 }
+function hubFor160(pos){let V=.45;try{V=hubVfor({bpm:180,pos:pos||'',dur:30})}catch(e){}const hc=cmNum('hc140c');return Math.min(V*3000/180,hc===null?99:hc,cmNum('ghbc')||99)}
 function mkH(toy,pos,B2){
- const mp=pos.startsWith('Mating'),cap=mp?Math.min(12,toy.cap):toy.cap;
- const depth=RND()<.6?cap:ri(Math.round(cap*.75),cap);
- const hub=Math.min(depth,(B2?ri(40,60):ri(40,100))/10);
- const bpm=B2?pickR(200,240):pickR(90,$('bur').checked?140:110);
+ if(B2&&hCapI()<5)B2=false;   /* Härte 1/2: nie Maschinengewehr, schneller Hammer oder Nageln, auch nicht beim Partner-Abend */
+ const mp=pos.startsWith('Mating'),cap=mp?Math.min(12,toy.cap):toy.cap,B3=B2===3,B4=B2===4;if(B3||B4)B2=false;
+ const hamP=!B2&&!B3&&!B4&&RND()>=.6;
+ const bpm=B4?pickR(160,240):B3?pickR(160,180):B2?pickR(200,240):pickR(90,$('bur').checked&&hCapI()>=5?140:110);
+ let hub=B4?ri(30,40)/10:B3?ri(65,75)/10:B2?Math.max(4,Math.min(6,Math.round(ri(36,45)*30/Math.max(bpm,1)*10)/10)):(hamP?ri(50,65):ri(70,100))/10;
+ const sp=spotCm();let depth;
+ if(B4)depth=cap;else if(B2||B3||sp===null||RND()<.5)depth=RND()<.6?cap:ri(Math.round(cap*.75),cap);
+ else depth=Math.min(cap,Math.max(Math.ceil(sp),Math.round(sp+hub*ri(40,80)/100)));
+ hub=Math.min(depth,hub);
  const on=n=>{const i=PATS.findIndex(x=>x[0]===n);return i>=0&&$('p'+i).checked};
- let pt;if(B2)pt=RND()<.6?['Simple Stroke','0']:['Insist','0'];else{const r=RND();pt=r<.5?['Simple Stroke','0']:r<.8?['Teasing or Pounding','+100']:['Insist',RND()<.5?'+70':'+50']}
+ let pt;if(B4)pt=['Simple Stroke','0'];else if(B2)pt=RND()<.6?['Simple Stroke','0']:['Insist','0'];else pt=hamP?['Teasing or Pounding',sensFor('Teasing or Pounding','Peak')]:['Simple Stroke','0'];
  if(!on(pt[0]))pt=['Simple Stroke','0'];
- if(pt[0]==='Teasing or Pounding'&&hub>depth*.5)pt[1]='+50';
- return{type:'go',tier:'Hammer',label:B2?'Maschinengewehr':'Hammer',ham:B2?2:1,pat:pt[0],sens:pt[1],bpm:bpm,depth:depth,hub:hub,pos:pos,toy:toy.n,dur:B2?ri(20,60):ri(60,180),mantra:pick(mpool(true)),hands:RND()<.5,note:B2?'Maschinengewehr: kurz, schnell, tief. Nur empfangen.':'Hammer: durchziehen, gleichmäßig hart. Nicht gegenhalten.'};
+ const ps=pt[0]==='Teasing or Pounding'&&+pt[1]>50?pt[1]:'';if(ps&&hub>depth*.5)pt[1]='+50';
+ return{type:'go',tier:'Hammer',nagel:B4?1:0,label:B4?'Nageln':B3?'Schneller Hammer':B2?'Maschinengewehr':'Hammer',ham:B4?4:B3?3:B2?2:1,pat:pt[0],sens:pt[1],ps,bpm:bpm,depth:depth,hub:hub,pos:pos,toy:toy.n,dur:B4?ri(20,40):B3?ri(20,45):B2?ri(20,60):ri(60,180),mantra:pick(mpool(true)),hands:RND()<.5,note:B4?'Nageln: schnell, kurz, ganz tief. Nur empfangen.':B3?'Schneller Hammer: schnell, tief, feste Stöße. Nur empfangen.':B2?'Maschinengewehr: kurz, schnell, tief. Nur empfangen.':'Hammer: durchziehen, gleichmäßig hart. Nicht gegenhalten.'};
 }
 function mkP(toy,pos){
  const base=baseMm();
@@ -734,8 +772,6 @@ function sitsOn(){const a=SITS.filter(x=>{const e=document.getElementById('cs_'+
 function cgPos(s){return {kniend:'Cowgirl kniend, Knie breit, Füße auseinander (Harness, Kissen)',vorgebeugt:'Cowgirl kniend vorgebeugt, Hände vorn abgestützt (Harness, Kissen)',zurück:'Cowgirl zurückgelehnt, Hände hinten abgestützt (Harness, Kissen)',Hocke:'Cowgirl in der Hocke, Füße flach am Boden (Harness)',sitzend:'Cowgirl sitzend auf Stuhl oder Hocker, Füße am Boden',umgedreht:'Cowgirl umgedreht, kniend, Blick in die andere Richtung (Harness, Kissen)'}[s]||'Cowgirl kniend, Knie breit (Harness, Kissen)'}
 function cgName(s){return SITL[s]||s}
 function nextSit(s){const a=sitsOn().filter(x=>x!==s);return a.length?pick(a):s}
-/* v7.19 (29.11.): Cowgirl in Stufen statt cm – beim Reiten misst niemand. Tiefe relativ zur Toy-Laenge, Bewegung statt Hub.
-   Horizontal (Toy bleibt tief): Grinden, Humpen, Kippen, Kreisen – erst ab halber Tiefe. Erklaerung: Hilfe „Cowgirl“, Ansage beim ersten Mal (Haken). */
 function cgLen(n){const t=TC.find(x=>x.n===n);return t&&t.cap>0?t.cap:18}
 function cgFr(b){return Math.max(0,Math.min(1,(b.depth||0)/cgLen(b.toy)))}
 function cgDepth(b,sp){const f=cgFr(b);return f<=.15?(sp?'nur der Kopf rein':'nur Kopf'):f<=.37?(sp?'ein Viertel rein':'¼ rein'):f<=.62?(sp?'halb rein':'½ rein'):f<=.87?(sp?'drei Viertel rein':'¾ rein'):'so tief es geht'}   // v7.22a: Tiefe von der Spitze aus („rein“)
@@ -758,14 +794,16 @@ const KUN_N={schnell:'Der Schnelle',geniesser:'Der Genießer',grob:'Der Stürmis
 const KUN_D={schnell:[180,300],geniesser:[480,720],grob:[300,480],unsicher:[180,360],stamm:[480,600],ausdauer:[720,900],bestueckt:[360,600],kontrolleur:[480,720],tief:[360,540],rammler:[360,480],prostata:[360,480],entspannt:[300,600],betrunken:[240,480],romantiker:[360,600],vip:[900,1200],doppel:[480,840],jga:[480,840]};
 const KUN_FD={grob:'tief',rammler:'tief',tief:'tiefdrin',schnell:'schnell',unsicher:'schnell',betrunken:'schnell',geniesser:'langsam',romantiker:'langsam',stamm:'langsam',prostata:'langsam',bestueckt:'hart',vip:'hart',ausdauer:'hart',kontrolleur:'hart',entspannt:'ride',doppel:'auto',jga:'schnell'};
 const KUN_FK={auto:'je nach Partner (Doppelpack)',ride:'Reiten bis zum Ende',tief:'Tief und fest (Pounding)',tiefdrin:'Tief rein und drin bleiben',schnell:'Schnell und kurz',langsam:'Langsam und tief',hart:'Hart bis zum Ende',zucken:'Zucken, dann still',abbruch:'Er darf nicht kommen'};
+let KPH_INFO='';
 function build(){
+ KPH_INFO='';
  {const L1=lbMax(120),L2=lbMax(180);TIERS[4].max=L1;TIERS[4].dr=[30,Math.max(30,L1)];TIERS[5].max=L2;TIERS[5].dr=[15,Math.max(15,L2)]}   // v7.25: Burst/Extrem-Laenge folgt den Belastungs-Grenzen
  if($('arc').value==='r')return buildRide();   // v7.22: Nur Cowgirl
  if($('arc').value==='g')return buildLimit();   // v7.44: Grenzen testen
  minTier=0;CT=null;CP=null;let lastB=0,hardT=0,denCnt=0;HF=(HART[hEff]||HART[3]).f;
  const quick=$('dur').value==='q',endl=$('endl').checked,rot=false;   // G17: Rotation entfernt
  let W=ruth?120:240;const E=quick?120:(ruth?120:180);
- total=endl?10800:quick?ri(660,900):+$('dur').value*60;
+ total=endl?10800:quick?ri(660,900):+$('dur').value*60+ri(15,60);
  let noPause=false;
  if(ruth){const j=RND();if(j<.5)total+=ri(180,300);else if(j<.75)noPause=true}
  let ps=(curLim().pos&&curLim().pos.length)?curLim().pos.map(f=>($('dog').checked&&DOGBASE.includes(f))?f+(RND()<.5?', Knie breit':', Knie zusammen'):f):null;
@@ -795,12 +833,19 @@ function build(){
  const PI=x=>{const n=ps.length;return endl?Math.floor(Math.max(0,x-W)/900)%n:Math.min(n-1,Math.floor(x/mid*n))}   /* v7.27a: Anzahl der wirklich gezogenen Stellungen (nur eine erlaubt -> ps hat 1, vorher Absturz in der 2. Haelfte) */;
  const HC=()=>endl?sum*curLim().hm/100+300:total*(curLim().hm/100);
  const wb=pick([15,23].filter(v=>!curLim().sp||v<=curLim().sp).concat([15]).slice(0,2).filter((v,i,a)=>a.indexOf(v)===i));
- const mkW=(n,m,dur,d,h,pat)=>({type:'go',tier:'Aufwärmen',label:'Aufwärmen '+n+'/'+m,pat:pat,sens:'0',bpm:wb,depth:d,hub:h,pos:ps[0],toy:t1.n,dur:dur,mantra:'Atmen, loslassen, öffnen.',hands:true});
- const WU=ruth?[mkW(1,2,60,4,2,'Simple Stroke'),mkW(2,2,60,4,2,'Deeper')]:[mkW(1,3,90,4,2,'Simple Stroke'),mkW(2,3,90,6,3,'Simple Stroke'),mkW(3,3,60,6,3,'Deeper')];
+ const mkW=(n,m,dur,d,h,pat,bp,lx)=>({type:'go',tier:'Aufwärmen',label:'Aufwärmen '+n+'/'+m+(lx||''),pat:pat,sens:'0',bpm:bp||wb,depth:d,hub:h,pos:ps[0],toy:t1.n,dur:dur,mantra:'Atmen, loslassen, öffnen.',hands:true});
+ const wP=(a,b)=>{const v=pickR(a,b);return v>=a?v:wb};
+ const wCap=Math.max(4,Math.min(t1.cap,ps[0].startsWith('Mating')?12:99)),wB3=wP(35,40);
+ const WU=ruth?[mkW(1,2,60,4,2,'Simple Stroke'),mkW(2,2,60,4,2,'Deeper')]:[mkW(1,3,90,4,2,'Simple Stroke',wP(20,25)),mkW(2,3,90,6,3,'Simple Stroke',wP(30,35)),
+  ...(wCap<=6?[1]:[1,2,3]).map((k,i,A)=>{const d=wCap<=6?wCap:Math.round((6+(wCap-6)*k/3)*10)/10,last=i===A.length-1;return mkW(3,3,last?80:25,d,Math.max(2,Math.round(d*.8*10)/10),'Simple Stroke',wB3,' · Tiefe '+Math.round(d/wCap*100)+' %')})];
  {const wf=quick?.5:({k:.5,n:1,l:1.75}[$('wu').value]||1);if(wf!==1)WU.forEach(w=>{w.dur=Math.max(20,Math.round(w.dur*wf/5)*5)});W=WU.reduce((a,b)=>a+b.dur,0);sum=W}
  const B=[...WU];
+ if(hEff>=4&&!ruth&&!quick){const eb=mkM(TIERS[1],t1,ps[0],false),v=pickR(70,70);eb.bpm=v>=70?v:eb.bpm;eb.dur=30;eb.label='Einstieg';eb.pat='Simple Stroke';eb.sens='0';eb.ps='';delete eb.ramp;eb.noRamp=1;B.push(eb);W+=30;sum=W}
  let XN=null,XL={},XLast='',cur=t1,fT=null,fD=0,fH=false,lastTI=-1,prosCnt=0,lastPros=false,kCnt=0,dCnt=0,lastDR=1,fin0=(!endl&&$('fin').checked&&!ruth&&mid-W>=(quick?300:900))?(quick?ri(120,180):ri(180,300)):0,rCnt=0,hCnt=0,forceFull=false,tqi=0,nextSw=tq.length>1?(endl?W+ri(rot?900:1200,rot?1200:1500):(rot?W+Math.floor((mid-fin0-W)/tq.length):total/2)):Infinity;
  const kund=$('arc').value==='c';let kServed=[];
+ const gwOn=!$('gwOn')||$('gwOn').checked;let gwOff=0,gwMax=0,aP=0,fX=0;const eW4=RND()<.5;const gwSpan=endl?2700:Math.max(600,Math.min(2700,Math.round((mid-W)*.7)));const gwFrac=x=>Math.max(0,Math.min(.6,(x-W-gwOff)/gwSpan*.6));   /* volle Wirkung nach ca. 70 % des Hauptteils (10–45 min) */
+ const kMode=(isD()||hEff>=4)?'hart':hEff<=2?'sanft':'mittel',kRuhe=kMode==='hart'||RND()<.35;
+ const kTf=($('kTief')&&$('kTief').value)||'g';let kN=0;const kOK=lo=>pickR(lo,240)>=lo;   /* Grenzen/Stellung lassen das Tempo zu */
  if(kund){
   fin0=0;
   const KN=KUN_N;
@@ -834,11 +879,11 @@ function build(){
     const b=mkM(t,cur,kPos0,vibeOn);b.dur=Math.max(10,Math.round(dur));b.label=kLab;b.kIdx=kn;
     if(o.full)b.depth=kPos0.startsWith('Mating')?Math.min(cur.cap,12):cur.cap;
     if(o.long){b.hub=b.depth;b.dmin=1}
-    if(o.pound&&onP('Teasing or Pounding')){b.pat='Teasing or Pounding';b.sens='+100';b.hub=Math.min(b.hub,Math.max(2,Math.floor(b.depth*.45)))}
-    if(o.pat&&onP(o.pat[0])){b.pat=o.pat[0];b.sens=o.pat[1]}
+    if(o.pound&&onP('Teasing or Pounding')){b.pat='Teasing or Pounding';b.sens='+100';b.ps='';b.hub=Math.min(b.hub,Math.max(2,Math.floor(b.depth*.45)))}
+    if(o.pat&&onP(o.pat[0])){b.pat=o.pat[0];b.sens=o.pat[1];b.ps=''}
     if(o.mantra)b.mantra=o.mantra;if(o.note)b.note=o.note;
     if(TIERS.indexOf(t)>=3)hardT+=b.dur;B.push(b);sum+=b.dur;return b};
-  const segH=(B2,dur)=>{CT=cur;CP=PG(kPos0);if(B2&&CP&&CP[3].wack)B2=false;if(!hamOn||noHam(cur)||(CP&&CP[3].fix)||(B2&&(noMG(cur)||!extOn||(curLim().sp&&curLim().sp<200)))||(!B2&&curLim().sp&&curLim().sp<90)||hardT+dur>capK())return seg(B2&&burOn?'Burst':'Peak',Math.min(dur,B2?60:150));const b=mkH(cur,kPos0,B2);b.dur=Math.max(15,Math.round(dur));b.label=kLab;b.kIdx=kn;B.push(b);sum+=b.dur;hardT+=b.dur;return b};
+  const segH=(B2,dur)=>{CT=cur;CP=PG(kPos0);if(B2&&CP&&CP[3].wack)B2=false;if(!hamOn||hEff<=1||noHam(cur)||(CP&&CP[3].fix)||(B2&&(noMG(cur)||!extOn||(curLim().sp&&curLim().sp<200)))||(!B2&&curLim().sp&&curLim().sp<90)||hardT+dur>capK())return seg(B2&&burOn?'Burst':'Peak',Math.min(dur,B2?60:150));const b=mkH(cur,kPos0,B2);b.dur=Math.max(15,Math.round(dur));b.label=kLab;b.kIdx=kn;B.push(b);sum+=b.dur;hardT+=b.dur;return b};
   const pz=(d,note,x)=>{const dd=Math.max(3,Math.round(d));B.push(Object.assign({type:'pause',dur:dd,note:note},x||{}));sum+=dd};
   const rseg=(kind,dur,sit)=>{const d=rideT;let bpm,depth,hub,note;
     if(kind==='tief'){bpm=ri(15,30);depth=d.cap;hub=Math.max(3,Math.round(d.cap*ri(60,100)/100));note='Langsam und tief: ganz runter, weit hoch.'}
@@ -852,7 +897,6 @@ function build(){
     if(kind==='ride'){rseg(RND()<.5?'max':'60',ri(20,30),rSit);pz(ri(5,8),'ER KOMMT. Ganz runtersetzen, Toy ganz drin, still halten.',{kc:1});
      const hb={type:'cow',tier:'Halten',label:kLab+' · kommt',pat:'',sens:'',bpm:0,depth:rideT.cap,hub:0,pos:cgPos(rSit),toy:rideT.n,dur:ri(15,25),mantra:'Er hat dich gefüllt. Sitzen bleiben, spüren.',hands:true,note:'Ganz drin sitzen bleiben, nicht bewegen.',hold:1,kEnd:1,kIdx:kn};B.push(hb);sum+=hb.dur;
      B.push({type:'gate',dur:0,note:'ZURÜCK ZUR MASCHINE: '+cur.n+'. Cowgirl-Toy ablegen.'});return}
-    /* R2 (25.11.): Finish-Arten */
     if(kind==='tief')seg(RND()<.6?'Peak':'Intensiv',ri(25,40),{full:1,pound:1});
     else if(kind==='tiefdrin'){/* v7.10i: erst Pounding, dann ~10 s tiefe lange Stöße (Hub 80 % der Tiefe, Pounding +100 als Ausnahme, 65–80 BPM), dann tief drin kommen */
      seg(RND()<.6?'Peak':'Intensiv',ri(20,30),{full:1,pound:1});
@@ -952,7 +996,7 @@ function build(){
    else{
     if(kn>0&&$('kdj').checked&&RND()<.05&&(!timeMode||remain>1500)){events=Array(ri(2,3)).fill('schnell');jungLeft=events.length+1;tp='schnell'}
     else{
-     const avail=Object.keys(KW).filter(k=>{if(k==='grob'&&!(burOn||extOn))return false;if(k==='prostata'&&$('pros').value==='a')return false;if(k==='kontrolleur'&&$('kante').value==='a')return false;if(k==='entspannt'&&(cgNo||!cpR.length))return false;if(timeMode&&remain<KD[k][0]*kfac(k)+60)return false;return true});
+     const avail=Object.keys(KW).filter(k=>{if(k==='grob'&&!(burOn||extOn))return false;if(hEff<=1&&(k==='grob'||k==='rammler'))return false;    if(k==='prostata'&&$('pros').value==='a')return false;if(k==='kontrolleur'&&$('kante').value==='a')return false;if(k==='entspannt'&&(cgNo||!cpR.length))return false;if(timeMode&&remain<KD[k][0]*kfac(k)+60)return false;return true});
      if(!avail.length)break;
      const w=avail.map(k=>KW[k]*(HARDK.includes(k)?HF*(prog>.6?1.3:1):SOFTK.includes(k)?1/HF:1));
      let r=RND()*w.reduce((a,b)=>a+b,0),i=0;for(;i<avail.length;i++){r-=w[i];if(r<=0)break}tp=avail[Math.min(i,avail.length-1)];
@@ -1002,11 +1046,11 @@ function build(){
   }
   if(sum>=nextSw&&!(fin0>0&&sum>=mid-fin0)){
    tqi=(tqi+1)%tq.length;cur=tq[tqi];
-   B.push({type:'gate',dur:0,note:'Toy-Wechsel → '+cur.n+'. Gleitmittel nachlegen.'});
+   B.push({type:'gate',dur:0,note:'Toy-Wechsel → '+cur.n+'. Gleitmittel nachlegen.'});gwOff+=300;
    nextSw=endl?sum+ri(rot?900:1200,rot?1200:1500):(rot&&tqi<tq.length-1?W+Math.floor((mid-fin0-W)*(tqi+1)/tq.length):Infinity);
    continue}
   const pos=ps[pi];CP=PG(pos);
-  if(pos!==lastPos){{const g0=PG(lastPos),g1=PG(pos);lastPos=pos;B.push({type:'gate',dur:0,note:(g0&&g1&&g0[1]!==g1[1]?'UMBAU: Maschine umstellen → ':'Stellungswechsel → ')+pos})}continue}
+  if(pos!==lastPos){{const g0=PG(lastPos),g1=PG(pos);lastPos=pos;B.push({type:'gate',dur:0,note:(g0&&g1&&g0[1]!==g1[1]?'UMBAU: Maschine umstellen → ':'Stellungswechsel → ')+pos});gwOff+=300}continue}
   const inFin=fin0>0&&sum>=mid-fin0;
   if(inFin&&fT&&fT.a<60){fT=null;fH=false}
   {/* v7.25: Extras im gemeinsamen Takt statt fester Hoechstzahlen. Abstand zwischen zwei Extras (egal welcher Typ):
@@ -1019,12 +1063,12 @@ function build(){
     const el=[];
     if(xw0(XM.p)&&mid-sum>=240)el.push('p');
     if(xw0(XM.k)&&mid-sum>=fin0+660)el.push('k');
-    if(xw0(XM.h)&&!noHam(cur)&&!(CP&&CP[3].fix)&&mid-sum>=90&&HC()-hardT>60&&!(curLim().sp&&curLim().sp<90))el.push('h');
+    if(xw0(XM.h)&&hEff>=2&&!noHam(cur)&&!(CP&&CP[3].fix)&&mid-sum>=90&&HC()-hardT>60&&!(curLim().sp&&curLim().sp<90))el.push('h');
     if(xw0(XM.r)&&!(CP&&CP[3].fix)&&!cur.nr&&mid-sum>=150)el.push('r');
     if(xw0(XM.d)&&!ruth&&mid-sum>=150)el.push('d');
     const el2=el.length>1?el.filter(t=>t!==XLast):el;
     if(el2.length){
-     const w=el2.map(t=>xw0(XM[t])*(1+Math.min(3,(sum-(XL[t]===undefined?0:XL[t]))/900)));let r=RND()*w.reduce((a,b)=>a+b,0),xi=0;for(;xi<w.length-1;xi++){r-=w[xi];if(r<=0)break}
+     const w=el2.map(t=>xw0(XM[t])*(t==='h'?(hEff>=4?1.6:hEff===2?.5:1):1)*(1+Math.min(3,(sum-(XL[t]===undefined?0:XL[t]))/900)));let r=RND()*w.reduce((a,b)=>a+b,0),xi=0;for(;xi<w.length-1;xi++){r-=w[xi];if(r<=0)break}
      const xt=el2[xi],s0=sum;let done=false;
      if(xt==='p'){
     const pb=mkP(cur,pos);pb.dur=Math.min(pb.dur,mid-sum);B.push(pb);sum+=pb.dur;lastPros=true;lastDR=1;
@@ -1042,13 +1086,15 @@ function build(){
     if(mid-sum-kt>=90){kl.forEach(x=>B.push(x));sum+=kt;hardT+=kh;lastPros=true;lastDR=1;lastTI=-1;done=true}
      }
      else if(xt==='h'){
-    const B2=$('ext').checked&&!noMG(cur)&&!(CP&&CP[3].wack)&&!(curLim().sp&&curLim().sp<200)&&RND()<.35;
-    if(B2||!(curLim().sp&&curLim().sp<90)){
-    const hb=mkH(cur,pos,B2);hb.dur=Math.max(20,Math.min(hb.dur,mid-sum,Math.floor(HC()-hardT)));
-    if(!B2&&hb.dur>=90&&RND()<.5){const capB=Math.min($('bur').checked?140:110,curLim().sp||999,(CT&&CT.maxb)||999,cpMx());let cb2=hb.bpm;const ramp=[];for(let t=ri(25,40);t<=hb.dur-20;t+=ri(25,40)){const al=RASTER.filter(v=>v>cb2&&v<=capB);if(!al.length)break;const tg=cb2+5*ri(1,3);const nb=al.find(v=>v>=tg)||al[al.length-1];ramp.push({t:t,bpm:nb});cb2=nb}if(ramp.length)hb.ramp=ramp}
+    const B2=$('ext').checked&&hEff>=3&&!noMG(cur)&&!(CP&&CP[3].wack)&&!(curLim().sp&&curLim().sp<200)&&RND()<(hEff>=5?.45:.35);
+    const B3=!B2&&$('ext').checked&&!noMG(cur)&&!(CP&&CP[3].wack)&&!(curLim().sp&&curLim().sp<160)&&cpMx()>=160&&hubFor160(pos)>=6&&hEff>=3&&RND()<(hEff>=4?.4:.3);
+    const B4=!B2&&!B3&&$('ext').checked&&!noMG(cur)&&!(CP&&CP[3].wack)&&!(curLim().sp&&curLim().sp<160)&&cpMx()>=160&&hEff>=3&&RND()<(hEff>=4?.3:.15);
+    if(B2||B3||B4||!(curLim().sp&&curLim().sp<90)){
+    const hb=mkH(cur,pos,B4?4:B3?3:B2);hb.dur=Math.max(20,Math.min(hb.dur,mid-sum,Math.floor(HC()-hardT)));
+    if(!B2&&!B3&&!B4&&hb.dur>=90&&RND()<.5){const capB=Math.min($('bur').checked&&hCapI()>=5?140:110,curLim().sp||999,(CT&&CT.maxb)||999,cpMx());let cb2=hb.bpm;const ramp=[];for(let t=ri(25,40);t<=hb.dur-20;t+=ri(25,40)){const al=RASTER.filter(v=>v>cb2&&v<=capB);if(!al.length)break;const tg=cb2+5*ri(1,3);const nb=al.find(v=>v>=tg)||al[al.length-1];ramp.push({t:t,bpm:nb});cb2=nb}if(ramp.length)hb.ramp=ramp}
     B.push(hb);sum+=hb.dur;hardT+=hb.dur;lastPros=true;lastDR=1;
     done=true;
-    if(wv()&&!inFin){if($('wave').value==='k'){fT=TIERS[1];fD=Math.max(15,Math.round(ri(20,45)/HF));fH=true}else{fT=(B2||RND()<.5/HF)?TIERS[0]:TIERS[1];fD=Math.max(20,Math.round(ri(30,90)/HF));fH=false}}
+    if(wv()&&!inFin){if($('wave').value==='k'){fT=TIERS[1];fD=Math.max(15,Math.round(ri(20,45)/HF));fH=true}else{fT=(hEff<4&&(B2||B3||B4||RND()<.5/HF))?TIERS[0]:TIERS[1];fD=Math.max(20,Math.round(ri(30,90)/HF));fH=false}}
     }}
      else if(xt==='r'){
       const rd=ri(10,20);B.push({type:'pause',raus:true,dur:rd,note:'RAUS: Maschine stoppen, Toy komplett raus. Offen lassen, atmen. Gleich wieder rein, sofort volle Tiefe.'});sum+=rd;forceFull=true;lastPros=true;lastDR=1;done=true}
@@ -1063,22 +1109,45 @@ function build(){
   if(fT&&!ruth){tr=fT;fT=null;isW=1;fdur=fD;fD=0}
   else{tr=wpick(PR(sum),fH,inFin);fH=false}
   if(forceFull&&TIERS.indexOf(tr)<1)tr=TIERS[1];
+  if(hEff>=3&&!isW&&!ruth&&!endl&&!inFin){const wE=Math.max(300,Math.min(720,total*.2)),ti=TIERS.indexOf(tr);
+   if(ti===0&&(aP||(sum>=wE&&RND()<(hEff>=4?1:.85))))tr=TIERS[1];
+   if(TIERS.indexOf(tr)<2&&sum>=total/3&&RND()<.45)tr=TIERS[2];
+   if(hardT===0&&sum>=total*.4&&sum<mid-120&&TIERS.indexOf(tr)<3&&HC()-hardT>60)tr=TIERS[3]}
+  if(!isW&&!ruth&&!endl&&!inFin&&!kund&&$('ext').checked&&hEff>=4&&HC()-hardT>45&&!(CP&&CP[3].fix)&&!(curLim().sp&&curLim().sp<160)&&cpMx()>=160){
+   const eN=B.filter(x=>x.tier==='Extrem').length,need=hEff>=5?(sum>=total*.75?2:sum>=total*.45?1:0):(eW4&&sum>=total*.55?1:0);if(eN<need){tr=TIERS[5];fX=1}}
+  aP=0;
   tr=clampTier(tr);
   if(TIERS.indexOf(tr)>=3&&hardT>HC()-60)tr=TIERS[2];
   if(ruth)minTier=Math.min(3,TIERS.indexOf(tr));
   const pvNow=$('pros').value==='v'&&!isW&&RND()<.75;if(pvNow&&TIERS.indexOf(tr)>=3)tr=TIERS[RND()<.5?2:1];
   const tix=TIERS.indexOf(tr);
   const b=mkM(tr,cur,pos,false);
+  if(fX){if(b.tier==='Extrem'){b.dur=Math.min(b.dur,ri(15,30));b.label='Extrem-Spitze';
+   if(RND()<.4&&!noMG(cur)&&!(CP&&CP[3].wack)){b.depth=pos.startsWith('Mating')?Math.min(cur.cap,12):cur.cap;b.hub=ri(30,40)/10;b.pat='Simple Stroke';b.sens='0';b.ps='';delete b.ramp;b.label='Nageln';b.nagel=1}}fX=0}
   if(forceFull){b.depth=pos.startsWith('Mating')?Math.min(cur.cap,12):cur.cap;b.noRamp=1;b.note='Wieder rein: sofort volle Tiefe.';forceFull=false}
   if(!ruth&&b.tier==='Slow'&&PR(sum)>.75&&RND()<.4){b.hub=b.depth;b.dur=Math.max(b.dur,240);b.note='Tiefer Hub, langsam. Halten, nicht kommen.'}
   if(fdur)b.dur=fdur;
   if(pvNow){b.pv=1;b.pvT=ri(21,29);b.pvH=Math.min(b.pvT-2,ri(14,24));b.label='Prostata · '+b.tier}
   let wSp=null;
-  if(wv()&&!(CP&&CP[3].fix)&&(tix===2||tix===3)&&($('bur').checked||$('ext').checked)&&RND()<Math.min(.8,(inFin?.5:.25)*fp('pspk'))){
+  if(wv()&&!(CP&&CP[3].fix)&&(tix===2||tix===3)&&($('bur').checked||$('ext').checked)&&RND()<Math.min(.8,(inFin?.5:.25)*fp('pspk')*(hEff>=5?1.6:hEff===4?1.2:1))){
    const e=$('ext').checked,bu=$('bur').checked,sp=(e&&(!bu||RND()<.35))?TIERS[5]:TIERS[4];
    if(!(curLim().sp&&sp.a>curLim().sp)&&hardT+(tix>=3?b.dur:0)<HC()-70)wSp=sp;
   }
-  if(inFin&&!fdur)b.dur=Math.min(b.dur,ri(45,90));
+  if(gwOn&&!isW&&!b.pv&&!ruth&&['Standard','Intensiv','Peak'].includes(tr.n)&&!b.noRamp){const ti=TIERS.indexOf(tr),ex=B.reduce((x,o)=>x+(o.type==='go'&&!o.prost&&TIERS.findIndex(t=>t.n===o.tier)>=ti?(o.dur||0):0),0),g=Math.min(gwFrac(sum),.6*Math.min(1,ex/480));   /* nur Gewöhnung an das, was schon lief: diese Stufe oder höher, volle Wirkung nach 8 min davon */if(g>0){const lo=Math.round(tr.a+(tr.b-tr.a)*g);if(b.bpm<lo){const nb=pickR(lo,tr.b);if(nb>b.bpm&&nb>=lo){b.gw=nb-b.bpm;b.bpm=nb;gwMax=Math.max(gwMax,b.gw)}}}}
+  if(!endl&&!kund&&!ruth&&!isW&&!b.pv&&kRuhe&&kOK(kMode==='hart'?80:kMode==='sanft'?50:65)&&sum>=mid-Math.max(fin0,Math.round((mid-W)*.15))&&['Slow','Standard','Intensiv','Peak'].includes(tr.n)){
+   const onP=n=>{const i=PATS.findIndex(x=>x[0]===n);return i>=0&&$('p'+i).checked},full=pos.startsWith('Mating')?Math.min(cur.cap,12):cur.cap,sp=spotCm();
+   const kt=kTf==='g'?(RND()<.5?'p':'t'):kTf;
+   const tief=()=>{if(kt==='p'&&sp!==null){b.depth=Math.min(cur.cap,sp);b.hub=Math.min(b.depth,spotHub())}else if(kt==='t'){b.depth=full;b.hub=Math.min(b.hub,b.depth)}};
+   const nOK=hEff>=3&&$('ext').checked&&!noMG(cur)&&!(CP&&CP[3].wack)&&!(curLim().sp&&curLim().sp<160)&&cpMx()>=160&&HC()-hardT>45;
+   if(kMode==='hart'&&nOK&&RND()<.2){const v=pickR(160,240);if(v>=160){tr=TIERS[5];b.tier=tr.n;b.bpm=v;b.depth=full;b.hub=ri(30,40)/10;b.pat='Simple Stroke';b.sens='0';b.ps='';b.dur=Math.min(b.dur,ri(20,40));b.label='Nageln';b.nagel=1;delete b.ramp;b.kph=1;kN++}}
+   else if(kMode==='hart'){const fb=pickR(100,110),pOn=onP('Teasing or Pounding');if(RND()<.6&&(pOn||(fb>=100&&hCapI()>=3))){const pd=pOn&&(RND()<.5||hardT+b.dur>=HC()-60||fb<100||hCapI()<3);
+     if(pd){tr=TIERS[2];b.tier=tr.n;b.bpm=pickR(80,95);tief();b.pat='Teasing or Pounding';b.ps='+60';b.sens=b.hub>b.depth*.5?'+50':'+60'}
+     else{tr=TIERS[3];b.tier=tr.n;b.bpm=fb;b.depth=full;b.hub=Math.min(b.depth,ri(70,100)/10);b.pat='Simple Stroke';b.sens='0';b.ps=''}
+     delete b.ramp;b.kph=1;kN++}}
+   else{const lo=kMode==='sanft'?50:65,hi=kMode==='sanft'?65:90;tr=TIERS[hi>80?2:1];b.tier=tr.n;b.bpm=pickR(lo,hi);if(b.pat==='Teasing or Pounding'&&+b.sens>60){b.sens='+60';b.ps='+60'}
+    tief();b.dur=Math.max(b.dur,ri(90,150));wSp=null;b.noRamp=1;b.kph=1;kN++}
+  }
+  if(inFin&&!fdur&&!b.kph)b.dur=Math.min(b.dur,ri(45,90));
   b.dur=Math.min(b.dur,mid-sum);
   if(TIERS.indexOf(tr)>=3)b.dur=Math.min(b.dur,Math.max(60,Math.floor(HC()-hardT)));{const minD=b.tier==='Extrem'?15:b.tier==='Burst'?30:isW?15:45;if(mid-sum<minD)break}   /* v7.27a: nur abbrechen, wenn die Zeit um ist – ein kurzer Block (Erholung 15–19 s, eigene Belastungsgrenze) beendete vorher den ganzen Hauptteil */
   if(ruth){const tm=TIERS.find(t=>t.n===b.tier).b;b.bpm=Math.max(b.bpm,Math.min(lastB,tm));lastB=b.bpm}
@@ -1087,12 +1156,12 @@ function build(){
    const b0=b.bpm,ramp=[];let cb2=b0;const au=$('auto')&&$('auto').checked;
    for(let t=au?ri(20,45):ri(45,75);t<=b.dur-20;t+=au?ri(20,45):ri(45,75)){
     let d=5*ri(1,3)*(RND()<.5?-1:1);if(cb2-b0>=15)d=-Math.abs(d);else if(b0-cb2>=15)d=Math.abs(d);else if(cb2!==b0&&RND()<.35)d=b0-cb2;
-    let tg=Math.max(mn,Math.min(mx,cb2+d));const al=RASTER.filter(v=>v>=15&&v<=mx&&v>=mn);if(!al.length)break;
+    let tg=Math.max(mn,Math.min(mx,cb2+d));const al=RASTER.filter(v=>v>=(b.pat==='Deeper'?30:15)&&v<=(b.pat==='Deeper'?Math.min(mx,70):mx)&&v>=mn);    if(!al.length)break;
     const nb=al.reduce((a,v)=>Math.abs(v-tg)<Math.abs(a-tg)?v:a,al[0]);if(nb===cb2)continue;ramp.push({t,bpm:nb});cb2=nb}
    if(ramp.length){b.ramp=ramp;b.nat=1}
   }
   else if(['Slow','Standard','Intensiv','Peak'].includes(tr.n)&&!b.noRamp&&b.dur>=(wSp?90:120)&&(wSp||RND()<(ruth?.7:.5))){
-   const capB=Math.min(tr.b,curLim().sp||999,(CT&&CT.maxb)||999,cpMx());let cb2=b.bpm;const ramp=[];
+   const capB=Math.min(tr.b,curLim().sp||999,(CT&&CT.maxb)||999,cpMx(),b.pat==='Deeper'?70:999);let cb2=b.bpm;    const ramp=[];
    for(let t=ri(20,60);t<=b.dur-20;t+=ri(20,60)){const al=RASTER.filter(v=>v>cb2&&v<=capB);if(!al.length)break;const tg=cb2+5*ri(1,5);const nb=al.find(v=>v>=tg)||al[al.length-1];ramp.push({t:t,bpm:nb});cb2=nb}
    if(ramp.length)b.ramp=ramp;
   }
@@ -1103,25 +1172,30 @@ function build(){
   lastTI=tix;lastDR=b.depth/cur.cap;
   if(wv()&&!(inFin&&!wSp)){
    if(wSp){fT=wSp;fD=0}
-   else if(tix>=3){if($('wave').value==='k'){fT=TIERS[1];fD=Math.max(15,Math.round(ri(20,45)/HF));fH=true}else{fT=(tix===5||RND()<.5/HF)?TIERS[0]:TIERS[1];fD=Math.max(20,Math.round(ri(30,90)/HF));fH=false}}
+   else if(tix>=3){if($('wave').value==='k'){fT=TIERS[1];fD=Math.max(15,Math.round(ri(20,45)/HF));fH=true}else{fT=(hEff<4&&(tix===5||RND()<.5/HF))?TIERS[0]:TIERS[1];    fD=hEff>=5?ri(15,35):Math.max(20,Math.round(ri(30,90)/HF));fH=false}}
   }
   const noP=wv()&&$('wave').value==='k'&&(tix>=3||isW);
   let denied=false;
   if($('den').checked&&denCnt<2&&TIERS.indexOf(tr)>=2&&RND()<.4&&mid-sum>=90){const dd=ri(20,40);B.push({type:'pause',denial:true,dur:dd,note:'VERWEIGERUNG: Maschine steht, Toy bleibt drin. Halten, atmen, nicht bewegen.'});sum+=dd;denCnt++;denied=true}
-  const pz=(denied||noPause||noP||inFin||(HF>1&&RND()>1/HF))?0:ruth?(RND()<.2?1:0):isD()?(RND()<.3?1:0):ri(0,2);if(pz>0&&mid-sum>=60){const d=Math.min(mid-sum,Math.max(10,Math.round((ruth?ri(15,30):isD()?ri(20,45):ri(20,pz*60))*Math.min(1.6,Math.max(.6,1/HF)))));B.push({type:'pause',dur:d,note:'Pause. Position halten, Toy ruhig, Beckenboden lösen.'});sum+=d}
+  const pz=(denied||noPause||noP||inFin||(HF>1&&RND()>1/HF)||(hEff>=5&&RND()<.6))?0:ruth?(RND()<.2?1:0):isD()?(RND()<.3?1:0):ri(0,2);if(pz>0&&mid-sum>=60){const d=Math.min(mid-sum,Math.max(10,Math.round((ruth?ri(15,30):isD()?ri(20,45):ri(20,pz*60))*Math.min(1.6,Math.max(.6,1/HF)))));if(ruth){B.push({type:'pause',dur:d,note:'Pause. Position halten, Toy ruhig, Beckenboden lösen.'});sum+=d}
+   else{
+    const sT=hEff>=4?TIERS[1]:TIERS[0],sb=mkM(sT,cur,pos,false),dd=Math.min(mid-sum,hEff>=5?ri(20,40):ri(30,60));sb.label='Durchatmen';sb.pat='Simple Stroke';sb.sens='0';sb.ps='';delete sb.ramp;sb.noRamp=1;
+    sb.bpm=(()=>{const lo=hEff>=4?45:25,v=pickR(lo,hEff>=4?60:40);return v>=lo?v:sb.bpm})();sb.depth=Math.min(cur.cap,ri(5,8));sb.hub=Math.min(sb.depth,ri(30,50)/10);sb.dur=dd;sb.mantra='Durchatmen. Beckenboden lösen, weiter spüren.';
+    B.push(sb);sum+=dd}aP=1}
  }
  /* v6.9q: endet die Session nach Cowgirl ohne echten Maschinen-Block, kommt vor dem Ausklang noch ein Schluss-Block */
  {const REAL=['Slow','Standard','Intensiv','Peak','Burst','Extrem','Hammer','Prostata','Tiefenstoß'];
   let lc=-1,lg=-1;B.forEach((x,i)=>{if(x.type==='cow')lc=i;if(x.type==='go'&&REAL.includes(x.tier))lg=i});
   if(lc>=0&&lc>lg&&cur){const tt=clampTier(hEff>=4?TIERS[3]:TIERS[2]);CT=cur;CP=PG(lastPos);const fb=mkM(tt,cur,lastPos,false);fb.label='Zum Schluss';fb.dur=ri(90,150);fb.mantra=fb.mantra||'Noch einmal richtig. Nimm alles.';B.push(fb);sum+=fb.dur}}
+ KPH_INFO=(gwMax?'Gewöhnung bis +'+gwMax+' BPM':gwOn?'':'Gewöhnung aus')+(kN?((gwMax||!gwOn)?' · ':'')+'Kommen-Phase '+({hart:'hart',sanft:'ruhig 50–65',mittel:'ruhig 65–90'}[kMode])+', Tiefe '+({g:'gemischt',p:'Spot',t:'tief'}[kTf])+' ('+kN+' Blöcke)':'');
  let ausD=E;
  if(fin0>0){const sd=ri(6,12),nd=ri(15,25);ausD=Math.max(90,E-sd-nd);B.push({type:'pause',dur:sd,note:'STOPP. Alles aus. Nichts bewegen, nur atmen.'});B.push({type:'go',tier:'Nachspüren',label:'Nachspüren',pat:'',sens:'',bpm:0,depth:ri(7,9),hub:.3,pos:lastPos,toy:cur.n,dur:nd,mantra:'Nachspüren. Füllung spüren, nichts tun.',hands:true,note:'Maschine steht (Speed 0), Toy bleibt auf mittlerer Tiefe. Nur spüren, nicht bewegen.'})}
- B.push({type:'go',tier:'Ausklang',pat:'Simple Stroke',sens:'0',bpm:pick([15,23].filter(v=>!curLim().sp||v<=curLim().sp).concat([15]).slice(0,2).filter((v,i,a)=>a.indexOf(v)===i)),depth:ri(3,5),hub:2,pos:lastPos,toy:cur.n,dur:ausD,mantra:'Ruhig atmen. Danach Haut + Cage prüfen, Notiz.',hands:true});
+ B.push({type:'go',tier:'Ausklang',pat:'Simple Stroke',sens:'0',bpm:pick([15,23].filter(v=>!curLim().sp||v<=curLim().sp).concat([15]).slice(0,2).filter((v,i,a)=>a.indexOf(v)===i)),depth:Math.min(cur.cap,ri(5,7)),hub:ri(30,40)/10,pos:lastPos,toy:cur.n,dur:ausD,mantra:'Ruhig atmen. Danach Haut + Cage prüfen, Notiz.',hands:true});
  CGSAID.clear();plan={kund:kund?kServed:null,toys:kund?[...new Set(B.filter(b=>b.type==='go'&&b.toy&&TM.some(t=>t.n===b.toy)).map(b=>b.toy))]:[...new Set(tq.map(t=>t.n))],ps,cd:kund?([...new Set(B.filter(b=>b.type==='cow').map(b=>b.toy))].join(' / ')||null):(cd&&B.some(b=>b.type==='cow')?cd.n:null),cgMin:Math.round(cgTime/60),cgSkip:kund?null:cgSkip};
  {const fm=B.find(b=>b.type==='go'&&b.tier!=='Aufwärmen');
   const d3=fm?fm.depth:8,h3=fm?Math.max(2,Math.round(fm.hub*.6*10)/10):4;
   if(ruth){WU[1].depth=d3;WU[1].hub=h3}
-  else{WU[1].depth=Math.max(4,Math.round((4+d3)/2));WU[1].hub=Math.max(2,Math.round((2+h3)/2*10)/10);WU[2].depth=d3;WU[2].hub=h3}}
+   }
  if($('hubv').value==='p'){const NB=[];for(const b of B){
   if(b.type==='go'&&b.dur>=70&&!b.prost&&!b.deepx&&b.bpm>=100&&(TIERS.some(t=>t.n===b.tier)||b.tier==='Hammer')&&!String(b.pos).startsWith('Mating')&&!fx(b.pos)&&RND()<.4){
    const d1=ri(25,40),r1=(b.ramp||[]).filter(r=>r.t<b.dur-d1-15),last=r1.length?r1[r1.length-1].bpm:b.bpm;
@@ -1142,10 +1216,12 @@ function build(){
     const c2=M.filter(b=>b.type==='go'&&['Slow','Standard','Intensiv','Peak','Prostata'].includes(b.tier)&&b.dur>60&&!/^(Edge|Kante)/.test(b.label||'')),p2=c2.reduce((a,b)=>a+(b.dur-60),0);if(p2<=0)break;
     const f2=Math.min(1,R/p2);c2.forEach(b=>{b.dur-=Math.ceil((b.dur-60)*f2);if(b.ramp){b.ramp=b.ramp.filter(r=>r.t<=b.dur-20);if(!b.ramp.length)delete b.ramp}})}}
   M.umsX=X;M.anlX=XA}
+ if(!endl&&!kund){let U=0;if(umsU()){let c=null;for(let i=0;i<M.length;i++){const b=M[i];if(b.type==='go'&&b.rs!==undefined){U+=umsNeed(M,i,c);c=remKey(b);if(b.ramp&&b.ramp.length)c.rs=b.ramp[b.ramp.length-1].bpm}}}   /* ohne M5: Zeit zum Umstellen gehört zur gewählten Dauer */
+  let D=total-U-M.reduce((a,b)=>a+(b.dur||0),0);const cE=M.filter(b=>b.type==='go'&&['Standard','Intensiv','Peak','Prostata'].includes(b.tier)&&!/^(Edge|Kante)/.test(b.label||''));
+  for(let k=0;k<4&&D>5&&cE.length;k++){const per=Math.ceil(D/cE.length);cE.forEach(b=>{if(D<=0)return;const add=Math.min(per,150-(b.addT||0),D);if(add>0){b.dur+=add;b.addT=(b.addT||0)+add;D-=add}})}}
  return M;
 }
-/* v7.22 (29.11.): Verlauf „Nur Cowgirl“ – nur selbst reiten (Training), Maschine/M5 bleiben aus. Aufwaermen ¼→½, Ritte mit
-   steigender Tiefe/Haerte, Pause nach jedem Ritt, Stellungswechsel aus „Cowgirl-Stellungen heute“, ggf. Toy-Wechsel, Finale, Ausklang. */
+function quickSel(){return $('dur')&&$('dur').value==='q'}
 function buildRide(){
  minTier=0;CT=null;CP=null;HF=(HART[hEff]||HART[3]).f;
  const quick=$('dur').value==='q',endl=$('endl').checked;
@@ -1185,7 +1261,7 @@ function buildRide(){
 let prepping=false,prepPaused=false,gating=false,ruth=false,minTier=0,ended=false,snapStand='',clrArm=false;
 function start(r,seed,noFb){if(!wizDone()){alertMsg('Erst die Ersteinrichtung abschließen (oben).');try{wizOpen()}catch(e){}return}AU.maxDM={};   // v7.12f: tiefste Tiefe je Toy neu je Session
 
- cmSync();saveSettings();schReset();
+ cmSync();saveSettings();schReset();slReset();
  AU.sess=!!$('auto').checked;AU.waitStart=false;AU.lost=false;AU.resumeWait=false;
  const nR=resolveRnd();
  ruth=!!r;
@@ -1200,8 +1276,8 @@ function start(r,seed,noFb){if(!wizDone()){alertMsg('Erst die Ersteinrichtung ab
   lim.hm=Math.min(lim.hm<35?lim.hm:100,HART[hEff].hm)}
  gtPrep();
  runEndl=$('endl').checked;runKund=$('arc').value==='c';finDone=false;curRem=null;umsLeft=0;
- runLim=null;   /* 26.11.: build() nutzt curLim() -> beim Planen immer die neuen Grenzen */
- rng=mulberry(seed);window.KUN=null;blocks=PLANRUN?buildPlan(PLANRUN.p):build();rng=Math.random;
+ runLim=null;
+ rng=mulberry(seed);window.KUN=null;blocks=PLANRUN?buildPlan(PLANRUN.p):build();if(!PLANRUN)uebergangPass(blocks);rng=Math.random;
  if(!PLANRUN)sfMark(blocks);
  runLim=lim;lim=LIM0();
  const gtInfo=GT?{toy:GT.toy,T:GT.T.slice()}:null;
@@ -1268,10 +1344,13 @@ function finaleNow(){
  alertMsg('Finale startet'+(gating?' nach dem Wechsel.':' in '+left+' s.'));upd();nextCard();
 }
 function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
-function desc(n){return n.type==='gate'?n.note:n.type==='pause'?(n.edge?'Edge-Stopp ':'Pause ')+fmt(n.dur):(n.rs!==undefined?'Speed '+rS(n.rs)+' · Tiefe '+rT(n.rt)+' · Hub '+rH(n.rh):n.rmax?'Reiten: so schnell du kannst':n.hold?'Reiten: halten':n.type==='cow'?'Reiten '+n.bpm+' BPM · Tiefe '+n.depth+' / Hub '+n.hub+' cm':n.bpm+' BPM')+(n.pat?' · '+n.pat+(n.sens&&n.sens!=='0'?' '+n.sens:''):'')+' · '+n.pos+' · '+n.toy}
+function desc(n){return n.type==='gate'?n.note:n.type==='pause'?(n.edge?'Edge-Stopp ':'Pause ')+fmt(n.dur):(n.rs!==undefined?'Speed '+rS(n.rs)+' · Tiefe '+(auOn()?rTk(n.rt):rT(n.rt))+' · Hub '+rH(n.rh):n.rmax?'Reiten: so schnell du kannst':n.hold?'Reiten: halten':n.type==='cow'?'Reiten '+n.bpm+' BPM · Tiefe '+n.depth+' / Hub '+n.hub+' cm':n.bpm+' BPM')+(n.pat?' · '+n.pat+(n.sens&&n.sens!=='0'?' '+n.sens:''):'')+' · '+n.pos+' · '+n.toy}
 function load(){
+ /* Sperre: solange SWSTOP gilt, startet kein Block. Nachgeholt wird er erst in togglePause („Weiter“). */
+ if(window.SWSTOP){window.SWLOAD=true;paused=true;$('pbtn').textContent='Weiter';setBpm(0);return}
+ window.SWLOAD=false;
  if(idx>=blocks.length){finish();return}
- const b=snPrep();try{schLoad(b)}catch(e){}if(b.gt&&st&&st.gtT){const x=st.gtT.find(y=>y.k===b.gt.k&&y.to===b.gt.to&&!y.run);if(x)x.run=1}left=b.dur;   /* v7.43: Test wirklich gelaufen */if(b.resumeLeft){left=Math.min(left,b.resumeLeft);delete b.resumeLeft}gating=false;paused=false;$('pbtn').textContent='Pause';
+ const b=snPrep();try{schLoad(b)}catch(e){}if(b.gt&&st&&st.gtT){const x=st.gtT.find(y=>y.k===b.gt.k&&y.to===b.gt.to&&!y.run);if(x)x.run=1}left=b.dur;   /* v7.43: Test wirklich gelaufen */if(b.resumeLeft){left=Math.min(left,b.resumeLeft);delete b.resumeLeft}try{slLoad(b)}catch(e){}gating=false;paused=false;$('pbtn').textContent='Pause';
  const prevRem=curRem,need=(b.type==='go'&&b.rs!==undefined&&!prepping)?umsNeed(blocks,idx,curRem):0;umsLeft=0;
  $('pbtn').classList.remove('bigbtn');$('main').classList.remove('tap');
  if(b.type==='go'&&!['Aufwärmen','Ausklang','Cool-down','Nachbeben','Nachspüren','Halten'].includes(b.tier)){st.toys.add(b.toy);st.pos.add(b.pos);st.pat.add(b.pat);st.bmin=Math.min(st.bmin,b.bpm);st.bmax=Math.max(st.bmax,b.bpm);const q=ptFor(b.toy);q.pos.add(b.pos);q.pat.add(b.pat);q.bmax=Math.max(q.bmax,b.bpm)}
@@ -1285,7 +1364,7 @@ function load(){
  const SM=auOn()?(($('saym')||{}).value||'n'):'n',blkGo=b.type==='go'&&b.rs!==undefined&&need<=0&&!b.edge&&!b.kcSay;   // nur Maschinen-Bloecke; Cowgirl (Hand) bleibt mit Werten
  if(!prepping&&!b.silent&&SM==='s'&&(blkGo||b.kcSay||b.edge)){if(!blkGo)beep(b.type==='pause'?1:2);}   // Handgriffe bleiben
  else if(!prepping&&!b.silent){beep(b.type==='gate'?3:b.type==='pause'?1:need>0?5:2);   /* v7.9j: silent = Edge-Aufbau des Partners ohne Ansage */
-  if(b.plan&&b.type!=='gate'){const tx=b.plTx||'';   /* v7.30a: Plan-Bloecke sagen nur den Plan-Text (Partner steuert, was du hoerst); ohne M5 zusaetzlich die Werte zum Umstellen */
+  if((b.plan||b.ki)&&b.type!=='gate'){const tx=b.kiSaid?'':(b.plTx||'');       /* v7.30a: Plan-Bloecke sagen nur den Plan-Text (Partner steuert, was du hoerst); ohne M5 zusaetzlich die Werte zum Umstellen */
    if(b.type==='go'&&need>0)say('Umstellen. '+remSpeech(b,prevRem)+(tx?'. '+tx:''));else if(b.type==='pause')say(tx||'Pause.');else if(b.type==='cow')say(tx?tx+cgEx(b):valSpeech(b));else if(tx)say(tx)}   /* v7.44b: Reiten im Plan erklaert die Bewegung beim ersten Mal (Haken), auch mit Partner-Text und M5 */
   else if(b.type==='gate'){if(auOn())b.note=String(b.note).replace(/Maschine stoppen,?\s*/g,'Maschine ist aus. ');say(b.note);lubeT=ri(720,900)}
   else if(b.type==='pause')say(b.kund||b.kpos||b.kc?b.note:b.raus?(auOn()?'Raus. Die Maschine zieht ihn ganz raus. Offen lassen, atmen.':'Raus. Maschine stoppen, Toy komplett raus.'):b.edge?'Edge. Maschine steht. Halten und atmen.':b.denial?'Verweigerung. Maschine steht. Halten und atmen.':'Pause.');
@@ -1315,7 +1394,7 @@ function load(){
   $('pos').textContent=b.pos;$('toy').textContent=b.toy;
   
   $('pat').textContent=b.pat?b.pat+' · '+b.sens+(b.pat==='Teasing or Pounding'?(b.sens.charAt(0)==='+'?' = Pounding':' = Teasing'):''):(b.type==='cow'?'– (selbst reiten)':'– (Maschine steht)');
-  $('mantra').textContent=b.plan?(b.plTx||''):b.mantra;
+  $('mantra').textContent=(b.plan||b.ki)?(b.plTx||''):b.mantra;
   $('note').textContent=(b.task?'Aufgabe: '+b.task+'. ':'')+(b.note?b.note+' ':'')+(b.hands?'Hände weg vom Penis.':'Hände frei (nie Penis).')+' Erregung ≤7.';
   setBpm(b.bpm);
   if(b.type==='go'&&b.rs!==undefined){if(need>0){umsLeft=need;$('phase').textContent='UMSTELLEN · '+((b.anl&&ruth)?b.main:(b.label||b.tier));$('tier').textContent='Block startet in '+need+' s';$('rem').textContent=remDiff(b,prevRem)}curRem=Object.assign(remKey(b),{rx:b.sx!==undefined?b.sx:snSensNum(b.sens),pat:b.pat})}
@@ -1395,7 +1474,7 @@ function report(){try{if(st&&st.pl&&st.pl.id&&!st.plRec){st.plRec=1;planRun(st.p
  if(!ruth&&!ended&&!resting&&!paused&&!gating)togglePause();   // v7.12i Sicherheit: Bericht pausiert auch die Maschine (vorher nur die Anzeige)
  snapStand=standText();
  {const has=!ruth&&st&&st.gtT&&st.gtT.some(x=>x.run);$('gtRep').classList.toggle('hidden',!has);if(has)$('gtTxt').textContent=st.gtT.filter(x=>x.run).map(x=>(x.k==='sp'?'Speed '+x.from+'→'+x.to+' BPM':(x.k==='tu'?'Tiefe ':'Hub ')+((x.from*2.45+(x.k==='tu'?baseMm():0))/10).toFixed(1)+'→'+((x.to*2.45+(x.k==='tu'?baseMm():0))/10).toFixed(1)+' cm')+(x.bad?' (abgebrochen)':'')).join('; ')}
- $('eval').classList.remove('hidden');$('evout').value=evalText();
+ $('eval').classList.remove('hidden');$('evout').value=evalText();try{if(st&&!st.manual)slUi();else $('slBox').classList.add('hidden')}catch(e){}
  try{$('eval').scrollIntoView({behavior:'smooth'})}catch(e){}
 }
 function endBtn(){
@@ -1410,12 +1489,12 @@ function endBtn(){
  $('left').textContent='–';$('clock').textContent='';$('next').classList.add('hidden');$('alert').classList.add('hidden');
  $('main').classList.remove('hidden');$('blk').classList.add('hidden');$('main').classList.remove('tap');$('pbtn').classList.remove('bigbtn');
  btns([0,0,0,0]);$('repbtn').classList.add('hidden');$('finbtn').classList.add('hidden');$('endbtn').textContent='Neue Session';
- try{schFinal()}catch(e){}
- $('eval').classList.remove('hidden');$('evout').value=evalText();
+ try{slClose()}catch(e){}try{schFinal()}catch(e){}
+ $('eval').classList.remove('hidden');$('evout').value=evalText();try{slUi()}catch(e){}
 }
 function histGet(){try{return JSON.parse(localStorage.getItem('maschine_reports')||'[]')}catch(e){return[]}}
-function loadHist(){const h=histGet();$('histsum').textContent='Berichte ('+h.length+')';$('hist').value=h.map(x=>x.t).join('\n\n---\n\n');clrArm=false;$('clrbtn').textContent='Löschen'}
-const SETIDS=['cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','wizok','uiadv','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','abl'];
+function loadHist(){const h=histGet();$('histsum').textContent='Berichte ('+h.length+')';$('hist').value=h.map(x=>x.t).join('\n\n---\n\n');clrArm=false;$('clrbtn').textContent='Löschen';try{const ad=$('auswDet');if(ad&&ad.open)auswRender()}catch(e){}    }
+const SETIDS=['wizok','uiadv','gwOn','kTief','cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','abl'];
 function setList(){const l=SETIDS.slice();PCAT.forEach((p,i)=>l.push('q'+i));Object.keys(PGRP).forEach(g=>l.push('qg_'+g));TM.forEach((t,i)=>l.push('m'+i));TC.forEach((t,i)=>l.push('c'+i));PATS.forEach((t,i)=>l.push('p'+i));return l}
 function allSettings(){const o={};setList().forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.type==='checkbox'?e.checked:e.value});return o}
 function applySettings(o){if(!o)return;setList().forEach(id=>{const e=document.getElementById(id);if(e&&o[id]!==undefined){if(e.type==='checkbox')e.checked=!!o[id];else e.value=o[id]}});try{gtUi()}catch(e){}}
@@ -1432,9 +1511,11 @@ function updateBkBar(){
 function bkMsg(t){$('bkmsg').textContent=t}
 function backupObj(){
  const reps=histGet(),codes=[];
+ reps.forEach(x=>{if(x&&x.r&&x.r.bl&&(x.r.bl.sg||(x.r.bl.bog&&x.r.bl.bog.kd2))){x.r=Object.assign({},x.r);x.r.bl=Object.assign({},x.r.bl);delete x.r.bl.sg;if(x.r.bl.bog){x.r.bl.bog=Object.assign({},x.r.bl.bog);delete x.r.bl.bog.kd2}try{x.t=textFromData(x.r)}catch(e){}}});
  reps.forEach(x=>{if(x.r&&x.r.code)codes.push({d:x.r.d,code:x.r.code,stufe:x.r.stufe,level:x.r.level,toys:Object.keys(x.r.pt||{})})});
  if(curCode&&!codes.some(c=>c.code===curCode))codes.push({d:new Date().toISOString(),code:curCode,aktuell:true});
- return{app:'maschine-zufall',v:2,d:new Date().toISOString(),settings:allSettings(),profiles:profGet(),reports:reps,codes:codes,plans:planGet()};
+ 
+ return{app:'maschine-zufall',v:2,d:new Date().toISOString(),settings:allSettings(),profiles:profGet(),reports:reps,codes:codes,plans:planGet(),bausteine:PLAN.libGet()};
 }
 async function saveBackup(){
  const o=backupObj(),data=JSON.stringify(o,null,1),fn='maschine-backup-'+new Date().toLocaleDateString('sv-SE')+'.json';
@@ -1475,13 +1556,16 @@ function importBackup(txt){
  const h=histGet(),keys=new Set(h.map(x=>x.d+'|'+x.t));let add=0;
  reps.forEach(x=>{const k=x.d+'|'+x.t;if(!keys.has(k)){keys.add(k);h.push(x);add++}});
  h.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
- try{localStorage.setItem('maschine_reports',JSON.stringify(h.slice(-100)))}catch(e){}
+ histPut(h);
  if(settings){applySettings(settings);saveSettings()}
  if(o&&Array.isArray(o.plans)){const L=planGet();o.plans.forEach(p=>{const q=PLAN.norm(p);q.own=p.own?1:0;if(!L.some(x=>JSON.stringify([x.n,x.b])===JSON.stringify([q.n,q.b])))L.push(q)});planSet(L)}
+ /* eigene Bausteine: nur Neues dazu, Vorhandenes bleibt (libAdd prüft jeden Baustein) */
+ let bsN=0;if(o&&Array.isArray(o.bausteine)){const L=PLAN.libGet();o.bausteine.slice(0,100).forEach(q=>{try{bsN+=PLAN.libAdd(L,q)||0}catch(e){}});if(bsN)PLAN.libSet(L)}
  if(o&&o.profiles&&typeof o.profiles==='object'){const P=profGet();Object.assign(P,o.profiles);try{localStorage.setItem('maschine_profiles',JSON.stringify(P))}catch(e){}profFill()}
+ 
  if(bd){try{localStorage.setItem('maschine_lastbackup',bd)}catch(e){}}
  loadHist();updateBkBar();$('bklabel').classList.remove('glow');
- bkMsg(kind+' eingelesen: '+reps.length+' Berichte, davon '+add+' neu'+(settings?', Einstellungen übernommen':'')+'.');
+ bkMsg(kind+' eingelesen: '+reps.length+' Berichte, davon '+add+' neu'+(settings?', Einstellungen übernommen':'')+(bsN?', '+bsN+' Baustein'+(bsN>1?'e':''):'')+'.');
 }
 function initBk(){
  updateBkBar();
@@ -1491,13 +1575,49 @@ function initBk(){
 function saveRep(silent){
  if(!silent&&$('ev12')&&$('ev12').value)gtApply($('ev12').value);
  const r=repData();const t=textFromData(r);$('evout').value=t;
- const h=histGet();if(!h.length||h[h.length-1].t!==t)h.push({d:r.d,t:t,r:r});
- try{localStorage.setItem('maschine_reports',JSON.stringify(h.slice(-100)))}catch(e){}
+ const h=histGet();{const z=h[h.length-1];if(z&&z.r&&r.sid&&z.r.sid===r.sid)h.pop()}
+ if(!h.length||h[h.length-1].t!==t)h.push({d:r.d,t:t,r:r});
+ const okS=histPut(h);
  loadHist();
- if(silent!==true){$('svbtn').textContent='Gespeichert ✓';setTimeout(()=>{$('svbtn').textContent='Speichern'},2000)}
+ if(silent!==true){$('svbtn').textContent=okS?'Gespeichert ✓':'Speicher voll – bitte kopieren';setTimeout(()=>{$('svbtn').textContent='Speichern'},2000)}
 }
 function copyHist(){const o=$('hist');o.select();try{navigator.clipboard.writeText(o.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(e2){}}}
 function clearHist(){if(!clrArm){clrArm=true;$('clrbtn').textContent='Sicher? Nochmal tippen';return}try{localStorage.removeItem('maschine_reports')}catch(e){}loadHist()}
+const AW_TEMPO=[[42,'Slow ≤42'],[70,'Standard ≤70'],[97,'Intensiv ≤97'],[115,'Peak ≤115'],[Infinity,'Burst+ >115']];
+const awEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+const awAvg=(a,d)=>a.length?slN(a.reduce((s,x)=>s+x,0)/a.length,d):'–';
+const awNum=(L,k)=>L.map(e=>e[k]).filter(x=>x!=null&&isFinite(x));
+function awSet(){const f=$('auswF').value,h=histGet();let R=h.filter(x=>x&&x.r);if(f==='test')R=R.filter(x=>x.r.pl&&x.r.pl.n);if(f==='10')R=R.slice(-10);return R.filter(x=>x.r.bl).map(x=>({b:x.r.bl,pl:(x.r.pl&&x.r.pl.n)||''}))}
+function awArt(S){const E=[];S.forEach(({b})=>{const M=b.mk||[],C=M.filter(m=>m.k==='c'),F=M.filter(m=>m.k==='f'),ka=(b.bog&&b.bog.ka)||[],ko=(b.bog&&b.bog.ko)||[],ks=(b.bog&&b.bog.ks)||[];
+ C.forEach((m,i)=>{const v=m.v||null;E.push({a:ka[i]||'ohne Angabe',o:ko[i]||'',s:+ks[i]||0,bpm:v?v[0]:null,d:v?v[1]:null,h:v?v[2]:null,p:v&&v[3]?v[3]:'',min:m.t/60,fl:F.some(f=>Math.abs(f.t-m.t)<=30)})})});
+ const agg=L=>{const pc={};L.forEach(e=>{if(e.p)pc[e.p]=(pc[e.p]||0)+1});const top=Object.entries(pc).sort((a,b)=>b[1]-a[1])[0];
+  return[L.length,awAvg(L.map(e=>e.s).filter(x=>x>0),1),awAvg(awNum(L,'bpm'),0),awAvg(awNum(L,'d'),1),awAvg(awNum(L,'h'),1),top?top[0]:'–',awAvg(awNum(L,'min'),1),L.length?Math.round(L.filter(e=>e.fl).length/L.length*100)+' %':'–',KO_OPT.map(k=>[k,L.filter(e=>e.o===k).length]).filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(' · ')||'–']};
+ const keys=[...new Set(E.map(e=>e.a))],rank=k=>{const i=KA_OPT.indexOf(k);return i>=0?[0,i]:k==='ohne Angabe'?[2,0]:[1,0]};
+ keys.sort((a,b)=>{const x=rank(a),y=rank(b);return x[0]-y[0]||x[1]-y[1]||a.localeCompare(b)});
+ const rows=keys.map(k=>[k,...agg(E.filter(e=>e.a===k))]);if(E.length)rows.push(['alle',...agg(E)]);
+ return{head:['Art','Anzahl','Ø Stärke','Ø BPM','Ø Tiefe','Ø Hub','häufigstes Muster','Ø Minute','mit Flüssigkeit','Wo'],rows}}
+function awRicht(S){const G={};S.forEach(({b})=>(b.mk||[]).forEach(m=>{if(m.k!=='up'&&m.k!=='dn')return;const v=m.v||null,p=v&&v[3]?v[3]:'–',t=v?AW_TEMPO.findIndex(([lim])=>v[0]<=lim):-1,key=p+'|'+t;const g=G[key]||(G[key]={p,t,u:0,d:0});if(m.k==='up')g.u++;else g.d++}));
+ const L=Object.values(G).sort((a,b)=>a.p<b.p?-1:a.p>b.p?1:a.t-b.t),sg=x=>(x>0?'+':'')+x;
+ const rows=L.map(g=>[g.p,g.t<0?'ohne Werte':AW_TEMPO[g.t][1],g.u,g.d,sg(g.u-g.d)]);
+ if(L.length){const u=L.reduce((s,g)=>s+g.u,0),d=L.reduce((s,g)=>s+g.d,0);rows.push(['alle','',u,d,sg(u-d)])}
+ return{head:['Muster','Tempo-Bereich','↑ näher','↓ raus','Saldo'],rows}}
+function awPlan(S){const G={};S.forEach(({b,pl})=>{if(!pl)return;const C=(b.mk||[]).filter(m=>m.k==='c').map(m=>m.t).sort((x,y)=>x-y),g=G[pl]||(G[pl]={n:[],first:[]});g.n.push(C.length);if(C.length)g.first.push(C[0]/60)});
+ return{head:['Test-Skript (Plan)','Läufe','Ø Min. 1. Höhepunkt','Höhepunkte je Lauf'],rows:Object.keys(G).map(k=>{const g=G[k];return[k,g.n.length,awAvg(g.first,1),g.n.join(' · ')+' (Ø '+awAvg(g.n,1)+')']})}}
+function awTable(T){const th='padding:4px 6px;border-bottom:1px solid #444;text-align:left;white-space:nowrap',td='padding:4px 6px;border-bottom:1px solid #333;white-space:nowrap';
+ return'<div style="overflow-x:auto;margin:4px 0 10px"><table style="border-collapse:collapse;font-size:13px"><tr>'+T.head.map(h=>'<th style="'+th+'">'+awEsc(h)+'</th>').join('')+'</tr>'+T.rows.map(r=>'<tr>'+r.map(c=>'<td style="'+td+'">'+awEsc(c)+'</td>').join('')+'</tr>').join('')+'</table></div>'}
+function auswRender(){const o=$('auswOut');if(!o)return;const S=awSet();$('auswMsg').textContent='';
+ if(!S.length){o.innerHTML='<p class="mut">Keine Berichte mit Ablauf in dieser Auswahl.</p>';return}
+ const A=awArt(S),R=awRicht(S),P=awPlan(S);
+ o.innerHTML='<div class="mut">'+S.length+' Bericht(e) mit Ablauf</div>'+
+  '<b>1. Höhepunkte nach Art</b>'+(A.rows.length?awTable(A):'<p class="mut">Keine Höhepunkte („Gekommen“) in dieser Auswahl.</p>')+
+  '<b>2. Richtung nach Block-Art</b>'+(R.rows.length?awTable(R):'<p class="mut">Keine ↑/↓-Marken.</p>')+
+  '<b>3. Nach Test-Skript</b>'+(P.rows.length?awTable(P):'<p class="mut">Keine Berichte aus einem Session-Plan.</p>')}
+function auswText(){const S=awSet();if(!S.length)return'Keine Berichte mit Ablauf in dieser Auswahl.';
+ const T=[['Höhepunkte nach Art',awArt(S)],['Richtung nach Block-Art (↑ näher / ↓ raus)',awRicht(S)],['Nach Test-Skript',awPlan(S)]];
+ const out=['Auswertung ('+$('auswF').value+', '+S.length+' Bericht(e) mit Ablauf)'];
+ T.forEach(([t,X])=>{out.push('',t+':');out.push(X.rows.length?X.head.join(' | ')+'\n'+X.rows.map(r=>r.join(' | ')).join('\n'):'–')});return out.join('\n')}
+function auswCopy(){const t=auswText(),m=$('auswMsg'),show=()=>{const a=$('auswTxt');a.value=t;a.classList.remove('hidden');a.select();m.textContent='Zwischenablage nicht verfügbar: Text unten markieren und kopieren.'};
+ try{navigator.clipboard.writeText(t).then(()=>{m.textContent='Kopiert ('+t.length+' Zeichen).'},show)}catch(e){show()}}
 function resetEv(){$('ev1').value='0';$('ev2').value='5';$('ev3').value='nein';$('ev5').value='keine';$('ev6').value='keine';$('ev7').value='';$('ev8').value='';$('ev4').value='';$('ev6w').textContent='';$('evout').value='';$('ev9').value='';$('ev10').value='';$('ev11').value='';$('ev12').value='';$('gtRep').classList.add('hidden')}
 const DURS=['20','30','45','60','q'],DURA=['20','30','45','60'],WAVES=['n','k','a'],ENZ=['z','o','a'],PRB=['a','s','n','o'],WUS=['n','k','l'],STILS=['n','s','d','x'],HAMV=ENZ,UMSV=['10','5','15','a'],UMSV2=['10','5','15','a','v'],TMODES=['r','2','1'],CGS=['z','j','n'],ARCS=['k','z','d','c'],ARCS13=['k','z','d','c','r','g'];   /* v7.22: Stufe 13 = Verlauf mit „Nur Cowgirl“ (3 Bit) */
 let curCode='';
@@ -1568,7 +1688,6 @@ function startCode(){
 }
 function copyCode(){const t=curCode;try{navigator.clipboard.writeText(t)}catch(e){}}
 let lim={sp:null,hm:35,dm:null,pos:null};
-/* 26.11.: EINE Stelle fuer die gueltigen Grenzen – waehrend der Session die Session-Grenzen (runLim), sonst lim (LIM0). Kein Umschalten von lim mehr. */
 function curLim(){return (running&&runLim)?runLim:lim}
 const DOGBASE=PCAT.filter(p=>p[1]==='d').map(p=>p[0]);
 function pickR(a,b){const mx=Math.min(curLim().sp||999,(CT&&CT.maxb)||999,cpMx());const L=RASTER.filter(v=>v>=a&&v<=b&&v<=mx);return L.length?pick(L):15}
@@ -1577,7 +1696,8 @@ function fx(p){const g=PG(p===undefined?(CP&&CP[0]):p);return !!(g&&g[3].fix)}
 function cpMx(){return CP&&CP[3].fix?95:(CP&&CP[3].wack?110:999)}
 function noHam(t){return !!(t&&t.maxb&&t.maxb<90)}
 function noMG(t){return !!(t&&t.maxb&&t.maxb<200)}
-function clampTier(tr){const mx=Math.min(curLim().sp||999,(CT&&CT.maxb)||999,cpMx());if(mx>=999)return tr;let i=TIERS.indexOf(tr);while(i>0&&TIERS[i].a>mx)i--;return TIERS[i]}
+function hCapI(){return(typeof ruth!=='undefined'&&ruth)?5:hEff<=1?2:hEff===2?3:5}
+function clampTier(tr){if(TIERS.indexOf(tr)>hCapI())tr=TIERS[hCapI()];const mx=Math.min(curLim().sp||999,(CT&&CT.maxb)||999,cpMx());if(mx>=999)return tr;let i=TIERS.indexOf(tr);while(i>0&&TIERS[i].a>mx)i--;return TIERS[i]}
 function limActive(l){return !!(l.sp||l.hm<35||l.dm||(l.pos&&l.pos.length))}
 function normS(x){return String(x).toLowerCase().replace(/[^a-zäöüß0-9]+/g,' ').trim()}
 /* ===== v7.14 (27.11.2026): N2 Auftrag (Partnerliste vom Mitspieler), N1 Schichtbericht, Protokoll „einfacher gemacht“ ===== */
@@ -1630,11 +1750,11 @@ function schLoad(b){if(!b)return;const k=schKey(b);
   if(k){let c=SCH.k[k];if(!c){const lab=String(b.label||'').replace(/^Partner \d+: /,'').replace(/ · .*$/,'');c=SCH.k[k]={lab:lab||KUN_N[b.kTp]||'Partner',tp:b.kTp,skip:0,fin:'',auf:!!(AUF.on&&AUF.on.ids&&AUF.on.ids.includes(b.kE))};SCH.ord.push(k)}
     if(b.kFin&&!c.fin){const f=(b.kSel&&b.kSel!=='auto')?b.kSel:(KUN_FD[b.kTp]||'');c.fin=f==='abbruch'?'durfte nicht kommen':(KUN_FK[f]||'ja')}}
   if(!b._sch){b._sch=1;if(b.edge)SCH.edges++}}
-function schEz(w){if(!running&&!ended)return;const b=blocks[idx];SCH.ez.push({t:fmt(elapsed),w,k:b&&b.kIdx?'Partner '+b.kIdx:''})}
+function schEz(w){if(!running&&!ended)return;const b=blocks[idx];try{slEv(w)}catch(e){}SCH.ez.push({t:fmt(SL.real),w,k:b&&b.kIdx?'Partner '+b.kIdx:''})}
 function schPause(on){if(on){SCH.pz={t:Date.now(),src:window.PZSRC||'du'}}else if(SCH.pz){const d=(Date.now()-SCH.pz.t)/1000;if(SCH.pz.src==='du'&&d>=5)schEz('Pause ('+schDur(d)+')');SCH.pz=null}}
 function schText(){const L=[],ab=!!st.aborted,cur=schKey(blocks[idx]);
   L.push((SCH.ord.length||AUF.on?'Schichtbericht ':'Sessionbericht ')+new Date().toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'})+(AUF.on?' – Auftrag „'+AUF.on.n+'“'+(AUF.on.f?' von '+AUF.on.f:''):''));
-  L.push('Status: '+(ab?'abgebrochen':'abgeschlossen')+' · Dauer '+fmt(elapsed)+(st.bmax?' · höchstes Tempo '+st.bmax+' BPM':''));
+  L.push('Status: '+(ab?'abgebrochen':'abgeschlossen')+' · Dauer '+fmt(SL.real)+(SL.sk?' (dazu '+fmt(SL.sk)+' übersprungen)':'')+(st.bmax?' · höchstes Tempo '+st.bmax+' BPM':''));
   const ks=SCH.ord.map(k=>SCH.k[k]);
   if(ks.length||AUF.on){{const na=ks.filter(c=>c.auf).length,nx=ks.length-na;L.push('Partner: '+ks.length+(AUF.on?' (aus dem Auftrag '+na+' von '+AUF.on.cnt+(nx?', dazu '+nx:'')+')':''))}
     SCH.ord.forEach((k,i)=>{const c=SCH.k[k],st2=ab&&k===cur?'abgebrochen':c.skip?'gekürzt ('+c.skip+'× übersprungen)':'erledigt';L.push(' '+(i+1)+'. '+c.lab+(AUF.on&&!c.auf?' (dazu)':'')+' – '+st2+(c.fin?' · Finish: '+c.fin:''))});
@@ -1698,6 +1818,119 @@ function wizClose(){$('wiz').classList.add('hidden')}
 function wizOpen(){$('wiz').classList.remove('hidden');wizUi();$('wiz').scrollIntoView({behavior:'smooth'})}
 function advApply(){const on=$('uiadv').value==='1';document.body.classList.toggle('simple',!on);$('advbtn').textContent=on?'Weniger Einstellungen':'Alle Einstellungen zeigen'}
 function advToggle(){$('uiadv').value=$('uiadv').value==='1'?'':'1';saveSettings();advApply()}
+let SL={e:[],cur:null,real:0,pz:0,gt:0,sk:0,mk:[],sg:[],ka:[],ko:[],ks:[],kd2:[]};
+const SL_BW={g:'gut',n:'nicht gut',s:'zu sanft',h:'zu hart',f:'zu früh',l:'zu lang',k:'zu kurz'},SL_HARD=['Peak','Burst','Extrem','Hammer'];
+const slN=(x,d)=>(+x).toFixed(d===undefined?1:d).replace('.',',');
+function slReset(){try{kwClose()}catch(e){}SL={e:[],cur:null,real:0,pz:0,gt:0,sk:0,mk:[],sg:[],ka:[],ko:[],ks:[],kd2:[]};const b=$('slBox');if(b)b.classList.add('hidden');['evG','evA','evV','evP'].forEach(i=>{if($(i))$(i).value=''});const kb=$('kaList');if(kb)kb.textContent='';const kx=$('kaBox');if(kx)kx.classList.add('hidden')}
+function slVals(b){   /* aktuelle Werte: mit M5 = dort eingestellt (inkl. Hand), sonst Vorgabe; Tiefe in cm im Koerper */
+ const j=AU.last||{},m5=b.type==='go'&&b.rs!==undefined&&auOn()&&j.s!==undefined,bs=baseMm(),r={b:b.bpm||0,d:+b.depth||0,h:+b.hub||0,x:b.sx!==undefined?b.sx:snSensNum(b.sens),p:b.pat||'',m5:m5?1:0};
+ if(m5){const d=j.sdm>=0?j.sdm:j.d*AU_MM,h=j.shm>=0?j.shm:j.h*AU_MM;if(Number.isFinite(d))r.d=(d+bs)/10;if(Number.isFinite(h))r.h=h/10;
+  if(SFR.r){const F=SF.byId(SFR.id);r.p='Form '+(F?F[2]:SFR.id);r.x=0}else{if(j.s>=0)r.b=j.s;if(j.x!==undefined)r.x=j.x;r.p=Object.keys(AU_PAT).find(k=>AU_PAT[k]===j.pt)||r.p}}
+ return r}
+function slClose(w){const c=SL.cur;if(!c)return;if(!c.o.end)c.o.end=c.left<=1||c.o.k==='gate'?'fertig':(w||'vorzeitig gewechselt');SL.cur=null}
+function slLoad(b){
+ if(!b){slClose();return}
+ if(SL.cur&&SL.cur.b===b){if(b.dur)SL.cur.left=left;return}   /* gleicher Block neu geladen (Zu hart/Mehr/M5 zurueck) */
+ slClose();if(SL.e.length>=500)return;
+ const T=b.tgt||{},go=b.type==='go'&&b.rs!==undefined,k=b.type==='go'?(b.anl?'anl':'go'):b.type,bm=Math.max(+b.bpm||0,+T.rs||0,...((b.ramp||[]).map(r=>+r.bpm||0)));
+ const o={t:SL.real,d:0,p:b.dur||0,k,l:String(b.label||(b.type==='pause'?(b.edge?'Edge':b.denial?'Verweigerung':b.raus?'Raus':'Pause'):b.type==='gate'?'Stopp-Karte: '+String(b.note||'').slice(0,80):b.tier||b.type)),r:b.tier||''};
+ if(b.plan)o.q='Plan';
+ if(b.edge)o.eg=1;
+ if(b.type==='go'||b.type==='cow'){o.pos=b.pos||'';o.toy=b.toy||'';o.z=[bm,+(go&&T.rt!==undefined?(T.rt*2.45+baseMm())/10:+b.depth||0).toFixed(1),+(go&&T.rh!==undefined?T.rh*2.45/10:+b.hub||0).toFixed(1)]}
+ SL.e.push(o);SL.cur={b,o,left:b.dur||0,n:0,sb:0,sv:0}}
+/* jede gezaehlte Sekunde: 0 = Block laeuft, 1 = Umstellen */
+function slTick(u){SL.real++;if(u)SL.um=(SL.um||0)+1;const c=SL.cur;if(!c)return;const o=c.o,b=c.b;if(u||blocks[idx]!==b)return;
+ o.d++;c.left=left;if(b.type!=='go'&&b.type!=='cow')return;
+ const v=slVals(b);if(v.m5&&o.d<=2&&left>0)return;   /* Rueckmeldung der M5 kommt verzoegert: erste 2 s waeren noch der alte Block */
+ c.n++;c.sb+=v.b;c.sv+=v.h*v.b/3000;
+ const R=x=>+x.toFixed(1);
+ {const p=SL.pv,q={b:v.b,h:v.h,d:v.d,p:(v.p||'')+(v.x?' '+v.x:'')};if(p){const dv=[];if(Math.abs(v.b-p.b)>=5)dv.push(p.b+'→'+v.b+' BPM');if(Math.abs(v.d-p.d)>=1)dv.push('Tiefe '+slN(R(p.d))+'→'+slN(R(v.d)));if(Math.abs(v.h-p.h)>=1)dv.push('Hub '+slN(R(p.h))+'→'+slN(R(v.h)));if(q.p!==p.p)dv.push('Muster → '+(q.p||'-'));if(dv.length){SL.chg={t:SL.real,s:dv.join(', ')};SL.pv=q}}else SL.pv=q}
+ if(!o.b){o.b=[v.b,v.b,v.b,v.b];o.dt=[R(v.d),R(v.d)];o.h=[R(v.h),R(v.h)];o.m=[];if(v.m5)o.m5=1}
+ o.b[1]=v.b;o.b[2]=Math.min(o.b[2],v.b);o.b[3]=Math.max(o.b[3],v.b);
+ o.dt=[Math.min(o.dt[0],R(v.d)),Math.max(o.dt[1],R(v.d))];o.h=[Math.min(o.h[0],R(v.h)),Math.max(o.h[1],R(v.h))];
+ if(v.b>90)o.s9=(o.s9||0)+1;if(v.b>120)o.s12=(o.s12||0)+1;
+ if(v.p){let m=o.m.find(x=>x[0]===v.p);if(!m&&o.m.length<6)o.m.push(m=[v.p,0,v.x]);if(m){m[1]++;m[2]=v.x}}
+ o.av=Math.round(c.sb/c.n);o.ms=+(c.sv/c.n).toFixed(2)}
+function slIdle(){if(gating){SL.gt++;if(SL.cur)SL.cur.o.d++}else{SL.pz++;if(SL.cur)SL.cur.o.pz=(SL.cur.o.pz||0)+1}}
+function slSkip(){SL.sk+=left;if(SL.cur)SL.cur.o.end='übersprungen'}
+function slEv(w){if(/^Übersprungen/.test(w))return;if(/^Vorzeitig beendet|^Abbruch/.test(w)){if(SL.cur)SL.cur.o.end='Session beendet';return}
+ const c=SL.cur;if(c&&(c.o.ev=c.o.ev||[]).length<12)c.o.ev.push([SL.real,w])}
+const SL_MK={g:'Gut',n:'Nicht gut',d:'Kurz davor',f:'Flüssigkeit',c:'Gekommen (Höhepunkt)',u:'Harndrang',up:'↑ näher',dn:'↓ raus'};
+function slMark(k,btn){if(prepping||!SL.e.length)return;const c=SL.cur,o=c?c.o:SL.e[SL.e.length-1],v=c&&(c.b.type==='go'||c.b.type==='cow')?slVals(c.b):null;
+ if(SL.mk.length<200)SL.mk.push({t:SL.real,k,l:o.l,n:SL.e.indexOf(o)+1,v:v?[v.b,+v.d.toFixed(1),+v.h.toFixed(1),v.p,v.x]:null,c:SL.chg&&SL.real-SL.chg.t<=60?[SL.real-SL.chg.t,SL.chg.s]:null});
+ if(k==='g'||k==='n')o.bw=k;
+ if(k==='c'){try{kwOpen(SL.mk.filter(x=>x.k==='c').length-1)}catch(e){}}
+ if(btn){const t=btn.dataset.t||(btn.dataset.t=btn.textContent);btn.textContent='Gemerkt ✓';clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=t},1500)}}
+function slData(){if(!SL.e.length)return null;const g=id=>{const e=$(id);return e?(e.type==='checkbox'?e.checked:e.value):''},vs=document.querySelector('h1 span');
+ return{v:1,ver:vs?vs.textContent:'',real:SL.real,pz:SL.pz,gt:SL.gt,um:SL.um||0,sk:SL.sk,mk:SL.mk.slice(),sg:(SL.sg||[]).slice(),
+  ein:{sp:g('gsp'),t:g('gtfc'),h:g('ghbc'),h140:g('hc140c'),hv:g('hubv'),gw:g('gwOn'),abl:g('abl'),spot:g('spot')},
+  bog:{g:g('evG'),h:({s:'zu weich',p:'passt',h:'zu hart'})[g('ev11')]||'',a:g('evA'),v:g('evV'),p:g('evP'),ka:(SL.ka||[]).slice(0,SL.mk.filter(x=>x.k==='c').length),ks:Array.from({length:SL.mk.filter(x=>x.k==='c').length},(_,i)=>(SL.ks||[])[i]||0),kd2:Array.from({length:SL.mk.filter(x=>x.k==='c').length},(_,i)=>(SL.kd2||[])[i]||''),ko:Array.from({length:SL.mk.filter(x=>x.k==='c').length},(_,i)=>(SL.ko||[])[i]||'')},    e:SL.e.map(o=>Object.assign({},o))}}
+function slPat(m){return m.map(x=>x[0]+(x[2]?' '+(x[2]>0?'+':'')+x[2]:'')).join(' → ')}
+function slRng(a){return a[0]===a[1]?slN(a[0]):slN(a[0])+'–'+slN(a[1])}
+function slText(B){const L=[],E=B.e,go=E.filter(o=>o.b&&(o.k==='go'||o.k==='anl')),mS=go.reduce((a,o)=>a+(o.b[3]>0?o.d:0),0),W=(f)=>mS?go.reduce((a,o)=>a+(o.b[3]>0?f(o)*o.d:0),0)/mS:0,pc=x=>mS?Math.round(x/mS*100)+' %':'0 %';
+ const cnt=w=>E.filter(o=>o.end===w).length,mk=k=>B.mk.filter(x=>x.k===k).length;
+ L.push('--- Vergleichswerte (nur echte Laufzeit)');
+ L.push('Version: '+B.ver);
+ L.push('Echte Laufzeit: '+fmt(B.real)+' | Maschine lief: '+fmt(mS)+' | Pausen: '+fmt(B.pz)+' | Stopp-Karten: '+fmt(B.gt)+(B.um?' | Umstellen von Hand: '+fmt(B.um):'')+' | übersprungene Zeit: '+fmt(B.sk));
+ const n=E.filter(o=>o.k!=='gate').length;L.push('Abschnitte: '+n+' | übersprungen '+cnt('übersprungen')+(cnt('vorzeitig gewechselt')?' | vorzeitig gewechselt '+cnt('vorzeitig gewechselt'):''));
+ const tr={};go.forEach(o=>{if(o.b[3]>0){const k=o.k==='anl'?'Hochfahren':o.r||'?';tr[k]=(tr[k]||0)+o.d}});
+ L.push('Zeit je Stufe: '+(Object.entries(tr).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+fmt(v)+' ('+pc(v)+')').join(', ')||'-'));
+ const pt={};go.forEach(o=>{if(o.b[3]>0)o.m.forEach(m=>{pt[m[0]]=(pt[m[0]]||0)+m[1]})});const pS=Object.values(pt).reduce((a,b)=>a+b,0)||1;
+ L.push('Zeit je Muster: '+(Object.entries(pt).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+Math.round(v/pS*100)+' %').join(', ')||'-'));
+ const sum=k=>go.reduce((a,o)=>a+(o[k]||0),0);
+ L.push('Ø '+Math.round(W(o=>o.av||0))+' BPM | Ø Hub-Tempo '+slN(W(o=>o.ms||0),2)+' m/s | über 90 BPM: '+pc(sum('s9'))+' | über 120 BPM: '+pc(sum('s12')));
+ const hd=E.filter(o=>SL_HARD.includes(o.r)&&o.d>0);let best=0,run=0;E.forEach(o=>{if(o.k==='gate')return;if(SL_HARD.includes(o.r)){run+=o.d;best=Math.max(best,run)}else if(o.k!=='anl')run=0});
+ L.push('Harte Abschnitte (Peak/Burst/Extrem/Hammer): '+hd.length+(hd.length?' | erster bei '+fmt(hd[0].t)+' | längster am Stück '+fmt(best):''));
+ L.push('Gemerkt: gut '+mk('g')+', nicht gut '+mk('n')+', kurz davor '+mk('d')+', Flüssigkeit '+mk('f')+', gekommen (Höhepunkt) '+mk('c')+', Harndrang '+mk('u')+', näher '+mk('up')+', raus '+mk('dn'));
+ const i=B.ein,HV={c:'vorsichtig',n:'normal',m:'mehr',p:'Porno-Spitze'};
+ L.push('Grenzen: Speed '+(i.sp||'–')+' BPM, Tiefe '+(i.t||'–')+' cm, Hub '+(i.h||'–')+' cm, Hub ab 140 BPM '+(i.h140||'–')+' cm | Hub-Tempo '+(HV[i.hv]||i.hv)+' | Gewöhnung '+(i.gw?'an':'aus')+' | Ablauf '+(i.abl==='n'?'natürlich':'wie bisher')+' | Spot '+(i.spot||'–'));
+ L.push('','--- Ablauf (Zeit = echte Laufzeit, Tiefe im Körper, Werte '+(go.some(o=>o.m5)?'laut M5':'laut Vorgabe, ohne M5')+')');
+ let lp='',lt='';E.forEach((o,j)=>{
+  if(o.pos!==undefined&&(o.pos!==lp||o.toy!==lt)){lp=o.pos;lt=o.toy;L.push('['+(lt||'-')+' | '+(lp||'-')+']')}
+  let s=(j+1)+'. '+fmt(o.t)+' '+o.l+(o.r&&o.k==='go'&&o.l.indexOf(o.r)<0?' ('+o.r+')':'')+(o.q?' ['+o.q+']':'')+' | '+fmt(o.d)+(o.k!=='gate'&&o.end&&o.end!=='fertig'?' von '+fmt(o.p)+', '+o.end:'')+(!o.end?', läuft noch':'');
+  if(o.b){s+=' | '+(o.m.length?slPat(o.m)+' | ':'')+'BPM '+(o.b[2]===o.b[3]?o.b[0]:o.b[0]+'→'+o.b[1]+' ('+o.b[2]+'–'+o.b[3]+', Ø '+o.av+')')+' | Tiefe '+slRng(o.dt)+' | Hub '+slRng(o.h)+' cm | '+slN(o.ms||0,2)+' m/s'}
+  if(o.z&&o.k!=='anl'&&(!o.b||(o.end!=='fertig'&&o.b[3]<o.z[0])))s+=' | Ziel war '+o.z[0]+' BPM, Tiefe '+slN(o.z[1])+', Hub '+slN(o.z[2]);
+  if(o.pz)s+=' | Pause '+fmt(o.pz);if(o.bw)s+=' | BEWERTUNG: '+(SL_BW[o.bw]||o.bw);L.push(s);
+  const X=(o.ev||[]).map(x=>[x[0],x[1]]).concat(B.mk.filter(x=>x.n===j+1).map(x=>[x.t,'>> '+SL_MK[x.k]+(x.v?' (bei '+x.v[0]+' BPM, Tiefe '+slN(x.v[1])+', Hub '+slN(x.v[2])+(x.v[3]?', '+x.v[3]+(x.v[4]?' '+(x.v[4]>0?'+':'')+x.v[4]:''):'')+')':'')+(x.c?' · '+x.c[0]+' s nach '+x.c[1]:'')]));
+  X.sort((a,b)=>a[0]-b[0]).forEach(x=>L.push('    '+fmt(x[0])+' '+x[1]));
+  {const u=B.mk.filter(x=>x.n===j+1&&x.k==='up').length,d=B.mk.filter(x=>x.n===j+1&&x.k==='dn').length;if(u||d)L.push('    Richtung: ↑'+u+' ↓'+d)}});
+ {const NG=B.mk.filter(x=>x.k==='n');if(NG.length||E.some(o=>o.bw==='n')){L.push('','--- Nicht gut – bitte erklären (warum?)');
+  E.forEach((o,j)=>{const m=NG.filter(x=>x.n===j+1);if(o.bw==='n'||m.length)L.push((j+1)+'. '+fmt(o.t)+' '+o.l+(m.length?' | gedrückt '+m.map(x=>fmt(x.t)+(x.c?' ('+x.c[0]+' s nach '+x.c[1]+')':'')).join(', '):' | Bewertung nicht gut')+' | warum: ')})}}
+ {const C=B.mk.filter(x=>x.k==='c');if(C.length){const ka=(B.bog&&B.bog.ka)||[],ko=(B.bog&&B.bog.ko)||[],ks=(B.bog&&B.bog.ks)||[],kd=(B.bog&&B.bog.kd2)||[];L.push('','--- Höhepunkte – Art');
+  C.forEach((x,i)=>L.push((i+1)+'. '+fmt(x.t)+(x.v?' (bei '+x.v[0]+' BPM, Tiefe '+slN(x.v[1])+', Hub '+slN(x.v[2])+(x.v[3]?', '+x.v[3]:'')+')':'')+' | Was: '+(ka[i]||'')+' | Wo: '+(ko[i]||'')+' | Stärke: '+(ks[i]||'')+(kd[i]?' | gesagt: „'+kd[i]+'“':'')))}}
+ return L.join('\n')}
+const KA_OPT=['ein Schub','mehrere Kontraktionen','Zittern/Welle','nur Flüssigkeit','weiß nicht'],KO_OPT=['Spot','Blase','innen (Bauch)','unklar'];
+function kaUi(){
+ const bx=$('kaBox'),l=$('kaList');if(!bx||!l)return;const C=SL.mk.filter(x=>x.k==='c');SL.ka=SL.ka||[];SL.ko=SL.ko||[];l.textContent='';bx.classList.toggle('hidden',!C.length);
+ C.forEach((m,i)=>{const d=document.createElement('label'),s=document.createElement('select');d.style.cssText='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #333';
+  const t=document.createElement('span');t.textContent='Höhepunkt '+(i+1)+' (bei '+fmt(m.t)+'):';
+  [''].concat(KA_OPT).forEach(v=>{const q=document.createElement('option');q.value=v;q.textContent=v||'–';s.appendChild(q)});s.value=SL.ka[i]||'';s.style.fontSize='16px';
+  s.onchange=()=>{SL.ka[i]=s.value;$('evout').value=evalText()};
+  const sw=document.createElement('select');[''].concat(KO_OPT).forEach(v=>{const q=document.createElement('option');q.value=v;q.textContent=v||'Wo –';sw.appendChild(q)});sw.value=SL.ko[i]||'';sw.style.fontSize='16px';
+  sw.onchange=()=>{SL.ko[i]=sw.value;$('evout').value=evalText()};
+  const s2=document.createElement('select');[0,1,2,3,4,5].forEach(v=>{const q=document.createElement('option');q.value=v;q.textContent=v?'Stärke '+v:'Stärke –';s2.appendChild(q)});s2.value=SL.ks[i]||0;s2.style.fontSize='16px';
+  s2.onchange=()=>{SL.ks[i]=+s2.value;$('evout').value=evalText()};
+  d.append(t,s,sw,s2);l.appendChild(d)})}
+window.addEventListener('scroll',()=>{const b=$('kwBox');if(b&&!b.classList.contains('hidden'))kwPlace()},{passive:true});
+function kwClose(){const b=$('kwBox');clearTimeout(SL.kwT);if(SL.kw)SL.kw=null;if(b)b.classList.add('hidden')}
+function kwPlace(){const b=$('kwBox');if(!b)return;const hit=()=>{const r=b.getBoundingClientRect();return['hardbtn','pbtn','endbtn'].filter(id=>{const e=$(id);if(!e||!e.offsetParent)return false;const q=e.getBoundingClientRect();return q.width&&q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right}).length};
+ b.style.top='0';b.style.bottom='auto';const a=hit();if(a){b.style.top='auto';b.style.bottom='0';if(hit()>=a){b.style.top='0';b.style.bottom='auto'}}}
+const KA_DESC={'ein Schub':'einmal zusammenziehen, pressen, Drang','mehrere Kontraktionen':'mehrmals hintereinander','Zittern/Welle':'Beine oder innen, hält an','nur Flüssigkeit':'läuft, ohne Gipfel','weiß nicht':'unklar'},
+ KS_DESC={1:'kaum',2:'klein',3:'deutlich',4:'stark, Kopf weg',5:'das Stärkste'};
+function kwOpen(i){const b=$('kwBox');if(!b||i<0)return;SL.ka=SL.ka||[];SL.ko=SL.ko||[];SL.ks=SL.ks||[];clearTimeout(SL.kwT);SL.kw={i};$('kwT').textContent='Höhepunkt '+(i+1)+' – wie war es?';
+ const A=$('kwA'),W=$('kwW'),S=$('kwS');
+ const mk=(par,txt,sel,fn,sub)=>{const e=document.createElement('button');e.className='s';e.textContent=txt;if(sub){const q=document.createElement('div');q.textContent=sub;q.style.cssText='font-size:11px;line-height:1.2;color:#ddd;font-weight:normal;margin-top:1px';e.appendChild(q)}e.style.cssText='min-height:48px;margin:0;font-size:15px;line-height:1.2;padding:3px 4px;background:#33333d;color:#fff;border:1px solid #777'+(sel?';outline:3px solid #4caf50;outline-offset:-3px':'');e.onclick=fn;par.appendChild(e)};
+ const draw=()=>{A.textContent='';W.textContent='';S.textContent='';KA_OPT.forEach(v=>mk(A,v,SL.ka[i]===v,()=>{SL.ka[i]=v;done()},KA_DESC[v]));KO_OPT.forEach(v=>mk(W,v,SL.ko[i]===v,()=>{SL.ko[i]=v;done()}));[1,2,3,4,5].forEach(v=>mk(S,String(v),SL.ks[i]===v,()=>{SL.ks[i]=v;done()}));if(!$('kwL')){const q=document.createElement('div');q.id='kwL';q.textContent='1 kaum · 2 klein · 3 deutlich · 4 stark · 5 das Stärkste';q.style.cssText='font-size:12px;color:#ddd;margin:2px 0 0';S.insertAdjacentElement('afterend',q)}};
+ const done=()=>{draw();try{$('evout').value=evalText()}catch(e){}};
+ draw();b.classList.remove('hidden');b.scrollTop=0;kwPlace()}
+function slUi(){try{kaUi()}catch(e){}const bx=$('slBox'),l=$('slList');if(!bx||!l)return;const R=SL.e.map((o,i)=>[o,i]).filter(([o])=>o.k!=='gate'&&o.k!=='anl'&&o.d>=5);bx.classList.toggle('hidden',!R.length);l.textContent='';
+ R.forEach(([o])=>{const d=document.createElement('label'),s=document.createElement('select');d.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #333';
+  const t=document.createElement('span');t.textContent=fmt(o.t)+' '+o.l+(o.b?' · '+o.b[3]+' BPM · Hub '+slN(o.h[1]):'')+' · '+fmt(o.d);
+  [['','–']].concat(Object.entries(SL_BW)).forEach(([v,n])=>{const q=document.createElement('option');q.value=v;q.textContent=n;s.appendChild(q)});s.value=o.bw||'';s.style.fontSize='16px';
+  s.onchange=()=>{if(s.value)o.bw=s.value;else delete o.bw;$('evout').value=evalText()};d.append(t,s);l.appendChild(d)})}
+/* Berichte speichern; wird der Speicher knapp, verlieren zuerst die aeltesten Berichte den Ablauf (Rest bleibt). true = gespeichert */
+function histPut(h){h=h.slice(-100);for(;;){try{localStorage.setItem('maschine_reports',JSON.stringify(h));return true}catch(e){
+  const x=h.find((y,i)=>i<h.length-1&&y.r&&y.r.bl);if(!x)return false;delete x.r.bl;try{x.t=textFromData(x.r)}catch(e2){}}}}
 function startMain(){
  if(!wizDone()){alertMsg('Erst die Ersteinrichtung abschließen (oben).');wizOpen();return}
  AUF.on=null;
@@ -1709,8 +1942,8 @@ function repData(){
  const man=st.manual===true;
  const T=blocks.reduce((a,b)=>a+b.dur,0);
  const o={v:1,d:new Date().toISOString(),sid:man?'':st.sid,pt:man?{}:Object.fromEntries(Object.entries(st.pt).map(([k,v])=>[k,{min:Math.round(v.sec/6)/10,pos:[...v.pos],bmax:v.bmax,pat:[...v.pat]}])),src:man?'manuell':'generator',code:man?'':curCode,
-  mode:man?'':(st.ruth?'gnadenlos':'normal'),arc:man?'':st.arc,rnd:man?'':(st.rnd||''),hubv:man?'':$('hubv').value,prosv:man?'':$('pros').value,kund:(!man&&st.kund)?{plan:st.kund.length,served:st.kMax||0,types:st.kund.slice(0,st.kMax||0)}:null,dog:!!st.dog,ext:!!st.ext,bur:!!st.bur,hart:man?null:st.hart,rot:!!st.rot,endl:!!st.endl,quick:!!st.quick,
-  status:man?'manuell':(snapStand||standText()),dur:man?'':fmt(elapsed),planned:man?'':(st.endl&&!finDone?fmt(elapsed):fmt(T)),hot:st.hot,
+  mode:man?'':(st.ruth?'gnadenlos':'normal'),arc:man?'':st.arc,rnd:man?'':(st.rnd||''),hubv:man?'':$('hubv').value,prosv:man?'':$('pros').value,kph:man?'':KPH_INFO,kund:(!man&&st.kund)?{plan:st.kund.length,served:st.kMax||0,types:st.kund.slice(0,st.kMax||0)}:null,dog:!!st.dog,ext:!!st.ext,bur:!!st.bur,hart:man?null:st.hart,rot:!!st.rot,endl:!!st.endl,quick:!!st.quick,
+  status:man?'manuell':(snapStand||standText()),dur:man?'':fmt(SL.real||elapsed),planned:man?'':(st.endl&&!finDone?fmt(elapsed):fmt(T)),hot:st.hot,kd:man?0:SL.mk.filter(x=>x.k==='d').length,
   toys:[...st.toys],cow:st.cow,pos:[...st.pos],pat:[...st.pat],bmin:st.bmax?st.bmin:null,bmax:st.bmax||null,
   hard:st.goS?Math.round(st.hardS/st.goS*100):0,
   zuhart:man?0:(st.zuhart||0),mehr:man?0:(st.mehr||0),laenger:man?0:(st.laenger||0),hfb:$('ev11').value,pl:(!man&&st.pl)?{n:st.pl.n,f:st.pl.f,notes:st.pl.notes,v:st.pl.v,v0:st.pl.v0}:null,gt:(!man&&st.gtT&&st.gtT.length)?{toy:st.gtToy,t:st.gtT.slice(),res:$('ev12').value}:null,stufe:+$('ev1').value,level:+$('ev2').value,fl:$('ev3').value,menge:$('ev5').value,besch:$('ev6').value,
@@ -1719,6 +1952,7 @@ function repData(){
  if(o.au&&st.sfS){o.au.sfS=st.sfS;o.au.sfN=st.sfN}
  if(!man&&st.fern)o.fern=st.fern;
  if(!man&&SCH.txt)o.sch=SCH.txt;
+ if(!man){try{const bl=slData();if(bl)o.bl=bl}catch(e){}}
  o.ramp=(!man&&st.goS)?Math.round((st.rampS||0)/st.goS*100):null;
  return o;
 }
@@ -1732,12 +1966,13 @@ function textFromData(r){
  if(r.ramp!==null&&r.ramp!==undefined)L.push('Hochfahren: '+r.ramp+' % der Maschinenzeit');
  if(r.fern){const f=r.fern,m=f.offMax||{};L.push('Mitspieler: härter '+(f.hart||0)+'×, sanfter '+(f.sanft||0)+'×, Edge '+(f.kante||0)+'×, verlängert '+(f.ext||0)+'×, nächster Block '+(f.next||0)+'×, Form '+(f.form||0)+'×, Pause '+(f.pause||0)+'×'+(f.fin?', Finale':'')+(f.h1?', Härte '+f.h0+' → '+f.h1:'')+' | max. Verschiebung Tempo '+(m.p||0)+' %, Tiefe '+(m.d||0)+' cm, Hub '+(m.h||0)+' cm')}
  if(r.au){L.push('Automatik (M5): '+(r.au.sfS?'Streaming-Formen '+Math.round(r.au.sfS/60)+' min ('+Object.entries(r.au.sfN||{}).map(([k,v])=>k+' '+v+'×').join(', ')+') | ':'')+(r.au.hand.length?r.au.hand.length+' Hand-Änderung(en)':'keine Hand-Änderungen')+(r.au.holds?' | '+r.au.holds+'× Pause an der M5':'')+(r.au.lost?' | '+r.au.lost+'× Verbindung weg':''));r.au.hand.slice(0,12).forEach(h=>L.push('  Hand: '+h))}
+if(r.kph)L.push(r.kph);
  if(r.zuhart)L.push('Zu hart gedrückt: '+r.zuhart+'×');if(r.mehr)L.push('Mehr gedrückt: '+r.mehr+'×');if(r.laenger)L.push('Länger gedrückt: '+r.laenger+'×');
  if(r.hfb)L.push('Härte war: '+({s:'zu sanft',p:'passend',h:'zu hart'}[r.hfb]||r.hfb));
  if(r.kund)L.push('Partner bedient: '+r.kund.served+(r.endl?'':' von '+r.kund.plan)+(r.kund.types.length?' ('+r.kund.types.join(', ')+')':''));
   if(r.code)L.push('Code: '+r.code);
    L.push('Status: '+r.status);
-  L.push('Dauer: '+r.dur+' (geplant '+r.planned+') | Kurz vorm Kommen: '+r.hot);
+  L.push('Dauer: '+r.dur+' (geplant '+r.planned+') | Cool-down-Knopf: '+r.hot+' | Kurz davor gemerkt: '+(r.kd!==undefined?r.kd:((r.bl&&r.bl.mk)||[]).filter(x=>x.k==='d').length));
   L.push('Toys Maschine: '+(r.toys.join(', ')||'-'));
   L.push('Cowgirl: '+(r.cow||'nein'));
   L.push('Stellungen: '+(r.pos.join(' / ')||'-'));
@@ -1750,13 +1985,15 @@ function textFromData(r){
  if(r.ausl)L.push('Auslöser: '+r.ausl);
  if(r.man)L.push('Manuell: '+r.man);
  L.push('Notiz: '+(r.note||'-'));
- if(r.sch)L.push('','--- '+r.sch);
+ if(r.bl){const b=r.bl.bog||{};if(b.g||b.h||b.a||b.v||b.p)L.push('Session gut (1–5): '+(b.g||'-')+' | Härte: '+(b.h||'-')+' | Abwechslung: '+(b.a||'-')+' | Verlauf: '+(b.v||'-')+' | Gegenüber: '+(b.p||'-'))}
+ if(r.sch&&(!r.bl||/^Schichtbericht/.test(r.sch)))L.push('','--- '+r.sch);
+ if(r.bl)try{L.push('',slText(r.bl))}catch(e){L.push('Ablauf: Fehler '+e.message)}
  return L.join('\n');
 }
 function evalText(){return textFromData(repData())}
 function manualReport(){
  st=newSt();st.manual=true;snapStand='manuell';
- $('eval').classList.remove('hidden');$('evout').value=evalText();
+ $('eval').classList.remove('hidden');$('evout').value=evalText();try{if(st&&!st.manual)slUi();else $('slBox').classList.add('hidden')}catch(e){}
  try{$('eval').scrollIntoView({behavior:'smooth'})}catch(e){}
 }
 function copyJson(){
@@ -1783,6 +2020,7 @@ function tierText(b){if(b.tier==='Anlauf')return ruth?'':'Hochfahren: Werte stei
 function rS(v){return v+' BPM'}
 function rCm(u){return ((+u||0)*0.245).toFixed(1).replace('.',',')+' cm'}
 function rT(u){return rCm(u)}
+function rTk(u){return (Math.max(0,(+u||0)*2.45+baseMm())/10).toFixed(1).replace('.',',')+' cm (im Körper)'}
 function rH(u){return rCm(u)}
 function remLine(b){return 'M5: Speed '+rS(b.rs)+' · Tiefe '+rT(b.rt)+' · Hub '+rH(b.rh)}
 function umsDone(){
@@ -1958,6 +2196,7 @@ function auTx(txt){
 }
 function auW(txt,src){
  if(!AU.cmd)return AU.q;
+ if(txt==='ON'&&window.SWSTOP){auLog('ON gesperrt (Sperre aktiv)');return AU.q}
  txt=auTx(txt);
  /* v7.12d: zuletzt gesendete Werte NACH der Umrechnung merken (mm/BPM) – auch aus Mitspielen/Direkt (DM:/HM:/B: direkt) */
  {const m=/^(DM|HM|B):(\d+(?:\.\d+)?)$/.exec(txt);if(m){AU.tx=AU.tx||{};AU.tx[m[1]]=+m[2];if(m[1]==='DM'&&AU.mov&&AU.toyNow){AU.maxDM=AU.maxDM||{};AU.maxDM[AU.toyNow]=Math.max(AU.maxDM[AU.toyNow]||0,+m[2])}}if(txt==='ON')AU.mov=true;else if(txt==='OFF')AU.mov=false}   // v7.12f: tiefste gestossene Tiefe je Toy (Session)
@@ -2036,11 +2275,10 @@ function auErrTxt(e){
 function auRunUi(){
  if(!$('aurun'))return;
  const j=AU.last||{};
- $('aurtxt').textContent=!AU.connected?'getrennt':AU.lost?(auLostMode()==='W'?'Verbindung weg – M5 läuft weiter. Mitte an der M5 = Pause.':auLostMode()==='S'?'Verbindung weg – M5 fährt sanft auf 30 BPM.':'Verbindung weg – M5 pausiert.'):AU.waitStart||AU.resumeWait?'Auf dem M5-Display BESTAETIGEN antippen':j.hold?'PAUSE an der M5 – Mitte = weiter':j.g?'steuert'+(j.ov?' (Hand-Werte bis Blockende)':''):'bereit';
+ $('aurtxt').textContent=!AU.connected?'getrennt':AU.lost?(auLostMode()==='W'?'Verbindung weg – läuft die M5 noch, läuft sie weiter (Mitte = Pause). Ist die M5 aus, stoppt die Maschine.':auLostMode()==='S'?'Verbindung weg – läuft die M5 noch, fährt sie sanft auf 30 BPM. Ist die M5 aus, stoppt die Maschine.':'Verbindung weg – läuft die M5 noch, pausiert sie. Ist die M5 aus, stoppt die Maschine.'):AU.waitStart||AU.resumeWait?'Auf dem M5-Display BESTAETIGEN antippen':j.hold?'PAUSE an der M5 – Mitte = weiter':j.g?'steuert'+(j.ov?' (Hand-Werte bis Blockende)':''):'bereit';
  $('aurbtn').classList.toggle('hidden',!AU.lost);
  $('aurfbtn').classList.toggle('hidden',!(AU.connected&&!AU.lost&&!j.g));   /* v7.44c: Freigabe selbst holen, wenn sie fehlt (z. B. neue Session) */
 }
-/* Fehlerbehandlung (Beitrag D4rkS1gns, 12.12.): verstaendliche Bluetooth-Fehler, Knopf waehrend Verbinden gesperrt */
 async function auConnect(){
  if(!navigator.bluetooth){AU.err=auNoBtTxt();auUi();alertMsg(AU.err);return}
  if(AU.connecting)return;
@@ -2076,7 +2314,6 @@ async function auOpen2(){
 /* SAFETY (EN): what the M5 does when the phone is lost (no heartbeat for 6 s): W keep running with notice, S gently to 30 BPM then pause, P pause. */
 function auLostMode(){const e=$('aulost');return e?e.value:'W'}
 function auLostSave(){try{localStorage.setItem('au_lost',auLostMode())}catch(e){}if(AU.connected)auW('LOST:'+auLostMode())}
-/* 26.11.: M5-Akku (gen-s16, Diagnose "bp") – Warnung unter 20 %, einmal je Absinken */
 function auBatt(){const d=AU.dg||{};const p=d.bp;if(!(p>=0))return;
  {const e=$('aubat');if(e){e.textContent='· Akku '+p+' %'+(d.ch?' ⚡':'');e.style.color=p<20&&!d.ch?'#e74c3c':''}}   // v7.12a: auch im Lauf-Bildschirm
  if(p<20&&!d.ch&&!AU.batWarn){AU.batWarn=true;try{say('M5 Akku schwach, '+p+' Prozent.')}catch(e){}alertMsg('M5-Akku schwach ('+p+' %). Bitte bald laden.');auLog('M5-Akku '+p+' %')}
@@ -2104,7 +2341,7 @@ function auLost(why){
  AU.lost=true;AU.waitStart=false;AU.resumeWait=false;
  if(st.au)st.au.lost++;
  if(!prepping&&!gating){paused=true;$('pbtn').textContent='Weiter';setBpm(0)}
- {const m=auLostMode(),w=m==='W'?'Die M5 läuft mit den letzten Werten weiter (Mitte an der M5 = Pause).':m==='S'?'Die M5 fährt sanft auf 30 BPM, nach 60 s Pause.':'Die M5 hat pausiert.';
+ {const m=auLostMode(),w=(m==='W'?'Läuft die M5 noch, läuft sie mit den letzten Werten weiter (Mitte an der M5 = Pause).':m==='S'?'Läuft die M5 noch, fährt sie sanft auf 30 BPM, nach 60 s Pause.':'Läuft die M5 noch, hat sie pausiert.')+' Ist die M5 aus, stoppt die Maschine von selbst.';
   alertMsg('Verbindung zur M5 weg ('+why+'). '+w+' Zum Weitermachen: Generator fortsetzen.')}
  auRunUi();
 }
@@ -2170,11 +2407,11 @@ function auComputeLim(){
  AU.limS=15;AU.limD={};AU.hc=+(($('hc140')||{}).value)||30;
  blocks.forEach(b=>{if(b.type!=='go'||b.rs===undefined)return;const T=b.tgt||b;const bm=Math.max(T.rs||0,...((b.ramp||[]).map(r=>r.bpm)));AU.limS=Math.max(AU.limS,bm);AU.limD[b.toy]=Math.max(AU.limD[b.toy]||1,T.rt||1)});
 }
-/* v7.16 (28.11.): Hub-Grenze als zweite Sicherung an die M5 (LIM:V, mittlere Geschwindigkeit Hub*BPM/30 in mm/s). Gleicher Wert wie die Hub-Kappung im Block (+5 %, damit die M5 nur bei Fehlern eingreift); Prostata/Direkt/ohne Block: 750 (hoechster Wert heute). Alte M5 ignoriert V. */
 /* SAFETY (EN): average stroke speed limit for the M5 in mm/s (stroke x BPM / 30), max. 750. Spot blocks keep the default. */
 function auLimV(b){if(b&&b.type==='go'&&!b.prost)return Math.min(750,Math.round(hubVfor(b)*1050));return 750}
 /* SAFETY (EN): limits sent to the M5 before every block (second, independent check on the device): max speed, depth, stroke, entry (EM), avg. stroke speed V. */
 function auLimStr(b){
+ if(b&&b.type==='go'&&b.rs!==undefined){const T=b.tgt||b,bm=Math.max(T.rs||0,...((b.ramp||[]).map(r=>r.bpm)));AU.limS=Math.max(AU.limS||15,bm);if(b.toy)AU.limD[b.toy]=Math.max(AU.limD[b.toy]||1,T.rt||1)}
  const vals=Object.values(AU.limD);let D=vals.length?Math.max(...vals):uMax();
  if(b&&b.toy&&AU.limD[b.toy])D=AU.limD[b.toy];
  let H=D;if(b&&b.type==='go'){const T=b.tgt||b;const bm=Math.max(T.rs||0,...((b.ramp||[]).map(r=>r.bpm)));if(bm>=140)H=Math.min(H,AU.hc)}
@@ -2193,27 +2430,50 @@ const SF_K={'Der Schnelle':['unreg'],'Der Genießer':['ziehen','halt','herz'],'D
  'Der Prostata-Kenner':['halt','tiefer','pressen'],'Der Betrunkene':['unreg','zoegern'],'Der Romantiker':['atem','herz'],'Der VIP':['nageln','halt','doppel','atem'],'Der Vertraute':['atem','halt','akzent']};
 const SF_ST={s:['atem','ziehen','wandern','tiefer','necken','zoegern','halt','eingang','herz','treppe'],
  n:['atem','wandern','tiefer','necken','zoegern','halt','akzent','asym','rhythmus','pressen','eingang'],
- h:['akzent','doppel','asym','nageln','unreg','halt'],
+ h:['akzent','doppel','asym','nageln','unreg'],
  k:['auslauf','zucken','fastda','halt'],f:['pumpen']};
-/* v7.26: Bewertungen aus dem Formen-Labor (gleicher Speicher): 👎 weg = nie, 👍 gut = doppelt so oft. Nur Bewertungen ab 30.11.2026
-   (die Bewertung vom 24.11. ist schon in die Formen eingeflossen: Wiegen/Pulsieren gesperrt). „Einfacher Stoß“ bleibt immer. */
 let SFRATE=null;
 function sfRate(){if(SFRATE)return SFRATE;let o={};try{o=JSON.parse(localStorage.getItem('formen_bewertung')||'{}')||{}}catch(e){}
  SFRATE={};for(const [k,v] of Object.entries(o))if(v&&v.d>='2026-11-30'&&k!=='basis')SFRATE[k]=v.r;return SFRATE}
 function sfPick(L){const R=sfRate();let A=L.filter(x=>R[x]!=='weg');if(!A.length)A=L;A=A.concat(A.filter(x=>R[x]==='gut'));return pick(A)}
 function sfChoose(b,nx){
+ const bm=Math.max(b.bpm||0,...((b.ramp||[]).map(r=>r.bpm||0))),NA=L=>bm>90?L.filter(x=>x!=='asym'):L;
  const kn=Object.keys(SF_K).find(k=>String(b.label||'').indexOf(k)>=0);
  if(nx&&nx.type==='pause'&&nx.kc)return 'pumpen';
  if(nx&&nx.type==='pause'&&(nx.edge||nx.denial))return sfPick(SF_ST.k);
- if(kn&&!(kn==='Der gut Bestückte'&&$('raus').value!=='a'&&RND()<.4))return sfPick(SF_K[kn]);
- /* 24.11.: „Raus und rein“ nur mit Option „Toy raus“, bei harten Blöcken / Stil dreckig / gut Bestückter */
+ if(kn&&!(kn==='Der gut Bestückte'&&$('raus').value!=='a'&&RND()<.4)){const L0=NA(SF_K[kn]);return sfPick(L0.length?L0:NA(SF_ST.n))}
  if($('raus').value!=='a'&&!((TM.find(t=>t.n===b.toy)||{}).nr)&&(kn==='Der gut Bestückte'||$('stil').value==='x'||['Peak','Burst','Extrem','Hammer'].includes(b.tier))&&sfRate()['raus']!=='weg'&&RND()<.25)return 'raus';
  const stil=$('stil').value,hard=['Peak','Burst','Extrem','Hammer'].includes(b.tier)||b.ham,soft=['Slow','Aufwärmen','Ausklang','Cool-down'].includes(b.tier);
  let L=soft?SF_ST.s:hard?SF_ST.h:SF_ST.n;
  if(stil==='s')L=L.filter(x=>SF_ST.s.includes(x)||SF_ST.n.includes(x)&&!['akzent','asym'].includes(x));
  if(stil==='x'&&!soft)L=L.concat(SF_ST.h);
- if(!L.length)L=SF_ST.n;
+ L=NA(L);if(!L.length)L=NA(SF_ST.n);
  return sfPick(L)}
+function uebergangPass(B){
+ try{
+  const av=$('arc').value;if(av==='c'||av==='g'||av==='r'||!Array.isArray(B))return;
+  const HARD=['Peak','Burst','Extrem','Hammer'],altCT=CT,altCP=CP;let n=0;
+  for(let i=0;i<B.length-1;i++){
+   const g=B[i],h=B[i+1];
+   if(!g||g.type!=='gate'||g.kund||!/^(UMBAU|Stellungswechsel|Toy-?Wechsel|TOYWECHSEL)/i.test(g.note||''))continue;
+   if(!h||h.type!=='go'||!(HARD.includes(h.tier)||h.ham)||!(h.bpm>0))continue;
+   if(h.kund||h.gt||h.ltK||h.kIdx||h.kc||h.kcSay||h.plEnd||h.plLe||h.raus||h.denial||h.prost||h.deepx||/^Finale/.test(h.label||''))continue;
+   const take=Math.min(45,Math.round((h.dur||0)-20));if(take<20)continue;
+   const toy=TM.find(t=>t.n===h.toy);if(!toy||!h.pos)continue;
+   let u=null;
+   try{CT=toy;CP=PG(h.pos);
+    const T=TIERS[2],r=clampTier(T)===T?mkM(T,toy,h.pos,false):null;
+    if(r&&r.bpm>=T.a)u=r;else{const S=TIERS[1],q=mkM(S,toy,h.pos,false);if(q.bpm>=S.a)u=q}
+   }finally{CT=altCT;CP=altCP}
+   if(!u)continue;
+   u.label='Übergang';u.dur=take;u.pos=h.pos;u.toy=h.toy;u.noRamp=1;delete u.ramp;u.ps=u.ps||'';
+   addRemote(u);
+   h.dur-=take;if(h.ramp){h.ramp=h.ramp.filter(r=>r.t<=h.dur-20);if(!h.ramp.length)delete h.ramp}
+   B.splice(i+1,0,u);n++;i++;
+  }
+  if(n)console.log('Übergang nach Stellungs-/Toywechsel: '+n);
+ }catch(e){console.log('uebergangPass: '+e.message)}
+}
 function sfMark(B){
  B.forEach(b=>{delete b.sf});SFRATE=null;
  if(!$('stf')||!$('stf').checked)return;
@@ -2221,13 +2481,12 @@ function sfMark(B){
  /* v7.23: Test – „Nur diese Form“: jeder geeignete Abschnitt bekommt die gewaehlte Form (Toy-Regel bleibt: „Raus und rein“ nie mit nr-Toys) */
  const only=$('stfOnly')&&$('stfOnly').value;
  if(only){let n=0;B.forEach(b=>{if(b.type==='go'&&b.rs!==undefined&&b.bpm>0&&b.dur>=30&&b.hub>0&&!b.ramp&&!b.rmax&&!(only==='raus'&&((TM.find(t=>t.n===b.toy)||{}).nr))){b.sf=only;n++}});console.log('Streaming-Formen (Test, nur '+only+'): '+n+' Abschnitte');return}
- /* 24.11. v7.5d: Auswahl je Block (Wechsel auch am Blockanfang), Ziel ca. 25 % der Maschinenzeit.
-    Nur Bloecke >= 60 s ohne BPM-Rampe; Nachbarn bevorzugt (weniger Umschalten). */
  let n=0,tot=0,got=0;B.forEach(b=>{if(b.type==='go'&&b.bpm>0)tot+=b.dur});
  const okB=b=>b&&b.type==='go'&&b.rs!==undefined&&b.bpm>0&&b.dur>=60&&!b.ramp&&!b.anl&&!b.rmax&&!b.prost&&!b.pv&&b.hub>0;
  const idxs=[];B.forEach((b,i)=>{if(okB(b))idxs.push(i)});
  for(let i=idxs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[idxs[i],idxs[j]]=[idxs[j],idxs[i]]}
- const take=i=>{if(B[i].sf||got>=tot*.25)return;B[i].sf=sfChoose(B[i],B[i+1]);got+=B[i].dur;n++};
+ const fastB=i=>{for(let k=i-1;k>=0;k--){const p=B[k];if(SF_CUT(p))return false;if(p.type==='go'&&p.bpm>0)return !p.sf&&(p.bpm>120||(Array.isArray(p.ramp)&&p.ramp.some(x=>x.bpm>120)))}return false};
+ const take=i=>{if(B[i].sf||got>=tot*.25||fastB(i))return;B[i].sf=sfChoose(B[i],B[i+1]);got+=B[i].dur;n++};
  for(const i of idxs){if(got>=tot*.25)break;take(i);
   for(const k of [i+1,i+2]){if(B[k]&&okB(B[k])&&!SF_CUT(B[k-1])&&Math.random()<.6)take(k);else break}}
  if(n)console.log('Streaming-Formen: '+n+' Abschnitte');
@@ -2246,7 +2505,6 @@ function sfShow(b,id){const F=SF.byId(id);if(!F)return;$('pat').textContent='Str
 function sfStart(b){
  sfStop();let id=b.sf||'basis';if(sfRampLeft(b)>0)id='basis';   // S-1: erst nach Sanft hoch
  const E=Math.max(0,(cmNum('entry')||0)*10);let wFix=null;
- /* 24.11.: Raus und rein -> Fenster fuer diese Form bis 3 cm vor den Eintritt (Hub = Tiefe - (E - 30 mm)) */
  if(id==='raus'){const d=b.rt*AU_MM,h=Math.max(5,Math.round(d-Math.max(0,E-30)));auW('HM:'+h);wFix={d,h:Math.min(h,d)}}
  SFR.b=b;SFR.r=SF.makeRunner({form:id,fallback:'basis',prefix:SFR.flat?[{f:0,t:3}]:[],   // nach Bluefy-Pause/Verlust/Pause: zuerst langsam flach
   send:(pct,ms)=>auW('ST:'+pct.toFixed(2)+':'+ms),win:()=>wFix||sfWin(b),entry:()=>E,
@@ -2274,9 +2532,6 @@ function sfTick(){
  if(!SFR.r&&SFR.held===b&&!j.hold&&!paused&&!AU.lost&&j.mode==='st'&&j.run){SFR.held=null;sfStart(b)}
  if(SFR.r)st.sfS=(st.sfS||0)+1;
 }
-/* v7.17 (28.11.): Einfahren nach Stopp-Karte. Toy ist draussen (Gate fuhr auf M5-Tiefe 0) -> Maschine aus, Tiefe folgt mit 20 mm/s
-   (OSSM GEN1, Speed 0) bis zum Eintritt (Eichel drin), 1 s warten, dann Block normal (Sanft hoch / Form). Nur in StrokeEngine
-   (Nachfahren bei Speed 0); steht die M5 im Streaming, erst Wechsel auf StrokeEngine. */
 /* SAFETY (EN): whenever the toy is outside the body (stop card, OUT card), the next block first moves to the entry point at 20 mm/s
    (depth follow at speed 0), waits 1 s and only then starts the block. Never re-enter at full speed. */
 function auEnter(b){
@@ -2292,17 +2547,25 @@ function auEnter(b){
  auLog('Einfahren: langsam (20 mm/s) bis zum Eintritt '+(eMm/10).toFixed(1)+' cm, dann 1 s warten');
  setTimeout(()=>{if(AU.entering!==k)return;AU.entering=0;if(blocks[idx]===b&&auOn()&&!ended)auLoad(b)},ms);
  return true}
+function auSwWait(){const p=AU.mvB;if(!p||!(p.bpm>120||(Array.isArray(p.ramp)&&p.ramp.some(x=>x.bpm>120))||(AU.last&&AU.last.s>120)))return 0;if(!AU.swT)AU.swT=Date.now();return Math.max(0,AU.swT+5000-Date.now())}
 function auLoad(b){
  if(!auOn()||prepping||!b)return;
+ if(paused&&!gating&&b.type==='go'){AU.pzLoad=b;return}   /* Sicherheit: in einer Pause fährt nichts mehr an (Einfahren/Moduswechsel liefen sonst nach); „Weiter“ holt es nach */
+ AU.pzLoad=null;
  sfStop();SFR.held=null;
  if(AU.last&&AU.last.mode==='sw'){AU.pend=b;AU.pendT=Date.now();return}   // Moduswechsel laeuft: danach laden
  if(auEnter(b))return;   // v7.17: Toy draussen -> erst langsam bis zum Eintritt
  /* v7.5d: Wechsel auch am Blockanfang (Block wartet die Umschaltung ab) */
  if(auMachB(b)&&AU.last){const want=b.sf?'st':'se',m=AU.last.mode;
-  if((m==='st'||m==='se')&&want!==m){auW('OFF');auW(want==='st'?'MODE:ST':'MODE:SE');auLog('Wechsel auf '+(want==='st'?'Streaming':'StrokeEngine')+' (Blockanfang)');AU.pend=b;AU.pendT=Date.now();return}}
- // Natuerliche Pause: Modus fuer den naechsten Abschnitt vorbereiten (C-c)
- if(SF_CUT(b)){const need=sfNeedNext(idx);const m=AU.last&&AU.last.mode;
-  if(need==='st'&&m==='se'){auW('OFF');auW('MODE:ST');auLog('Wechsel auf Streaming (Pause)')}
+  if((m==='st'||m==='se')&&want!==m){
+   if(want==='st'){const w=auSwWait();if(w>0){auW('OFF');if(!AU.swLog){AU.swLog=1;auLog('Wechsel auf Streaming wartet '+Math.ceil(w/1000)+' s (Maschine läuft nach schnellem Block aus)')}AU.pend=b;AU.pendT=Date.now()-2500+w;return}}
+   AU.swT=0;AU.swLog=0;if(want==='st')AU.mvB=null;
+   auW('OFF');auW(want==='st'?'MODE:ST':'MODE:SE');auLog('Wechsel auf '+(want==='st'?'Streaming':'StrokeEngine')+' (Blockanfang)');AU.pend=b;AU.pendT=Date.now();return}}
+ const needSE=(b.type==='go'&&b.rs!==undefined&&!(b.bpm>0))||(b.type==='pause'&&b.raus)||b.type==='gate';
+ if(needSE&&AU.last&&AU.last.mode==='st'){auW('OFF');auW('MODE:SE');auLog('Wechsel auf StrokeEngine (Halten/Raus/Karte)');AU.pend=b;AU.pendT=Date.now();return}
+ // Natuerliche Pause: Modus fuer den naechsten Abschnitt vorbereiten (C-c) – nicht bei Halten/Raus/Karte (dort erst Position, der naechste Block wechselt selbst)
+ if(SF_CUT(b)&&!needSE){const need=sfNeedNext(idx);const m=AU.last&&AU.last.mode;
+  if(need==='st'&&m==='se'){if(auSwWait()>0)auW('OFF');else{AU.swT=0;AU.mvB=null;auW('OFF');auW('MODE:ST');auLog('Wechsel auf Streaming (Pause)')}}
   else if(need==='se'&&m==='st'){auW('OFF');auW('MODE:SE');auLog('Wechsel auf StrokeEngine (Pause)')}}
  // Streaming-Modus: Maschinen-Block mit Form (oder Rueckfall „basis“)
  if(AU.last&&AU.last.mode==='st'&&auMachB(b)){
@@ -2316,7 +2579,7 @@ function auLoad(b){
   /* v6.9e: Pattern/Sensation zuerst (noch beim alten Speed), dann Tiefe -> Speed -> Hub */
   if(b.pat&&AU_PAT[b.pat]!==undefined)auW('P:'+AU_PAT[b.pat]);
   auW('X:'+(b.sx!==undefined?b.sx:snSensNum(b.sens)));
-  AU.toyNow=b.toy;auW('D:'+b.rt);auW('S:'+b.rs);auW('H:'+b.rh);AU.mvB=b;
+  AU.toyNow=b.toy;auW('D:'+b.rt);auW('S:'+b.rs);auW('H:'+b.rh);AU.mvB=b;AU.swT=0;AU.swLog=0;
   if(!(b.bpm>0)){b.needOn=true}   // v7.7d: Start kommt mit dem ersten Sanft-hoch-Schritt > 0
   else if(!AU.last.hold&&!paused)auW('ON');
   else if(AU.last.hold){AU.holdPaused=true;alertMsg('Maschine ist an der M5 pausiert. Zum Starten an der M5 Mitte drücken.');AU.pauseSayMs=Date.now()}
@@ -2372,36 +2635,50 @@ function upd(){
  $('pb').style.width=Math.min(100,elapsed/T*100)+'%';
  try{mlUpd()}catch(e){}
 }
-function tick(){try{sfTick()}catch(e){}if(paused||gating)return;
- if(AU.sess&&(AU.lost||(AU.connected&&AU.last&&AU.last.hold&&auMach())))return;
- if(umsLeft>0){umsLeft--;elapsed++;if(umsLeft<=0)umsDone();else{$('tier').textContent='Block startet in '+umsLeft+' s';upd()}return}
- left--;elapsed++;
+function tick(){try{sfTick()}catch(e){}if(paused||gating){try{slIdle()}catch(e){}return}
+ if(AU.sess&&(AU.lost||(AU.connected&&AU.last&&AU.last.hold&&auMach()))){try{slIdle()}catch(e){}return}
+ if(umsLeft>0){umsLeft--;elapsed++;try{slTick(1)}catch(e){}if(umsLeft<=0)umsDone();else{$('tier').textContent='Block startet in '+umsLeft+' s';upd()}return}
+ left--;elapsed++;try{slTick(0)}catch(e){}
  if(left===10){const n10=blocks[idx+1];if(n10&&n10.type==='gate')say('In zehn Sekunden: '+(ruth?'Wechsel':n10.note))}
- {const rb=blocks[idx];if(rb&&rb.ramp){const t=rb.dur-left;{const pr=rb.ramp.find(x=>x.t-5===t);if(pr&&umsU()&&!ruth)beep(5)}const r=rb.ramp.find(x=>x.t===t);if(r){rb.bpm=r.bpm;rb.rs=r.bpm;$('bpm').textContent=r.bpm+' BPM';$('rem').textContent=remLine(rb);if(curRem)curRem.rs=r.bpm;setBpm(r.bpm);st.bmax=Math.max(st.bmax,r.bpm);{const q=ptFor(rb.toy);q.bmax=Math.max(q.bmax,r.bpm)}if(auOn())auW('S:'+r.bpm);else{beep(2);say('Speed '+r.bpm)}}}}
+ {const rb=blocks[idx];if(rb&&rb.ramp){const t=rb.dur-left;{const pr=rb.ramp.find(x=>x.t-5===t);if(pr&&umsU()&&!ruth)beep(5)}const r=rb.ramp.find(x=>x.t===t);if(r&&rb.pat==='Deeper'&&r.bpm>0&&r.bpm<30)r.bpm=30;if(r){rb.bpm=r.bpm;rb.rs=r.bpm;$('bpm').textContent=r.bpm+' BPM';$('rem').textContent=remLine(rb);if(curRem)curRem.rs=r.bpm;setBpm(r.bpm);st.bmax=Math.max(st.bmax,r.bpm);{const q=ptFor(rb.toy);q.bmax=Math.max(q.bmax,r.bpm)}if(auOn())auW('S:'+r.bpm);else{beep(2);say('Speed '+r.bpm)}}}}
  snTick();
  if($('lube').checked){const cb=blocks[idx];let f=0;if(cb&&cb.rmax)f=2;else if(cb&&(cb.type==='go'||cb.type==='cow')&&cb.bpm>0){const v=2*(cb.hub||2)/100*cb.bpm/60;f=Math.min(3,Math.max(.6,v/.15))}lubeT-=f;if(lubeT<=0){lubeT=ri(720,900);alertMsg(f>=1.5?'Viel Reibung gerade: Gleitmittel nachlegen. Maschine dafür kurz stoppen.':'Gleitmittel nachlegen, wenn nötig. Maschine dafür kurz stoppen.')}}
  {const cb=blocks[idx];if(cb&&cb.type==='go'&&(cb.anl||(cb.st&&cb.st.length&&(cb.dur-left)<=cb.st[cb.st.length-1].t)))st.rampS=(st.rampS||0)+1;}
  {const cb=blocks[idx];if(cb&&cb.type==='go'){st.goS++;if(['Peak','Burst','Extrem','Hammer'].includes(cb.tier))st.hardS++;if(!['Aufwärmen','Ausklang','Cool-down'].includes(cb.tier))ptFor(cb.toy).sec++}
   if(cb&&cb.type==='cow'){ptFor(cb.toy+' (Cowgirl)').sec++;st.cowS++}}
 if(left<=0){const cb=blocks[idx];if(cb&&cb.plEnd&&!ended){cb.dur+=600;left=600;upd();nextCard();return}if(cb&&cb.plLe&&PLLOOP&&!ended){const C=JSON.parse(PLLOOP);blocks.splice(idx+1,0,...C);total+=C.reduce((a,x)=>a+(x.dur||0),0);cb.plLe=0}idx++;load()}else{upd();nextCard()}}   /* v7.30: letzter Plan-Block endlos */
+/* Sicherheit (v7.49): „Stopp“ von außen (Fernbedienung, Diktat, Bericht) – hält nur an, startet oder bestätigt nie etwas. togglePause würde in angehaltener Vorbereitung starten und eine Karte weiterschalten. */
+function pauseNow(){
+ if(ended||resting)return;
+ if(prepping){if(!prepPaused)togglePause();return}
+ if(gating||!running)return;
+ if(!paused&&!AU.lost&&!(auOn()&&AU.last.hold))togglePause()}   /* M5 selbst pausiert: steht schon, Loslassen dort ist deine eigene Handlung */
+/* geplanter Stillstand: Pause/Raus/Edge oder Halten-Block (Speed 0, kein Hochfahren) */
+function stehtB(b){return !!b&&(b.type==='pause'||b.type==='gate'||(b.type==='go'&&b.rs!==undefined&&!(b.bpm>0)&&!b.needOn&&!(b.tgt&&b.tgt.rs>0)))}
 function togglePause(){
  if(prepping){if(!prepPaused){prepPaused=true;$('pbtn').textContent='Los'}else begin();return}
  if(gating){if(blocks[idx]&&blocks[idx].kwait){alertMsg('Warten auf Partner-Abend – dein Gegenüber trägt den nächsten Partner ein. Beenden: „Ende“.');return}gating=false;idx++;load();return}
  if(auOn()&&AU.last.hold){alertMsg('Pause an der M5. Zum Weitermachen an der M5 die Mitte drücken.');return}
  if(AU.lost){alertMsg('Verbindung zur M5 weg. Erst „Generator fortsetzen“.');return}
- paused=!paused;$('pbtn').textContent=paused?'Weiter':'Pause';try{schPause(paused)}catch(e){}
+ if(window.SWSTOP&&paused)return;
+ if(paused&&window.SWLOAD){try{schPause(false)}catch(e){}load();return}
+ paused=!paused;AU.pzVon=paused?(window.PZSRC||'ich'):'';$('pbtn').textContent=paused?'Weiter':'Pause';   /* pzVon: wer hat angehalten – der Mitspieler hebt nur seine eigene Pause auf */
+ if(!paused&&AU.pzLoad){const p=AU.pzLoad;AU.pzLoad=null;if(p===blocks[idx]&&auOn()){if(p.bpm>0)setBpm(p.bpm);auLoad(p);return}}   /* in der Pause aufgeschobenes Laden (Einfahren, Moduswechsel) jetzt nachholen */
+try{schPause(paused)}catch(e){}
  if(paused)setBpm(0);else{const b=blocks[idx];if(b&&(b.type==='go'||b.type==='cow'))setBpm(b.bpm)}
- if(auOn()){const b=blocks[idx];if(paused){if(SFR.r){SFR.r.stop();SFR.r=null;SFR.held=b;SFR.flat=true}auW('OFF')}else if(b&&b.type==='go'&&b.rs!==undefined&&!umsLeft)auW('ON')}
+ if(auOn()){const b=blocks[idx];if(paused){if(SFR.r){SFR.r.stop();SFR.r=null;SFR.held=b;SFR.flat=true}auW('OFF')}else if(b&&b.type==='go'&&b.rs!==undefined&&!umsLeft){if(b.bpm>0||b.sf)auW('ON');else if(!b.needOn)auLoad(b)}}   /* Halten-Block: kein ON (lief sonst mit dem alten Tempo los), nur die Halte-Position */
 }
 function skip(){
  if(prepping){begin();return}
  if(resting){done();return}
+ if(inPause(skip))return;   /* in der Pause: nächster Block, aber die Maschine bleibt stehen */
  if(gating){if(blocks[idx]&&blocks[idx].kwait)return;gating=false;idx++;load();return}
  if(umsLeft>0){umsDone();return}
  {/* v7.9i: nach Ueberspringen zuegig hochfahren; uebersprungenes Hochfahren -> Zielblock wieder voll lang */
   const cu=blocks[idx],nx=blocks[idx+1];
   if(nx&&nx.type==='go'){nx.fastUp=true;if(cu&&cu.anl&&nx.durOrig){nx.dur=nx.durOrig;delete nx.durOrig}}}
  try{const cu=blocks[idx];schEz('Übersprungen: '+(cu&&(cu.label?String(cu.label).replace(/^Partner \d+: /,''):cu.tier)||'Block'));const k=schKey(cu);if(k&&SCH.k[k])SCH.k[k].skip++}catch(e){}   // v7.14: „einfacher gemacht“
+ try{slSkip()}catch(e){}
  elapsed+=left;idx++;load();
 }
 
@@ -2485,12 +2762,24 @@ function gtApply(res){   /* aus dem Bericht: p = passte (erreichte Werte als Gre
  if(res==='p')st.gtT.forEach(x=>{if(x.run&&!x.bad)e[key(x)]=Math.max(e[key(x)]||0,cm(x))});   /* v7.43: nur gelaufene Tests ohne ZU HART */
  gtSaveStore(S);st.gtDone=1}
 /* SAFETY (EN): "too hard" – current and all following blocks one level down, hardness -1 for the rest of the session, counted in the report. */
+/* Sicherheit: „Zu hart“, „Mehr“ und „Kurz vorm Kommen“ laden den Block neu – in einer Pause lief die Maschine dadurch wieder an.
+   Jetzt wird das Laden bis „Weiter“ aufgeschoben (gleiche Sperre wie SWSTOP), der laufende Block behält seine Restzeit. */
+function inPause(fn){
+ if(!paused||gating||prepping||ended||resting||window.SWSTOP||!blocks.length)return false;
+ const L=left,b0=blocks[idx],vor=window.SWLOAD;window.SWSTOP=true;
+ try{fn()}finally{window.SWSTOP=false;paused=true;if(window.SWLOAD&&!vor&&blocks[idx]===b0&&L>0)b0.resumeLeft=L}
+ if(window.SWLOAD&&!vor)alertMsg('Gemerkt. Die Maschine bleibt stehen, es gilt nach „Weiter“.');
+ return true}
 function zuHart(){
  if(prepping||ended||resting||!blocks.length)return;
+ if(inPause(zuHart))return;
  st.mehrLock=Date.now()+180000;   /* v7.47 (G136): nach „Zu hart“ 3 min kein „Mehr“ */
  if(st.arc!=='g'&&st.mehrSt&&st.mehrSt.length){   /* v7.47: zuerst das letzte „Mehr“ exakt zuruecknehmen */
   const u=st.mehrSt.pop();st.zuhart=(st.zuhart||0)+1;try{schEz('„Zu hart“ – letztes „Mehr“ zurück')}catch(e){}
-  u.s.forEach(([b,o])=>{if(blocks.indexOf(b)<idx)return;Object.keys(b).forEach(k=>delete b[k]);Object.assign(b,o);if(b===blocks[idx])b.soft=true});
+  u.s.forEach(([b,o])=>{if(blocks.indexOf(b)<idx)return;const j=Object.assign({},b),jm=Math.max(mlBpm(j),...((j.ramp||[]).map(r=>r.bpm||0)));Object.keys(b).forEach(k=>delete b[k]);Object.assign(b,o);
+   /* Sicherheit: „Zu hart“ macht nie schneller – war der Block inzwischen langsamer (z. B. Mitspieler „sanfter“), bleibt es dabei */
+   if(jm>0&&Math.max(mlBpm(b),...((b.ramp||[]).map(r=>r.bpm||0)))>jm){if(mlBpm(b)>jm){b.tier=j.tier;b.bpm=jm}else b.bpm=mlBpm(b);if(b.ramp){b.ramp=b.ramp.filter(r=>r.bpm<=jm);if(!b.ramp.length)delete b.ramp}delete b.tgt;delete b.st;CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);addRemote(b)}
+   if(b===blocks[idx])b.soft=true});
   st.hartL=u.h;
   const cb=blocks[idx];if(cb&&(cb.type==='go'||cb.type==='cow')&&!gating){const L=left;load();left=Math.min(L,blocks[idx].dur);upd()}else upd();try{nextCard()}catch(e){}
   alertMsg('Zu hart: letztes „Mehr“ zurückgenommen. Ruhig atmen.');return}
@@ -2512,7 +2801,7 @@ function zuHart(){
   let ti=TIERS.findIndex(t=>t.n===b.tier);
   if(b.tier==='Hammer')ti=b.ham===2?3:2;else if(ti>=1)ti--;else return;
   const t=TIERS[ti];CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);
-  b.tier=t.n;b.ham=0;b.spitze=0;b.bpm=pickR(t.a,t.b);if(b.label){b.label=b.label.replace(' · Spitze','');if(/^(Hammer|Maschinengewehr|Finale)/.test(b.label))delete b.label}
+  const v0=mlBpm(b);b.tier=t.n;b.ham=0;b.spitze=0;b.bpm=Math.min(pickR(t.a,t.b),v0);/* nie schneller als vorher */if(b.label){b.label=b.label.replace(' · Spitze','');if(/^(Hammer|Maschinengewehr|Finale)/.test(b.label))delete b.label}
   if(b.ramp){b.ramp=b.ramp.filter(r=>r.bpm<=t.b&&r.bpm>b.bpm);if(!b.ramp.length)delete b.ramp}
   if(b.pat==='Teasing or Pounding'&&ti<2){b.pat='Simple Stroke';b.sens='0'}
   addRemote(b)};
@@ -2534,6 +2823,9 @@ function laenger(fromMehr){const r=mlOk();if(r){alertMsg('Länger: '+r);return f
  if((b.xL||0)>=3){alertMsg('Länger: dieser Block ist schon 3× verlängert.');return false}
  let add=b.type==='pause'?30:60;
  if(b.type==='go'&&!b.plan){const c=lbCap(b);if(c){add=Math.min(add,c*3-b.dur);if(add<5){alertMsg('Länger: Maximum für dieses Tempo erreicht.');return false}b.lbX=3}}
+ /* Sicherheit: Porno-Spitze (0,75 m/s) gilt nur bis 40 s – nicht verlängern, wenn der Hub danach zu schnell wäre */
+ if(b.type==='go'&&b.rh>0){const bm=Math.max(mlBpm(b),...((b.ramp||[]).map(r=>r.bpm||0))),v=Math.max(b.rh,(b.tgt&&b.tgt.rh)||0)*.00245*bm/30;
+  if(v>hubVfor(b)*.5&&hubVfor(Object.assign({},b,{dur:b.dur+add}))<hubVfor(b)&&v>hubVfor(Object.assign({},b,{dur:b.dur+add}))*1.03){alertMsg('Länger: bei diesem Hub und Tempo höchstens 40 s.');return false}}
  b.xL=(b.xL||0)+1;b.dur+=add;left+=add;st.laenger=(st.laenger||0)+1;try{schEz('„Länger“ +'+add+' s')}catch(e){}upd();
  if(!fromMehr)alertMsg('Länger: +'+add+' Sekunden.');return true}
 function mlUpd(){   /* v7.47a: Knoepfe zeigen, wie oft „Länger“ noch geht; ausgegraut wenn nicht moeglich; „Mehr“ zeigt die Sperre nach „Zu hart“ */
@@ -2544,6 +2836,7 @@ function mlUpd(){   /* v7.47a: Knoepfe zeigen, wie oft „Länger“ noch geht; 
   lg.disabled=n<=0;lg.textContent=t}
  const w=st&&st.mehrLock?Math.ceil((st.mehrLock-Date.now())/1000):0;mh.disabled=w>0||!running||prepping||ended;mh.textContent=w>0?'Mehr · in '+fmt(w):'Mehr'}
 function mehr(){const r=mlOk();if(r){alertMsg('Mehr: '+r);return}
+ if(inPause(mehr))return;
  const now=Date.now();if(st.mehrLock&&now<st.mehrLock){alertMsg('Mehr: nach „Zu hart“ erst in '+Math.ceil((st.mehrLock-now)/1000)+' s wieder.');return}
  const maxI=$('ext').checked?5:$('bur').checked?4:3,h0=Math.max(1,Math.min(5,+(st.hartL||st.hart)||3));
  const elig=b=>b&&b.type==='go'&&b.rs!==undefined&&!b.prost&&!b.pv&&mlBpm(b)>0&&!b.gt&&!b.ltK&&!b.edge&&!b.silent&&!b.ham&&!ML_SKIP.includes(b.tier)&&TIERS.findIndex(t=>t.n===b.tier)>=0;
@@ -2569,6 +2862,9 @@ function mehr(){const r=mlOk();if(r){alertMsg('Mehr: '+r);return}
  alertMsg('Mehr: '+what+(P.length?' ('+P.join(', ')+')':'')+'.')}   /* v7.47b: sagt, was sich aendert */
 /* SAFETY (EN): "almost coming" – inserts a 2-minute cool-down (15 BPM, shallow) without changing the plan's limits. */
 function hot(){
+ if(inPause(hot))return;
+ {const c=blocks[idx];if(!running||prepping||ended||resting||gating||!c||c.type==='gate'){alertMsg('Kurz vorm Kommen: gerade steht die Maschine.');return}
+  if(stehtB(c)){st.hot++;try{schEz('„Kurz vorm Kommen“ – Pause +60 s')}catch(e){}left+=60;c.dur+=60;upd();alertMsg('Pause verlängert: +60 Sekunden.');return}}   /* Karte/Pause: der Cool-down hätte die Maschine erst in Gang gesetzt */
  st.hot++;try{schEz('„Kurz vorm Kommen“ – 2 min Cool-down')}catch(e){}
  const c=blocks[idx]||{};
  blocks.splice(idx,0,{type:'go',tier:'Cool-down',pat:'Simple Stroke',sens:'0',bpm:15,depth:3,hub:2,pos:c.pos||'Rückenlage',toy:c.toy||'',dur:120,mantra:'Stopp. Ausatmen, Level auf 3–4.',hands:true});
@@ -2585,10 +2881,10 @@ function setBpm(b){
  mt=setInterval(()=>{if(paused)return;if(ac.state==='suspended'&&ac.resume)ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=isC?1000:900;g.gain.setValueAtTime(isC?.5:.2,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.06);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.07)},60000/b);
 }
 let resting=false;
-function btns(v){['pbtn','hotbtn','mbtn','skbtn'].forEach((id,i)=>{$(id).classList.toggle('hidden',!v[i])});$('hardbtn').classList.toggle('hidden',!v[1]);{const r=$('mlrow');if(r)r.style.display=(v[1]&&!(st&&st.arc==='g'))?'flex':'none'}}
+function btns(v){['pbtn','hotbtn','mbtn','skbtn'].forEach((id,i)=>{$(id).classList.toggle('hidden',!v[i])});$('hardbtn').classList.toggle('hidden',!v[1]);$('slrow').classList.toggle('hidden',!v[1]);{const r=$('mlrow');if(r)r.style.display=(v[1]&&!(st&&st.arc==='g'))?'flex':'none'}}
 function finish(){
- sfStop();try{schFinal()}catch(e){}
- if(auOn()){auW('OFF');auW('GEN:0');AU.g0=Date.now();AU.sess=false}
+ sfStop();try{slClose()}catch(e){}try{schFinal()}catch(e){}
+ if(auOn()){auW('OFF');AU.nachG=true;AU.sess=false;$('rausbtn').classList.remove('hidden')}
  $('finbtn').classList.add('hidden');
  unlock();clearInterval(timer);setBpm(0);resting=true;left=300;
  $('main').classList.remove('hidden');$('blk').classList.add('hidden');beep(4);say('Ende. Nachruhe.');$('alert').classList.add('hidden');
@@ -2600,12 +2896,19 @@ function finish(){
  btns([0,0,0,1]);
  timer=setInterval(()=>{left--;if(left<=0)done();else $('left').textContent=fmt(left)},1000);
 }
+function nachEnde(){$('rausbtn').classList.add('hidden');if(AU.nachG){AU.nachG=false;if(AU.connected){auW('OFF');auW('GEN:0');AU.g0=Date.now()}}}
+function nachRaus(){if(!AU.nachG||!AU.connected||!AU.last){nachEnde();return}const b=$('rausbtn');b.disabled=true;b.textContent='Fährt langsam raus …';
+ const go=()=>{auW('OFF');auW('BLK');auW('H:0');auW('D:0');auW('S:30');auW('X:0');auLog('Nachruhe: Toy fährt langsam raus (20 mm/s)');
+  const ms=Math.round(((AU.last.d||0)*AU_MM||300)/20*1000)+2000;setTimeout(()=>{b.disabled=false;b.textContent='Toy langsam rausfahren';nachEnde();say('Draußen.')},Math.min(ms,30000))};
+ if(AU.last.mode==='st'){auW('OFF');auW('MODE:SE');setTimeout(go,2500)}else go()}
 function done(){
- clearInterval(timer);resting=false;ended=true;st.aborted=false;snapStand='';$('repbtn').classList.add('hidden');
+ nachEnde();clearInterval(timer);resting=false;ended=true;st.aborted=false;snapStand='';$('repbtn').classList.add('hidden');
  $('phase').textContent='Fertig';$('left').textContent='0:00';$('note').textContent='Session beendet. Gut gemacht.';
- $('endbtn').textContent='Neue Session';btns([0,0,0,0]);$('eval').classList.remove('hidden');say('Fertig.');
+ $('endbtn').textContent='Neue Session';btns([0,0,0,0]);$('eval').classList.remove('hidden');$('evout').value=evalText();try{slUi()}catch(e){}say('Fertig.');
 }
 function stopAll(){
+ try{kwClose()}catch(e){}
+ try{nachEnde()}catch(e){}
  if(AU.sess&&AU.connected){auW('OFF');auW('GEN:0');AU.g0=Date.now()}AU.sess=false;AU.lost=false;$('aurun').classList.add('hidden');
  lim=LIM0();try{aufRestore()}catch(e){}AUF.on=null;
  resetEv();unlock();clearInterval(timer);resting=false;prepping=false;prepPaused=false;gating=false;ended=false;snapStand='';ruth=false;
@@ -2683,7 +2986,7 @@ function r2Types(){if(running&&window.KUN)return KUN.types();return Object.keys(
 const R2={q:[],nid:1,hhUntil:0,fa:false,awayMs:0,lastT:0,endAt:0,log:[]};
 function r2On(){return !!(running&&st&&st.r2&&window.KUN)}
 function r2KF(){return {q:.6,r:1,p:1.4,m:2}[$('kdur').value]||1}
-function r2With(f){return f()}   // 26.11.: Grenzen ueber curLim()
+function r2With(f){return f()}
 function r2Fill(e){if(!e.kf)e.kf=r2KF();if(!e.fin||e.fin==='auto')e.fin=KUN_FD[e.tp]||'tief';if(r2On()&&window.KUN){r2With(()=>{if(!e.pos)e.pos=KUN.defPos(e.tp,Date.now()<R2.hhUntil);if(!e.fin)e.fin=KUN.defFin(e.tp)})}return e}
 function r2Wait(){for(let i=idx;i<blocks.length;i++)if(blocks[i].kwait)return i;return -1}
 function r2Insert(at,e){
@@ -2768,7 +3071,7 @@ if(PM){document.body.classList.add('pm');
 
 try{const v=localStorage.getItem('au_lost');if(v&&document.getElementById('aulost'))document.getElementById('aulost').value=v}catch(e){}
 try{auUi()}catch(e){}   // Fehlerbehandlung: Knöpfe und Hinweis gleich beim Laden richtig setzen
-</script><script src="/qr-lib.js"></script><script src="/fern-host.js"></script><script>/* Etappe B: Offline-Speicher */
+</script><script src="/qr-lib.js"></script><script src="/fern-host.js?v=749"></script><script>/* Etappe B: Offline-Speicher */
 (function(){const t=document.getElementById('offst');function sh(x){if(t)t.textContent=x}
  if(!('serviceWorker' in navigator)){sh('Offline-Speicher: in diesem Browser nicht möglich – Seite nicht neu laden, solange kein Netz da ist.');return}
  navigator.serviceWorker.register('/sw.js').then(()=>navigator.serviceWorker.ready).then(()=>sh('Offline-Speicher: aktiv – Seite lädt auch ohne Netz.')).catch(e=>sh('Offline-Speicher: Fehler ('+e.message+') – Seite nicht neu laden, solange kein Netz da ist.'))
