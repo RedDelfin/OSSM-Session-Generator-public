@@ -10,7 +10,7 @@ The files are JSON: text in `"quotes"`, a comma between entries, no comma after 
 ```json
 {
  "sprache": "en",
- "paket": "en-woman-master",
+ "paket": "en-neutral-trainer",
  "iphoneWeg": "S",
  "name": "",
  "kosename": ""
@@ -64,7 +64,7 @@ Tip: many short sentences work better than a few long ones – they are picked a
 The user interface follows the language of the chosen pack. English UI texts live in `web/public/content/en/ui.json`: `exakt` (German text with `#` for numbers → English with the same `#`s) and `phrasen` (building blocks for composed texts). Missing entries stay German – add them there.
 
 In the generator under "Sprachansagen": **Sprache** (language), **Ansagen** (pack) and **Stimme** (voice). The voices offered are those installed on the device (iPhone: Settings → Accessibility → Spoken Content → Voices; download more voices there).
-Note: so far only mantras, tasks and style lines are in the packs. Block announcements and the user interface are still German.
+The packs contain mantras, tasks and style lines. Block announcements are translated by the rules in `content/en/ansagen.json`, the session report by the list `bericht` in `ui.json`.
 
 ## Toys – `web/public/toys.json`
 Easier: in the generator open “Show all settings” → “Toys and cowgirl” → **Edit toys**, change them there and paste the created file here. Numbers in the file always with a point (`6.5`, not `6,5`). The generator reads this file at start. Fields per toy: `name`, `durchmesser` (diameter cm, also "3.6–6.1"), `laenge` (length), `einfuehrbar` (insertable: tip to holder), `bisKranz` (tip to the glans ridge – the part you still want to have inside you), `typ` (`maschine`/`reiten`/`beide` = machine/riding/both), `komplettRaus` (may come fully out); optional `aktiv` (false = not preselected), `spot` (good for prostate/G-spot), `gross` (large), `maxTiefe` (max depth cm), `maxBpm`. Machine depth = insertable − tip to the glans ridge. Session codes only work with the same toy list.

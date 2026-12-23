@@ -21,9 +21,10 @@ The entry point is the M5 depth at which **the head of the toy is fully inside**
 | Arming | M5 | Phone control only after tapping the button on the M5. |
 | Hand wins | M5 | Turning/pressing on the M5 overrides the generator; middle button = pause, immediately. |
 | Depth, stroke, tempo | M5 + generator | Limits in mm and BPM, the M5 caps every command; 240 BPM absolute. |
-| Speed | M5 + generator | Stroke × tempo is limited ("Hub-Grenze", default 0.45 m/s average, at most 0.75 m/s in short blocks); also with a long rail. |
+| Speed | M5 + generator | Stroke × tempo is limited ("Hub-Grenze", default "careful" = 0.35 m/s average, at most 0.75 m/s in blocks up to 40 s); also with a long rail. |
 | Through the entrance | generator + M5 | From outside up to the entry point only **20 mm/s** (moving in after every stop card, "out and in"), normal speed after that. |
-| Fast strokes | generator | From 80 BPM the toy stays at least 2 cm inside; above 120 BPM at most 60 s, above 180 BPM at most 30 s at a time. |
+| Fast strokes | generator | From 80 BPM the toy stays at least 2 cm inside; above 120 BPM at most 60 s, above 180 BPM at most 30 s at a time. **Exceptions you control:** the two times can be changed in the settings, and *Longer* / *More* can extend such a block up to 3×. After a block above 120 BPM the machine coasts for 5 s before a streaming shape starts. |
+| Pause | generator | *TOO HARD*, *More*, *Almost coming* and the partner cannot lift your pause. *Skip* on a card or in a hold block does start the next block. |
 | Fixed positions | generator | When the pelvis cannot move away: one level softer, no burst/extreme. |
 | Phone gone | M5 | Heartbeat every second; after 6 s without: depending on the setting keep running / softly down to 30 BPM and pause after 60 s / pause immediately; in streaming always slowly back to the entry point and pause. **Recommended: "soft" or "pause immediately".** |
 | M5 hangs | M5 + OSSM | A watchdog restarts the M5, the OSSM stops when the connection is lost; no auto start afterwards. |

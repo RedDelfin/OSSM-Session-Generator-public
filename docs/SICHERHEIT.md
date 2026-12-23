@@ -21,9 +21,10 @@ Der Eintrittspunkt ist die M5-Tiefe, bei der **der Kopf des Toys ganz drin ist**
 | Freigabe | M5 | Steuern vom Handy erst nach Antippen an der M5. |
 | Hand geht vor | M5 | Drehen/Tasten an der M5 übersteuert den Generator; Mitteltaste = Pause, sofort. |
 | Tiefe, Hub, Tempo | M5 + Generator | Grenzen in mm und BPM, M5 kappt jeden Befehl; 240 BPM absolut. |
-| Geschwindigkeit | M5 + Generator | Hub × Tempo begrenzt („Hub-Grenze“, Standard 0,45 m/s Durchschnitt, höchstens 0,75 m/s in kurzen Blöcken); gilt auch bei langer Schiene. |
+| Geschwindigkeit | M5 + Generator | Hub × Tempo begrenzt („Hub-Grenze“, Standard „vorsichtig“ = 0,35 m/s Durchschnitt, höchstens 0,75 m/s in Blöcken bis 40 s); gilt auch bei langer Schiene. |
 | Durch den Eingang | Generator + M5 | Von außen bis zum Eintritt nur **20 mm/s** (Einfahren nach jeder Stopp-Karte, „Raus und rein“), danach normal. |
-| Schnelle Stöße | Generator | Ab 80 BPM bleibt das Toy mind. 2 cm drin; über 120 BPM höchstens 60 s, über 180 BPM höchstens 30 s am Stück. |
+| Schnelle Stöße | Generator | Ab 80 BPM bleibt das Toy mind. 2 cm drin; über 120 BPM höchstens 60 s, über 180 BPM höchstens 30 s am Stück. **Ausnahmen in deiner Hand:** Beide Zeiten sind in den Einstellungen änderbar, und „Länger“/„Mehr“ können so einen Block bis zum 3-Fachen verlängern. Nach einem Block über 120 BPM läuft die Maschine 5 s aus, bevor eine Streaming-Form startet. |
+| Pause | Generator | „ZU HART“, „Mehr“, „Kurz vorm Kommen“ und der Mitspieler können deine Pause nicht aufheben. „Überspringen“ auf einer Karte oder im Halten startet dagegen den nächsten Block. |
 | Fixierte Stellungen | Generator | Wenn das Becken nicht ausweichen kann: eine Stufe sanfter, kein Burst/Extrem. |
 | Handy weg | M5 | Lebenszeichen jede Sekunde; nach 6 s ohne: je nach Einstellung weiterlaufen / sanft auf 30 BPM und nach 60 s Pause / sofort Pause; im Streaming immer langsam zum Eintritt und Pause. **Empfehlung: „sanft“ oder „sofort Pause“.** |
 | M5 hängt | M5 + OSSM | Watchdog startet die M5 neu, die OSSM stoppt beim Verbindungsverlust; danach kein Auto-Start. |

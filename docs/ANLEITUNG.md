@@ -78,12 +78,36 @@ Wie in `SICHERHEIT.md` beschrieben: im Generator **Langsam auf Tiefe fahren** (1
 ### Spot (optional, Prostata / G-Punkt)
 Erst den Eintrittspunkt setzen. Dann wieder **Langsam auf Tiefe fahren** (10 BPM, 0,5 cm Hub – die kleine Bewegung hilft beim Spüren) und am M5 die Tiefe in kleinen Schritten weiterdrehen, bis es genau den Punkt trifft. Dann **Spot hier**: Gespeichert wird der **tiefste Punkt** des Stoßes, gemessen ab Eintritt. Daneben bei **Hub** eintragen, wie weit es von dort zurückgehen soll – **nicht zu klein**: mehr Hub wirkt intensiver, unter 2 cm kaum (z. B. 3–5 cm; leer = 4,9 cm). Spot-Blöcke fahren genau so: tiefster Punkt am Spot, Hub nach außen. In einer kurzen Session prüfen (Profil „Spot-Fokus“ oder Prostata/G-Punkt „öfter“); trifft es nicht, das Spot-Feld um 0,5 cm ändern.
 
-## 5. Mitspieler, Zuschauer, Kamera (optional)
+## 5. Während der Session
+| Knopf | Was er macht |
+|---|---|
+| **Pause** / **Weiter** | Hält die Maschine an, bis du „Weiter“ drückst. Hast du mit der Mitteltaste an der M5 pausiert, geht es auch dort weiter. |
+| **ZU HART** | Dieser und alle folgenden Blöcke eine Stufe runter. Danach ist „Mehr“ 3 Minuten gesperrt. |
+| **Kurz vorm Kommen** | 2 Minuten langsamer, flacher Cool-down. Auf einer Karte oder in einer geplanten Pause stattdessen +60 s. |
+| **Länger** | +60 s für den laufenden Block (Pause: +30 s), höchstens 3× je Block; bei sehr schnellen Blöcken weniger oder gar nicht. |
+| **Mehr** | Alle restlichen Blöcke eine Stufe höher, nie über deine Grenzen. |
+| **Überspringen** | Geht zum nächsten Block. **Das kann die Maschine starten**, auch von einer Karte oder aus dem Halten. Hast du pausiert, bleibt sie stehen. |
+| **Ende** | Beendet die Session und stoppt die Maschine. Nach einer fertigen Session fährt **Toy langsam rausfahren** mit 20 mm/s heraus. |
+
+„Zu hart“, „Mehr“ und „Kurz vorm Kommen“ heben nie eine Pause auf: Sie wirken erst nach „Weiter“.
+
+**Nur merken:** *Gut, Nicht gut, Kurz davor, Flüssigkeit, Gekommen, Harndrang, näher / raus* schreiben nur eine Notiz mit Zeit und aktuellen Werten. **Sie ändern oder stoppen die Maschine nicht** – stimmt etwas nicht, nimm „Pause“ oder „ZU HART“.
+
+**Nach der Session** zeigt der Bericht Vergleichswerte und den Ablauf. Session und einzelne Abschnitte kannst du bewerten, dann **Speichern**. Unter „Alle Einstellungen zeigen“ → „Auswertung“ vergleichst du gespeicherte Berichte. Berichte liegen nur in diesem Browser; regelmäßig ein Backup speichern.
+
+### Einstellungen, die die Session prägen
+- **Härte 1–5:** 1 = sanft, kein Hammer · 2 = leicht, Hammer selten und höchstens 110 BPM · 3 = normal · 4–5 = hart, nur mit Erfahrung. Deine Grenzen gelten immer.
+- **Aufwärmen** in Stufen (etwa 20–25, 30–35, 35–40 BPM), die Tiefe steigt Schritt für Schritt bis zu deiner Einstellung.
+- **Gewöhnung** (Standard an): Das Tempo steigt im Lauf der Session leicht, innerhalb derselben Stufe.
+- **Kommen-Phase** am Ende: Tiefe wählbar (gemischt, Spot, tief). „Tief“ kann auf die Blase drücken – vorher zur Toilette.
+- **Hammer** ist standardmäßig aus. Schneller Hammer, Nageln und Maschinengewehr laufen nur mit „Extrem“ und ab Härte 3.
+
+## 6. Mitspieler, Zuschauer, Kamera (optional)
 - Generator → „Fernbedienung empfangen“ → **Raum anlegen**. Partner-Link und Zuschauer-Link getrennt teilen; „Link neu“ trennt alle.
 - **Partner darf steuern** schaltet die Steuerung frei – immer nur innerhalb deiner Grenzen.
 - Kameras: Kamera-Link oder QR-Code aus dem Generator auf einem zweiten Gerät öffnen. Bild geht direkt zwischen den Geräten (WebRTC), nichts wird aufgenommen. Die Kamera-Seite wird nach 10 s schwarz, damit niemand geblendet wird; Handy nicht sperren (sonst stoppt die Kamera).
 
-## 6. Cowgirl (selbst reiten)
+## 7. Cowgirl (selbst reiten)
 Beim Reiten sagt der Generator keine Zentimeter an, sondern Stufen:
 - **Tiefe** = wie weit das Toy am tiefsten Punkt drin ist, von der Spitze aus: nur der Kopf · ¼ rein · ½ rein · ¾ rein · so tief es geht. Alle Stufen sind frei – du kontrollierst selbst.
 - **Stöße** = wie weit du von dort hochkommst: kleine Stöße (unten bleiben, nur kurz wippen) · halbe Stöße (halb hochkommen, wieder ganz runter) · lange Stöße (hoch, bis nur noch der Kopf drin ist, wieder ganz runter).

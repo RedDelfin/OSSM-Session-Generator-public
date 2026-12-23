@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49b</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49c</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -1286,7 +1286,7 @@ function start(r,seed,noFb){if(!wizDone()){alertMsg('Erst die Ersteinrichtung ab
  if(PLANRUN&&plan.pl){st.pl=Object.assign({sur:PLANRUN.sur},plan.pl);runEndl=false}
  st.r2=runKund&&!!($('kpart')&&$('kpart').checked)&&!!window.KUN;if(st.r2){R2.fa=false;R2.hhUntil=0;R2.awayMs=0;R2.lastT=0;const au=blocks[blocks.length-1];R2.endAt=Math.max(600,total-(au?au.dur:180)-240);R2.q.forEach(r2Fill)}
  $('setup').classList.add('hidden');$('run').classList.remove('hidden');
- $('today').innerHTML='<b>Heute:</b> '+(nR?($('rhide').checked?'<b>Überraschung</b>: '+nR+' Einstellungen per Zufall (im Bericht sichtbar). ':'<b>Zufall:</b> '+rndTxt+'<br>'):'')+(nR&&$('rhide').checked&&rndSaved&&rndSaved.hart?'':'Härte '+hEff+(fbNote?' ('+fbNote+')':''))+(runEndl?' · <b>Endlos</b>: Finale per Knopf':'')+(plan.kund?'<br><b>Partner-Abend:</b> '+plan.kund.length+(runEndl?'+ Partner (endlos)':' Partner heute'):'')+(plan.ride?'<br><b>Nur Cowgirl</b> – Maschine bleibt aus.':'<br>Maschine '+plan.toys.map(n=>n).join(' + '))+(plan.cd?'<br><b>Cowgirl: '+plan.cd+'</b>. Dildo + Kissen + Harness jetzt bereitlegen.':'<br>Cowgirl: heute nicht'+(plan.cgSkip?' ('+plan.cgSkip+' ist an der Maschine)':'')+'.')+'<br>Kalibrier-Check nach Verbinden: Speed 61, Hub 20, Tiefe 50 = ca. 30 Zyklen in 30 s (Speed = BPM). Spitze bei Tiefe 0 etwa '+($('base').value||15)+' mm im Körper.'+'<br><span class="k">Session-Code: '+curCode+'</span> <button class="s" onclick="copyCode()">Kopieren</button>';
+ $('today').innerHTML='<b>Heute:</b> '+(nR?($('rhide').checked?'<b>Überraschung</b>: '+nR+' Einstellungen per Zufall (im Bericht sichtbar). ':'<b>Zufall:</b> '+rndTxt+'<br>'):'')+(nR&&$('rhide').checked&&rndSaved&&rndSaved.hart?'':'Härte '+hEff+(fbNote?' ('+fbNote+')':''))+(runEndl?' · <b>Endlos</b>: Finale per Knopf':'')+(plan.kund?'<br><b>Partner-Abend:</b> '+plan.kund.length+(runEndl?'+ Partner (endlos)':' Partner heute'):'')+(plan.ride?'<br><b>Nur Cowgirl</b> – Maschine bleibt aus.':'<br>Maschine: '+plan.toys.map(n=>n).join(' + '))+(plan.cd?'<br><b>Cowgirl: '+plan.cd+'</b>. Dildo + Kissen + Harness jetzt bereitlegen.':'<br>Cowgirl: heute nicht'+(plan.cgSkip?' ('+plan.cgSkip+' ist an der Maschine)':'')+'.')+'<br>Kalibrier-Check nach Verbinden: Speed 61, Hub 20, Tiefe 50 = ca. 30 Zyklen in 30 s (Speed = BPM). Spitze bei Tiefe 0 etwa '+($('base').value||15)+' mm im Körper.'+'<br><span class="k">Session-Code: '+curCode+'</span> <button class="s" onclick="copyCode()">Kopieren</button>';
  metro=$('metro').checked;$('mbtn').textContent=metro?'Ton an':'Ton aus';
  if(window.FH&&FH.on){alertMsg('Fernbedienung Direkt läuft. Erst dort beenden.');return}
  if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}
@@ -1765,7 +1765,7 @@ function schText(){const L=[],ab=!!st.aborted,cur=schKey(blocks[idx]);
   if(AUF.on&&AUF.on.notes.length){L.push('Hinweise zum Auftrag:');AUF.on.notes.forEach(n=>L.push(' '+n))}
   return L.join('\n')}
 function schFinal(){if(SCH.sent||!blocks.length)return;if(SCH.pz)schPause(false);SCH.sent=true;SCH.txt=schText();
-  const b=$('schBox');if(b){b.classList.remove('hidden');$('schOut').value=SCH.txt}
+  const b=$('schBox');if(b){b.classList.remove('hidden');$('schOut').value=repOut(SCH.txt)}
   try{if(window.fhBericht)window.fhBericht(SCH.txt)}catch(e){}
   aufRun(st.aborted?'abgebrochen':'erledigt',SCH.txt);aufRestore()}
 function schCopy(){const o=$('schOut');o.select();try{navigator.clipboard.writeText(o.value).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(e2){}}}
@@ -1994,7 +1994,7 @@ if(r.kph)L.push(r.kph);
 function evalText(){return textFromData(repData())}
 /* Anzeige und Kopie des Berichts in der gewaehlten Sprache; gespeichert bleibt das deutsche Original */
 function repOut(t){try{return window.UIL&&UIL.rep?UIL.rep(t):t}catch(e){return t}}
-window.addEventListener('uilang',()=>{try{loadHist();if(!$('eval').classList.contains('hidden')&&$('evout').value)$('evout').value=repOut(evalText())}catch(e){}});
+window.addEventListener('uilang',()=>{try{loadHist();if(!$('eval').classList.contains('hidden')&&$('evout').value)$('evout').value=repOut(evalText());if(SCH.txt)$('schOut').value=repOut(SCH.txt)}catch(e){}});
 function manualReport(){
  st=newSt();st.manual=true;snapStand='manuell';
  $('eval').classList.remove('hidden');$('evout').value=repOut(evalText());try{if(st&&!st.manual)slUi();else $('slBox').classList.add('hidden')}catch(e){}

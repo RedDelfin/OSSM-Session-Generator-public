@@ -1788,7 +1788,10 @@
   "Hammer (#–# BPM; Simple mit Hub #–# cm oder Pounding mit Hub #–# cm) / schneller Hammer (#–# BPM, Hub ca. # cm, nur mit Extrem) / Nageln (#–# BPM, Hub #–# cm, ganz tief, nur mit Extrem) / Maschinengewehr (#–# BPM, Hub #–# cm, nur mit Extrem)": "Hammer (#–# BPM; Simple with #–# cm stroke or Pounding with #–# cm stroke) / fast hammer (#–# BPM, stroke approx. # cm, only with Extreme) / nailing (#–# BPM, stroke #–# cm, very deep, only with Extreme) / machine gun (#–# BPM, stroke #–# cm, only with Extreme)",
   "Höhepunkt # – wie war es?": "Climax # – how was it?",
   "Leer = wie bisher (Tiefe ca. # cm / Hub ca. # cm ab M#-Nullpunkt, ohne Eintritt). Mit Tiefe: Spot-Blöcke fahren genau diese Tiefe und diesen Hub (leer = # cm wie bisher); mit Edge auch Edging am Spot.": "Empty = as before (depth approx. # cm / stroke approx. # cm from the M# zero point, without entry). With a depth: spot blocks use exactly this depth and this stroke (empty = # cm as before); with Edge also edging at the spot.",
-  "Spot-Fokus (Spot-Tiefe und -Hub; ohne Spot: Tiefe ca. # cm, Hub ca. # cm; kurzer Block)": "Spot focus (spot depth and stroke; without a spot: depth approx. # cm, stroke approx. # cm; short block)"
+  "Spot-Fokus (Spot-Tiefe und -Hub; ohne Spot: Tiefe ca. # cm, Hub ca. # cm; kurzer Block)": "Spot focus (spot depth and stroke; without a spot: depth approx. # cm, stroke approx. # cm; short block)",
+  "Abwechslung": "Variety",
+  "Höhepunkt # (bei #:#):": "Climax # (at #:#):",
+  "(# = top) Abwechslung": "(# = top) Variety"
  },
  "phrasen": {
   "Danach: ": "Next: ",
@@ -2243,7 +2246,8 @@
   "--- Nicht gut – bitte erklären (warum?)": "--- Not good – please explain (why?)",
   "--- Vergleichswerte (nur echte Laufzeit)": "--- Comparison values (real run time only)",
   "Kurzer Spot-Block": "Short spot block",
-  ", gleichmäßig": ", steady"
+  ", gleichmäßig": ", steady",
+  "Maschine: ": "Machine: "
  },
  "bericht": {
   "Maschine-Session": "Machine session",
@@ -2452,6 +2456,18 @@
   "Läufe": "Runs",
   "Höhepunkte je Lauf": "Climaxes per run",
   "Höhepunkt": "climax",
+  "abgeschlossen": "completed",
+  "abgebrochen": "stopped early",
+  "höchstes Tempo": "highest tempo",
+  "dazu": "plus",
+  "Einfacher gemacht": "Made easier",
+  "nichts": "nothing",
+  "erledigt": "done",
+  "gekürzt": "shortened",
+  "nicht erreicht": "not reached",
+  "Hinweise zum Auftrag": "Notes on the order",
+  "aus dem Auftrag": "from the order",
+  "Notiz": "Note",
   "Einstieg": "Lead-in",
   "Der gut Bestückte": "The well-endowed one",
   "zieht raus": "pulls out",

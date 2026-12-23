@@ -80,12 +80,36 @@ As described in `SAFETY.md`: in the generator press **Langsam auf Tiefe fahren**
 ### Spot (optional, prostate / G-spot)
 Set the entry point first. Then press **Langsam auf Tiefe fahren** (move slowly to depth: 10 BPM, 0.5 cm stroke – the small movement helps you feel it) again and keep turning the depth on the M5 in small steps until it hits exactly the right point. Then press **Spot hier** (spot here): the **deepest point** of the stroke is saved, measured from the entry point. Next to it, enter the **Hub** (stroke) – how far it goes back from there – **not too small**: more stroke feels more intense, below 2 cm hardly anything (e.g. 3–5 cm; empty = 4.9 cm). Spot blocks move exactly like this: deepest point at the spot, stroke outwards. Check in a short session (profile "Spot-Fokus" or prostate/G-spot "öfter" = more often); if it is off, change the spot field by 0.5 cm.
 
-## 5. Partner, viewers, camera (optional)
+## 5. During the session
+| Button | What it does |
+|---|---|
+| **Pause** / **Weiter** (continue) | Stops the machine until you press *Continue*. If you paused with the middle button on the M5, continue there. |
+| **ZU HART** (TOO HARD) | This and all following blocks one level down. Afterwards *More* is locked for 3 minutes. |
+| **Kurz vorm Kommen** (almost coming) | 2 minutes of slow, shallow cool-down. On a card or in a planned pause it adds 60 s instead. |
+| **Länger** (longer) | +60 s for the current block (pause: +30 s), at most 3× per block; less or not at all for very fast blocks. |
+| **Mehr** (more) | All remaining blocks one level up, never above your limits. |
+| **Überspringen** (skip) | Goes to the next block. **This can start the machine** from a card or a hold block. While you have paused, it stays still. |
+| **Ende** (end) | Ends the session and stops the machine. After a completed session, **Toy langsam rausfahren** (move toy out slowly) drives out at 20 mm/s. |
+
+*Too hard*, *More* and *Almost coming* never lift a pause: they take effect after *Continue*.
+
+**Just take a note:** *Good, Not good, Close to climax, Fluid, Climax, Urge to pee, closer / losing it* only write a note with the time and the current values. **They do not change or stop the machine** – if something is wrong, use *Pause* or *TOO HARD*.
+
+**After the session** the report shows comparison values and a timeline. Rate the session and single sections if you like, then **Speichern** (save). Under *Show all settings* → *Evaluation* you can compare your saved reports. Reports stay in this browser; save a backup regularly.
+
+### Settings that shape the session
+- **Hardness 1–5:** 1 = gentle, no hammer · 2 = light, hammer rare and at most 110 BPM · 3 = normal · 4–5 = hard, only with experience. Your limits always apply.
+- **Warm-up** goes up in steps (about 20–25, 30–35, 35–40 BPM), the depth step by step up to your setting.
+- **Habituation** (on by default): the tempo rises a little during the session within the same level.
+- **Climax phase** at the end: choose the depth (mixed, spot, deep). "Deep" can press on the bladder – go to the toilet first.
+- **Hammer** is off by default. Fast hammer, nailing and machine gun only run with *Extreme* switched on and from hardness 3.
+
+## 6. Partner, viewers, camera (optional)
 - Generator → "Fernbedienung empfangen" (receive remote) → **Raum anlegen** (create room). Share the partner link and the viewer link separately; **Link neu** (new link) disconnects everyone.
 - **Partner darf steuern** (partner may control) enables control – always only within your limits.
 - Cameras: open the camera link or QR code from the generator on a second device. Video goes directly between the devices (WebRTC), nothing is recorded. The camera page turns black after 10 s so nobody is dazzled; do not lock the phone (the camera stops otherwise).
 
-## 6. Cowgirl (riding yourself)
+## 7. Cowgirl (riding yourself)
 When riding, the generator announces levels instead of centimetres:
 - **Depth** = how far the toy is inside at the lowest point, counted from the tip: only the head · a quarter in · halfway in · three quarters in · as deep as you can. All levels are allowed – you are in control.
 - **Strokes** = how far you come up from there: small strokes (stay down, just bounce a little) · half strokes (come halfway up, back all the way down) · long strokes (up until only the head is inside, back all the way down).

@@ -773,7 +773,7 @@ function connect(){
     else if(m.t==='wish'){feed('Wunsch von '+who(m)+': '+m.txt);if(m.tp&&role==='partner'){const f=$('feed'),bt=document.createElement('button');bt.className='sec';bt.textContent='+ in die Schlange';bt.style.padding='4px 8px';bt.onclick=()=>{kqSend({op:'add',tp:m.tp,wid:m.wid||''});bt.disabled=true};f.firstChild&&f.firstChild.appendChild(bt)}}
     else if(m.t==='hello')myId=m.id;
     else if(m.t==='wishst'){const w=MYW.find(x=>x.wid===m.wid);if(w&&w.st==='gesendet'){w.st=m.st;myWUi()}}   // N3
-    else if(m.t==='bericht'){$('berC').style.display='';$('berT').textContent=m.txt;fsToast('Bericht ist da');try{$('berC').scrollIntoView({behavior:'smooth'})}catch(e){}}   // N1
+    else if(m.t==='bericht'){$('berC').style.display='';$('berT').textContent=window.UIL&&UIL.rep?UIL.rep(m.txt):m.txt;fsToast('Bericht ist da');try{$('berC').scrollIntoView({behavior:'smooth'})}catch(e){}}   // N1
     else if(m.t==='toys'){try{localStorage.setItem('fern_toys',JSON.stringify({m:(m.m||[]).slice(0,40),c:(m.c||[]).slice(0,40),posL:(m.posL||[]).slice(0,80),mp:m.mp&&typeof m.mp==='object'?m.mp:null}))}catch(e){}}
     else if(m.t==='planAck'){$('plMsg').textContent=m.ok?'Plan ist bei deinem Gegenüber angekommen.':'Plan wurde nicht angenommen.'}
     else if(m.t==='auftragAck'){$('aufMsg').textContent=m.ok?'Auftrag ist bei deinem Gegenüber angekommen.':'Auftrag wurde nicht angenommen.'}

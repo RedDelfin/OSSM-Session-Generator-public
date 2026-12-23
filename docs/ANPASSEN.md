@@ -10,7 +10,7 @@ Die Dateien sind JSON: Texte in `"Anführungszeichen"`, zwischen Einträgen ein 
 ```json
 {
  "sprache": "de",
- "paket": "de-sissy-mistress",
+ "paket": "de-neutral-trainer",
  "iphoneWeg": "S",
  "name": "",
  "kosename": ""
@@ -64,7 +64,7 @@ Tipp: Lieber viele kurze Sätze als wenige lange – sie werden zufällig gewäh
 Die Oberfläche folgt der Sprache des gewählten Pakets. Englische Oberflächen-Texte stehen in `web/public/content/en/ui.json`: `exakt` (deutscher Text mit `#` für Zahlen → Englisch mit gleich vielen `#`) und `phrasen` (Bausteine für zusammengesetzte Texte). Fehlende Einträge bleiben deutsch – dort ergänzen.
 
 Im Generator unter „Sprachansagen“: **Sprache**, **Ansagen** (Paket) und **Stimme**. Angeboten werden die Stimmen, die auf dem Gerät installiert sind (iPhone: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen; dort weitere Stimmen laden).
-Hinweis: Bisher sind nur Mantras, Aufgaben und Stil-Sätze in den Paketen. Block-Ansagen und die Oberfläche sind noch deutsch.
+In den Paketen stehen Mantras, Aufgaben und Stil-Sätze. Block-Ansagen übersetzen die Regeln in `content/en/ansagen.json`, den Bericht die Liste `bericht` in `ui.json`.
 
 ## Toys – `web/public/toys.json`
 Bequemer: im Generator unter „Alle Einstellungen zeigen“ → „Toys und Cowgirl“ → **Toys bearbeiten** ändern und die erzeugte Datei hier einfügen. Zahlen in der Datei immer mit Punkt (`6.5`, nicht `6,5`). Der Generator liest diese Datei beim Start. Felder je Toy: `name`, `durchmesser` (cm, auch „3,6–6,1“), `laenge`, `einfuehrbar` (Spitze bis Halter), `bisKranz` (Spitze bis breiteste Stelle), `typ` (`maschine`/`reiten`/`beide`), `komplettRaus`; optional `aktiv` (false = nicht vorgewählt), `spot` (gut für Prostata/G-Punkt), `gross`, `maxTiefe` (cm), `maxBpm`. Maschinen-Tiefe = einführbar − bis Kranz. Session-Codes gelten nur für dieselbe Toy-Liste.

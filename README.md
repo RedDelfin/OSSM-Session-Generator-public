@@ -11,6 +11,7 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 <img src="docs/img/generator-home.png" width="230" alt="Generator: start screen">
 <img src="docs/img/generator-session.png" width="230" alt="Generator: running session">
 <img src="docs/img/generator-cowgirl.png" width="230" alt="Generator: riding block with depth gauge">
+<img src="docs/img/generator-report.png" width="230" alt="Generator: session report with timeline">
 </p>
 
 ## What it can do
@@ -47,7 +48,7 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 - **Your limits first:** maximum speed, depth (in cm inside the body) and stroke – nothing in a session, a profile, the partner page or the Owned button can go beyond them.
 - **Entry point:** you set where the head of the toy has passed the entrance. All depths count from there, so limits stay correct when the position changes.
 - **Slow re-entry:** whenever the toy has been fully out (stop card, "out and in" moments), the machine moves back to the entry point at only **20 mm/s**, then continues.
-- **Average speed limit** (stroke × BPM) per block, checked again on the M5 (max. 750 mm/s). Load rules: above 120 BPM max. 60 s, above 180 BPM max. 30 s at a time.
+- **Average speed limit** (stroke × BPM) per block, checked again on the M5 (max. 750 mm/s). Load rules: above 120 BPM max. 60 s, above 180 BPM max. 30 s at a time (adjustable; *Longer*/*More* can extend a block up to 3×).
 - **Phone lost** (app closed, Bluetooth gone): configurable – softly down to 30 BPM and pause after 60 s (default), or pause immediately.
 - Lube reminders based on friction, "too hard" lowers the rest of the session by one level.
 
@@ -88,8 +89,8 @@ German: [`docs/ANLEITUNG.md`](docs/ANLEITUNG.md) · [`docs/SICHERHEIT.md`](docs/
 | `docs/` | Setup, safety, customizing – German, English in `docs/en/` |
 
 ## Status
-- Used and tested daily on one setup (OSSM v2.1, iHSV57, M5Stack Core2, iPhone + Bluefy).
-- User interface and announcements in German and English (English translation is new – report any German leftovers).
+- Developed and used on one setup (OSSM v2.1, iHSV57, M5Stack Core2, iPhone + Bluefy). Version 7.49 has been checked in simulation; the test on the real machine is still open – do your first run without a toy.
+- User interface and announcements in German and English (please report any German leftovers).
 - Explicit/dirty announcement texts are **not** part of this repository. You can write your own pack from `web/public/content/vorlage.json` and load it in the generator ("Eigenes Paket") – it stays in your browser.
 
 ## Licenses and credits
