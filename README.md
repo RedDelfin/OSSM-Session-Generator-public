@@ -25,6 +25,7 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 - **Voice announcements** (iOS voices) with swappable **announcement packs** – for example neutral/trainer (default), woman/master, gay/bottom, man/bottom · mistress, sissy/mistress, in German and English – plus your own pack loaded from a file. Safety announcements are always neutral and cannot be changed.
 - **Streaming shapes:** 24 movement shapes beyond plain strokes (breathing wave, teasing, deep hold, pressing, double stroke, irregular, heartbeat, staircase …) computed in the browser and streamed to the machine. A **shape lab** page lets you try and rate each shape – the generator uses your ratings (👎 never, 👍 twice as often).
 - **Report and adaptation:** after the session you rate it (too soft / right / too hard); the next session adapts the hardness. **"Too hard"** lowers the rest of the session by one level, **"Almost coming"** inserts a 2-minute cool-down so you can last longer – both react immediately.
+- **Note buttons and timeline:** during the session you can note good / not good / close / climax with one tap (the machine keeps running unchanged). The report shows a timeline with tempo, depth and stroke, in English or German; an evaluation compares your saved reports.
 - **Session codes:** every session has a short code – the same code gives the same session again. Settings backup and restore included; works offline once loaded.
 
 **Remote control and cameras (optional)**

@@ -3,6 +3,10 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.49b – 2026-12-23
+- **Report in English:** the session report, the list of saved reports and the evaluation (display and copy) now follow the selected language. Your own notes stay as you typed them; reports are still stored in German internally, so older reports are translated too.
+- Phone layout: long select boxes no longer stick out of their card.
+
 ### v7.49a – 2026-12-23
 - **Safety – please update:** a pause could be lifted by accident. *TOO HARD*, *More* and *Almost coming* restarted the machine while paused; they now take effect only after *Continue*. All session and partner buttons were checked in simulation in many states (cards, pauses, hold blocks, preparation):
   - *Stop* from the partner never starts anything; your own pause can only be lifted by you.

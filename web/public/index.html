@@ -8,6 +8,7 @@ Anleitung: docs/ANLEITUNG.md · Sicherheit: docs/SICHERHEIT.md · Anpassen: docs
 <meta name="robots" content="noindex,nofollow">
 <title>OSSM Session Generator</title>
 <style>html,body{overscroll-behavior-y:contain}
+label{max-width:100%}label select{min-width:0}
 select{max-width:100%}
 
 :root{--bg:#faf7fa;--fg:#241a28;--card:#fff;--ac:#a0287a;--mut:#7a6d80;--bd:#e4d8e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -45,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49a</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49b</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -1474,7 +1475,7 @@ function report(){try{if(st&&st.pl&&st.pl.id&&!st.plRec){st.plRec=1;planRun(st.p
  if(!ruth&&!ended&&!resting&&!paused&&!gating)togglePause();   // v7.12i Sicherheit: Bericht pausiert auch die Maschine (vorher nur die Anzeige)
  snapStand=standText();
  {const has=!ruth&&st&&st.gtT&&st.gtT.some(x=>x.run);$('gtRep').classList.toggle('hidden',!has);if(has)$('gtTxt').textContent=st.gtT.filter(x=>x.run).map(x=>(x.k==='sp'?'Speed '+x.from+'→'+x.to+' BPM':(x.k==='tu'?'Tiefe ':'Hub ')+((x.from*2.45+(x.k==='tu'?baseMm():0))/10).toFixed(1)+'→'+((x.to*2.45+(x.k==='tu'?baseMm():0))/10).toFixed(1)+' cm')+(x.bad?' (abgebrochen)':'')).join('; ')}
- $('eval').classList.remove('hidden');$('evout').value=evalText();try{if(st&&!st.manual)slUi();else $('slBox').classList.add('hidden')}catch(e){}
+ $('eval').classList.remove('hidden');$('evout').value=repOut(evalText());try{if(st&&!st.manual)slUi();else $('slBox').classList.add('hidden')}catch(e){}
  try{$('eval').scrollIntoView({behavior:'smooth'})}catch(e){}
 }
 function endBtn(){
@@ -1490,10 +1491,10 @@ function endBtn(){
  $('main').classList.remove('hidden');$('blk').classList.add('hidden');$('main').classList.remove('tap');$('pbtn').classList.remove('bigbtn');
  btns([0,0,0,0]);$('repbtn').classList.add('hidden');$('finbtn').classList.add('hidden');$('endbtn').textContent='Neue Session';
  try{slClose()}catch(e){}try{schFinal()}catch(e){}
- $('eval').classList.remove('hidden');$('evout').value=evalText();try{slUi()}catch(e){}
+ $('eval').classList.remove('hidden');$('evout').value=repOut(evalText());try{slUi()}catch(e){}
 }
 function histGet(){try{return JSON.parse(localStorage.getItem('maschine_reports')||'[]')}catch(e){return[]}}
-function loadHist(){const h=histGet();$('histsum').textContent='Berichte ('+h.length+')';$('hist').value=h.map(x=>x.t).join('\n\n---\n\n');clrArm=false;$('clrbtn').textContent='Löschen';try{const ad=$('auswDet');if(ad&&ad.open)auswRender()}catch(e){}    }
+function loadHist(){const h=histGet();$('histsum').textContent='Berichte ('+h.length+')';$('hist').value=h.map(x=>repOut(x.t)).join('\n\n---\n\n');clrArm=false;$('clrbtn').textContent='Löschen';try{const ad=$('auswDet');if(ad&&ad.open)auswRender()}catch(e){}    }
 const SETIDS=['wizok','uiadv','gwOn','kTief','cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','abl'];
 function setList(){const l=SETIDS.slice();PCAT.forEach((p,i)=>l.push('q'+i));Object.keys(PGRP).forEach(g=>l.push('qg_'+g));TM.forEach((t,i)=>l.push('m'+i));TC.forEach((t,i)=>l.push('c'+i));PATS.forEach((t,i)=>l.push('p'+i));return l}
 function allSettings(){const o={};setList().forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.type==='checkbox'?e.checked:e.value});return o}
@@ -1574,7 +1575,7 @@ function initBk(){
 }
 function saveRep(silent){
  if(!silent&&$('ev12')&&$('ev12').value)gtApply($('ev12').value);
- const r=repData();const t=textFromData(r);$('evout').value=t;
+ const r=repData();const t=textFromData(r);$('evout').value=repOut(t);
  const h=histGet();{const z=h[h.length-1];if(z&&z.r&&r.sid&&z.r.sid===r.sid)h.pop()}
  if(!h.length||h[h.length-1].t!==t)h.push({d:r.d,t:t,r:r});
  const okS=histPut(h);
@@ -1616,7 +1617,7 @@ function auswText(){const S=awSet();if(!S.length)return'Keine Berichte mit Ablau
  const T=[['Höhepunkte nach Art',awArt(S)],['Richtung nach Block-Art (↑ näher / ↓ raus)',awRicht(S)],['Nach Test-Skript',awPlan(S)]];
  const out=['Auswertung ('+$('auswF').value+', '+S.length+' Bericht(e) mit Ablauf)'];
  T.forEach(([t,X])=>{out.push('',t+':');out.push(X.rows.length?X.head.join(' | ')+'\n'+X.rows.map(r=>r.join(' | ')).join('\n'):'–')});return out.join('\n')}
-function auswCopy(){const t=auswText(),m=$('auswMsg'),show=()=>{const a=$('auswTxt');a.value=t;a.classList.remove('hidden');a.select();m.textContent='Zwischenablage nicht verfügbar: Text unten markieren und kopieren.'};
+function auswCopy(){const t=repOut(auswText()),m=$('auswMsg'),show=()=>{const a=$('auswTxt');a.value=t;a.classList.remove('hidden');a.select();m.textContent='Zwischenablage nicht verfügbar: Text unten markieren und kopieren.'};
  try{navigator.clipboard.writeText(t).then(()=>{m.textContent='Kopiert ('+t.length+' Zeichen).'},show)}catch(e){show()}}
 function resetEv(){$('ev1').value='0';$('ev2').value='5';$('ev3').value='nein';$('ev5').value='keine';$('ev6').value='keine';$('ev7').value='';$('ev8').value='';$('ev4').value='';$('ev6w').textContent='';$('evout').value='';$('ev9').value='';$('ev10').value='';$('ev11').value='';$('ev12').value='';$('gtRep').classList.add('hidden')}
 const DURS=['20','30','45','60','q'],DURA=['20','30','45','60'],WAVES=['n','k','a'],ENZ=['z','o','a'],PRB=['a','s','n','o'],WUS=['n','k','l'],STILS=['n','s','d','x'],HAMV=ENZ,UMSV=['10','5','15','a'],UMSV2=['10','5','15','a','v'],TMODES=['r','2','1'],CGS=['z','j','n'],ARCS=['k','z','d','c'],ARCS13=['k','z','d','c','r','g'];   /* v7.22: Stufe 13 = Verlauf mit „Nur Cowgirl“ (3 Bit) */
@@ -1905,11 +1906,11 @@ function kaUi(){
  C.forEach((m,i)=>{const d=document.createElement('label'),s=document.createElement('select');d.style.cssText='display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #333';
   const t=document.createElement('span');t.textContent='Höhepunkt '+(i+1)+' (bei '+fmt(m.t)+'):';
   [''].concat(KA_OPT).forEach(v=>{const q=document.createElement('option');q.value=v;q.textContent=v||'–';s.appendChild(q)});s.value=SL.ka[i]||'';s.style.fontSize='16px';
-  s.onchange=()=>{SL.ka[i]=s.value;$('evout').value=evalText()};
+  s.onchange=()=>{SL.ka[i]=s.value;$('evout').value=repOut(evalText())};
   const sw=document.createElement('select');[''].concat(KO_OPT).forEach(v=>{const q=document.createElement('option');q.value=v;q.textContent=v||'Wo –';sw.appendChild(q)});sw.value=SL.ko[i]||'';sw.style.fontSize='16px';
-  sw.onchange=()=>{SL.ko[i]=sw.value;$('evout').value=evalText()};
+  sw.onchange=()=>{SL.ko[i]=sw.value;$('evout').value=repOut(evalText())};
   const s2=document.createElement('select');[0,1,2,3,4,5].forEach(v=>{const q=document.createElement('option');q.value=v;q.textContent=v?'Stärke '+v:'Stärke –';s2.appendChild(q)});s2.value=SL.ks[i]||0;s2.style.fontSize='16px';
-  s2.onchange=()=>{SL.ks[i]=+s2.value;$('evout').value=evalText()};
+  s2.onchange=()=>{SL.ks[i]=+s2.value;$('evout').value=repOut(evalText())};
   d.append(t,s,sw,s2);l.appendChild(d)})}
 window.addEventListener('scroll',()=>{const b=$('kwBox');if(b&&!b.classList.contains('hidden'))kwPlace()},{passive:true});
 function kwClose(){const b=$('kwBox');clearTimeout(SL.kwT);if(SL.kw)SL.kw=null;if(b)b.classList.add('hidden')}
@@ -1921,13 +1922,13 @@ function kwOpen(i){const b=$('kwBox');if(!b||i<0)return;SL.ka=SL.ka||[];SL.ko=SL
  const A=$('kwA'),W=$('kwW'),S=$('kwS');
  const mk=(par,txt,sel,fn,sub)=>{const e=document.createElement('button');e.className='s';e.textContent=txt;if(sub){const q=document.createElement('div');q.textContent=sub;q.style.cssText='font-size:11px;line-height:1.2;color:#ddd;font-weight:normal;margin-top:1px';e.appendChild(q)}e.style.cssText='min-height:48px;margin:0;font-size:15px;line-height:1.2;padding:3px 4px;background:#33333d;color:#fff;border:1px solid #777'+(sel?';outline:3px solid #4caf50;outline-offset:-3px':'');e.onclick=fn;par.appendChild(e)};
  const draw=()=>{A.textContent='';W.textContent='';S.textContent='';KA_OPT.forEach(v=>mk(A,v,SL.ka[i]===v,()=>{SL.ka[i]=v;done()},KA_DESC[v]));KO_OPT.forEach(v=>mk(W,v,SL.ko[i]===v,()=>{SL.ko[i]=v;done()}));[1,2,3,4,5].forEach(v=>mk(S,String(v),SL.ks[i]===v,()=>{SL.ks[i]=v;done()}));if(!$('kwL')){const q=document.createElement('div');q.id='kwL';q.textContent='1 kaum · 2 klein · 3 deutlich · 4 stark · 5 das Stärkste';q.style.cssText='font-size:12px;color:#ddd;margin:2px 0 0';S.insertAdjacentElement('afterend',q)}};
- const done=()=>{draw();try{$('evout').value=evalText()}catch(e){}};
+ const done=()=>{draw();try{$('evout').value=repOut(evalText())}catch(e){}};
  draw();b.classList.remove('hidden');b.scrollTop=0;kwPlace()}
 function slUi(){try{kaUi()}catch(e){}const bx=$('slBox'),l=$('slList');if(!bx||!l)return;const R=SL.e.map((o,i)=>[o,i]).filter(([o])=>o.k!=='gate'&&o.k!=='anl'&&o.d>=5);bx.classList.toggle('hidden',!R.length);l.textContent='';
  R.forEach(([o])=>{const d=document.createElement('label'),s=document.createElement('select');d.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0;border-bottom:1px solid #333';
   const t=document.createElement('span');t.textContent=fmt(o.t)+' '+o.l+(o.b?' · '+o.b[3]+' BPM · Hub '+slN(o.h[1]):'')+' · '+fmt(o.d);
   [['','–']].concat(Object.entries(SL_BW)).forEach(([v,n])=>{const q=document.createElement('option');q.value=v;q.textContent=n;s.appendChild(q)});s.value=o.bw||'';s.style.fontSize='16px';
-  s.onchange=()=>{if(s.value)o.bw=s.value;else delete o.bw;$('evout').value=evalText()};d.append(t,s);l.appendChild(d)})}
+  s.onchange=()=>{if(s.value)o.bw=s.value;else delete o.bw;$('evout').value=repOut(evalText())};d.append(t,s);l.appendChild(d)})}
 /* Berichte speichern; wird der Speicher knapp, verlieren zuerst die aeltesten Berichte den Ablauf (Rest bleibt). true = gespeichert */
 function histPut(h){h=h.slice(-100);for(;;){try{localStorage.setItem('maschine_reports',JSON.stringify(h));return true}catch(e){
   const x=h.find((y,i)=>i<h.length-1&&y.r&&y.r.bl);if(!x)return false;delete x.r.bl;try{x.t=textFromData(x.r)}catch(e2){}}}}
@@ -1991,9 +1992,12 @@ if(r.kph)L.push(r.kph);
  return L.join('\n');
 }
 function evalText(){return textFromData(repData())}
+/* Anzeige und Kopie des Berichts in der gewaehlten Sprache; gespeichert bleibt das deutsche Original */
+function repOut(t){try{return window.UIL&&UIL.rep?UIL.rep(t):t}catch(e){return t}}
+window.addEventListener('uilang',()=>{try{loadHist();if(!$('eval').classList.contains('hidden')&&$('evout').value)$('evout').value=repOut(evalText())}catch(e){}});
 function manualReport(){
  st=newSt();st.manual=true;snapStand='manuell';
- $('eval').classList.remove('hidden');$('evout').value=evalText();try{if(st&&!st.manual)slUi();else $('slBox').classList.add('hidden')}catch(e){}
+ $('eval').classList.remove('hidden');$('evout').value=repOut(evalText());try{if(st&&!st.manual)slUi();else $('slBox').classList.add('hidden')}catch(e){}
  try{$('eval').scrollIntoView({behavior:'smooth'})}catch(e){}
 }
 function copyJson(){
@@ -2002,7 +2006,7 @@ function copyJson(){
  try{navigator.clipboard.writeText(t).catch(()=>document.execCommand('copy'))}catch(e){try{document.execCommand('copy')}catch(e2){}}
 }
 function copyEval(){
- saveRep(true);const t=evalText();const o=$('evout');o.value=t;
+ saveRep(true);const t=repOut(evalText());const o=$('evout');o.value=t;
  const ok=()=>{$('cpbtn').textContent='Kopiert ✓';setTimeout(()=>{$('cpbtn').textContent='Kopieren'},2000)};
  try{navigator.clipboard.writeText(t).then(ok,()=>{o.select();try{document.execCommand('copy');ok()}catch(e){}})}catch(e){o.select();try{document.execCommand('copy');ok()}catch(e2){}}
 }
@@ -2904,7 +2908,7 @@ function nachRaus(){if(!AU.nachG||!AU.connected||!AU.last){nachEnde();return}con
 function done(){
  nachEnde();clearInterval(timer);resting=false;ended=true;st.aborted=false;snapStand='';$('repbtn').classList.add('hidden');
  $('phase').textContent='Fertig';$('left').textContent='0:00';$('note').textContent='Session beendet. Gut gemacht.';
- $('endbtn').textContent='Neue Session';btns([0,0,0,0]);$('eval').classList.remove('hidden');$('evout').value=evalText();try{slUi()}catch(e){}say('Fertig.');
+ $('endbtn').textContent='Neue Session';btns([0,0,0,0]);$('eval').classList.remove('hidden');$('evout').value=repOut(evalText());try{slUi()}catch(e){}say('Fertig.');
 }
 function stopAll(){
  try{kwClose()}catch(e){}

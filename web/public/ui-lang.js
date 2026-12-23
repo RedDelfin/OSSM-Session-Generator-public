@@ -16,6 +16,20 @@
     out=out.replace(/(\d),(\d)/g,'$1.$2');
     if(UI.cache.size>5000)UI.cache.clear();UI.cache.set(core,out);return m[1]+out+m[3]}
   UI.t=T;
+  /* Bericht (reiner Text in Textfeldern): eigene Liste „bericht“ in ui.json, nur ganze Woerter, laengste zuerst. Eigene Notizen bleiben unveraendert.
+     Gespeichert wird immer das deutsche Original, uebersetzt wird nur die Anzeige/Kopie. */
+  UI.rep=function(txt){
+    if(!UI.on||!txt||!UI.br)return txt;let frei=false;
+    const w=x=>{for(const [re,b] of UI.br)x=x.replace(re,(m,v)=>v+b);return x},t=x=>T(x);
+    return String(txt).split('\n').map(z=>{
+      const n=/^(Notiz|Auslöser|Manuell): ([\s\S]*)$/.exec(z);if(n){frei=n[1]==='Notiz';return({Notiz:'Note','Auslöser':'Trigger',Manuell:'Manual'})[n[1]]+': '+n[2]}
+      if(frei){if(z===''||/^(---|Session gut \(1)/.test(z))frei=false;else return z}
+      if(/^\s*(Code|Version): /.test(z))return z;
+      let q=/^\[(.*) \| (.*)\]$/.exec(z);if(q)return '['+t(q[1])+' | '+t(q[2])+']';
+      if(z.startsWith('Stellungen: '))return 'Positions: '+z.slice(12).split(' / ').map(t).join(' / ');
+      return z.split(' | ').map(x=>{const g=/^(.*gesagt: „)(.*)$/.exec(x);if(g)return 'said: “'+g[2];
+        const c=/^(.*?)Stopp-Karte: (.*)$/.exec(x);if(c)return w(c[1])+'Stop card: '+t(c[2]).split(/[→,]/)[0].trim();   // Kartentext ist gekuerzt gespeichert
+        return t(w(x))}).join(' | ')}).join('\n')};
   function node(n){const p=n.parentElement;if(!p||SKIP[p.tagName]||p.closest('[data-noui]'))return;
     if(n.__en!==undefined&&n.nodeValue===n.__en)return;n.__de=n.nodeValue;const v=T(n.__de);n.__en=v;if(v!==n.nodeValue)n.nodeValue=v}
   function el(e){for(const a of ['placeholder','title']){if(!e.hasAttribute||!e.hasAttribute(a))continue;const k='__de_'+a,ke='__en_'+a,cur=e.getAttribute(a);
@@ -29,7 +43,9 @@
   async function load(){if(UI.ex)return true;try{const r=await fetch('/content/en/ui.json',{cache:'no-cache'});if(!r.ok)throw 0;const u=await r.json();
     UI.ex=new Map(Object.entries(u.exakt||{}));
     UI.ph=Object.entries(u.phrasen||{}).sort((a,b)=>b[0].length-a[0].length).map(([a,b])=>{let i=0;
-      const re=new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/#/g,'(\\d+(?:[.,]\\d+)?)'),'g');return [re,b.replace(/#/g,()=>'$'+(++i))]});return true}catch(e){return false}}
+      const re=new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/#/g,'(\\d+(?:[.,]\\d+)?)'),'g');return [re,b.replace(/#/g,()=>'$'+(++i))]});
+    const L='A-Za-zÄÖÜäöüß';UI.br=Object.entries(u.bericht||{}).sort((a,b)=>b[0].length-a[0].length).map(([a,b])=>[new RegExp((new RegExp('^['+L+']').test(a)?'(^|[^'+L+'])':'()')+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+(new RegExp('['+L+']$').test(a)?'(?!['+L+'])':''),'g'),b]);
+    return true}catch(e){return false}}
   UI.set=async function(lang){
     if(lang==='en'){if(!(await load()))return;UI.on=true;UI.cache.clear();if(!document.__deTitle)document.__deTitle=document.title;document.title=T(document.__deTitle);document.documentElement.lang='en';walk(document.body);
       if(!UI.obs){UI.obs=new MutationObserver(ms=>{if(!UI.on)return;for(const m of ms){if(m.type==='characterData')node(m.target);else if(m.type==='attributes')el(m.target);else m.addedNodes.forEach(walk)}});
