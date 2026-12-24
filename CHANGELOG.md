@@ -3,6 +3,9 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.49d – 2026-12-24
+- **Safety – please update:** *TOO HARD* pressed in the moment a block was just starting (speed still 0) did not lower the target speed, so the machine still ramped up to the old one. The target now goes down one level as well.
+
 ### v7.49c – 2026-12-23
 - The short report for partners and viewers is shown in the selected language too (generator and partner page); a few German leftovers removed.
 - Docs: new section "During the session" (what every button does, what lifts a pause and what does not), safety page updated (default stroke speed limit, exceptions to the load limits), new screenshots.

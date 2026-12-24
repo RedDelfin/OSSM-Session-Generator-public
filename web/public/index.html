@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49c</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49d</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -2801,6 +2801,7 @@ function zuHart(){
   if(!b)return;
   if(b.type==='go'&&b.gt&&(gtK===null||b.gt.k===gtK)){const g=b.gt;b.gt=null;if(g.k==='sp'&&b.bpm>g.from)b.bpm=g.from;if(b===cur){const x=(st.gtT||[]).find(y=>y.k===g.k&&y.to===g.to&&y.run&&!y.bad);if(x)x.bad=1}if(b.rs!==undefined)addRemote(b)}   /* v7.43: ZU HART im Test -> nur dieser Wert nicht weiter; sonst alle Tests weg */   /* Grenztest abbrechen: zurueck auf Soft-Limit, als „zu viel“ gewertet */
   if(b.type==='cow'){if(b.rmax){b.rmax=0;b.bpm=45;b.note='Etwas ruhiger: 45er-Takt.'}else if(b.bpm>15)b.bpm=Math.max(15,Math.round(b.bpm*.75));return}
+  if(b===cur&&b.type==='go'&&!b.bpm&&b.tgt&&b.tgt.rs>0)b.bpm=b.tgt.rs;   /* v7.49d: Sicherheit – Block fährt gerade erst an (Tempo noch 0, Ziel in tgt): auch dann eine Stufe runter */
   if(b.type!=='go'||b.rs===undefined||b.prost||!b.bpm||['Aufwärmen','Ausklang','Nachspüren','Cool-down','Tiefenstoß'].includes(b.tier))return;
   let ti=TIERS.findIndex(t=>t.n===b.tier);
   if(b.tier==='Hammer')ti=b.ham===2?3:2;else if(ti>=1)ti--;else return;
