@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.54</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.55</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -514,7 +514,7 @@ function addRemote(b){
  if(base<0)hU=Math.max(1,Math.min(hU,Math.floor((tU*2.45+base)/2.45)));
  if(b.type==='go'&&b.pat==='Insist'){const s0=snSensNum(b.sens);if(s0){const bm3=b.ramp&&b.ramp.length?Math.max(b.bpm,...b.ramp.map(r=>r.bpm)):b.bpm,hc2=Math.round(hU*2.45)/10,em=bm3>125?3:bm3>110?2.5:1.8;if(hc2*(100-Math.abs(s0))/100<em-.05){const a=Math.max(0,Math.floor(100*(1-em/hc2)+1e-6)),n2=a>0?(s0<0?-a:a):0;b.sens=n2?(n2>0?'+':'')+n2:'0';if(b.sx!==undefined)b.sx=n2;b.sensLog='Insist-Sensation '+(s0>0?'+':'')+s0+'→'+(n2>0?'+':'')+n2+' (Weg '+(Math.round(hc2*Math.max(0,100-Math.abs(n2)))/100)+' cm)'}}}
  if(b.pat==='Teasing or Pounding'&&b.ps&&+b.ps>50)b.sens=(hU<=tU/2||(b.p100&&b.bpm>0&&b.bpm<=80))?b.ps:'+50';
- else if(b.pat==='Teasing or Pounding'&&(b.sens==='+100'||b.sens==='+50'))b.sens=(hU<=tU/2||(b.p100&&b.bpm>0&&b.bpm<=80))?'+100':'+50';   /* v7.10k: Ausnahme Finish „Tief rein“: langer Hub mit +100 nur bis 80 BPM */
+ else if(b.pat==='Teasing or Pounding'&&+b.sens>50&&!(hU<=tU/2||(b.p100&&b.bpm>0&&b.bpm<=80)))b.sens='+50';   /* every value above +50 (not only +100); a wanted +50 is never raised to +100 */   /* v7.10k: Ausnahme Finish „Tief rein“: langer Hub mit +100 nur bis 80 BPM */
  b.limT=!!((LR.tu&&tU>=LR.tu)||tU>=uMax());b.limH=!!(LR.hb&&hU>=LR.hb);   /* v7.10n: Anzeige „Grenze“ */
  b.depth=Math.round((tU*2.45+base))/10;
  b.hub=Math.round(hU*2.45)/10;
@@ -611,7 +611,7 @@ function plMk(x,i,cur,pos,P,N){
   const mk=(dur,bp,dd,lab)=>{const b={type:'go',tier:plTier(bp),label:lab,pat:x.t==='f'?'Simple Stroke':x.pat,sens:(x.t==='m'&&x.sx&&x.pat!=='Simple Stroke')?(x.sx>0?'+':'')+x.sx:'0',bpm:bp,depth:dd,hub:Math.min(x.h,dd),pos,toy:cur.n,dur,mantra:'',hands:false,note:'',plTx:x.tx||'',plan:1};
    if(x.t==='f'){b.sf=(x.form==='raus'&&cur.nr)?'basis':((window.SF&&SF.byId(x.form))?x.form:'basis');b.sfHa=x.ha}b.plV=PLAN.HV[P.hv]||PLAN.HV.n;return b};
   return{bpm,d,mk}}
-function plFin(b,N){addRemote(b);if(b.pat==='Teasing or Pounding'&&+b.sens>50&&b.rh>b.rt/2){N.push((b.label||'')+': Pounding '+b.sens+' → +50 (Hub über halber Tiefe)');b.sens='+50'}}
+function plFin(b,N){const s0=b.sens;addRemote(b);if(b.pat==='Teasing or Pounding'&&+s0>50&&b.sens==='+50')N.push((b.label||'')+': Pounding '+s0+' → +50 (Hub über halber Tiefe)')}
 function planGo(P,sur){PLANRUN={p:P,sur:!!sur};try{start(false)}finally{PLANRUN=null}}
 function buildPlan(P){
  minTier=0;CT=null;CP=null;HF=(HART[hEff]||HART[3]).f;

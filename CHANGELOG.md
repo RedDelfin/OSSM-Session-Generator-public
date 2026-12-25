@@ -3,6 +3,9 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.55 – 2026-12-26
+- **Fixed:** a planned *Teasing or Pounding* sensation of +50 could run at +100 when the stroke was short, and values from +60 to +90 were not reduced for long strokes. Above +50 now always needs a stroke of at most half the depth (as documented), and a value is never raised.
+
 ### v7.54 – 2026-12-25
 - **New planner** (generator and partner page): overview of speed, depth and estimated intensity, animated preview, short description of every block, 20 example plans, all positions with sketches, bars showing the distance to your limits.
 - **Invite to plan:** a link for any number of people. They build plans that fit your toys and limits and send you the code. No room, no control over the machine; the data stays behind the `#` of the link.
