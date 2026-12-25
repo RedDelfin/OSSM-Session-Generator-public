@@ -1,6 +1,6 @@
 /* ossm-session-generator Offline-Speicher (Etappe B). Seiten: erst Netz (neuer Stand), ohne Netz aus dem Speicher. */
-const C='ossm-session-generator-v2';
-const PAGES=['/','/index.html','/test.html','/manifest.webmanifest','/icon.svg'];
+const C='ossm-session-generator-v3';
+const PAGES=['/','/index.html','/test.html','/manifest.webmanifest','/icon.svg','/toys.js','/toys.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(PAGES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

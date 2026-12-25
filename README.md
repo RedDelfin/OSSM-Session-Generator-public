@@ -27,6 +27,7 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 - **Streaming shapes:** 24 movement shapes beyond plain strokes (breathing wave, teasing, deep hold, pressing, double stroke, irregular, heartbeat, staircase …) computed in the browser and streamed to the machine. A **shape lab** page lets you try and rate each shape – the generator uses your ratings (👎 never, 👍 twice as often).
 - **Report and adaptation:** after the session you rate it (too soft / right / too hard); the next session adapts the hardness. **"Too hard"** lowers the rest of the session by one level, **"Almost coming"** inserts a 2-minute cool-down so you can last longer – both react immediately.
 - **Note buttons and timeline:** during the session you can note good / not good / close / climax with one tap (the machine keeps running unchanged). The report shows a timeline with tempo, depth and stroke, in English or German; an evaluation compares your saved reports.
+- **Session planner:** build a session block by block or start from 20 examples, see the course as a picture, preview the movement and check the distance to your limits. Send others an **invitation link** so they can plan a session for you – without any control over the machine.
 - **Session codes:** every session has a short code – the same code gives the same session again. Settings backup and restore included; works offline once loaded.
 
 **Remote control and cameras (optional)**

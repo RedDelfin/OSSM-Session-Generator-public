@@ -1,22 +1,5 @@
-/* v7.32c: Toys und Stellungen – gemeinsam fuer Generator (index.html) und Partner-Seite (partner.html, Plan-Editor). Klassisches Skript: const sind fuer beide Seiten global. Oeffentlich: nach inhalt.js laden (TOYS_EXT). */
-/* Partner-Seite laedt inhalt.js nicht: toys.json hier selbst lesen (gleiche Pruefung wie inhalt.js), nur wenn noch nicht geladen */
-if(!window.TOYS_EXT)(function(){
-  try{const x=new XMLHttpRequest();x.open('GET','/toys.json',false);x.send(null);if(x.status!==200)return;
-    const d=JSON.parse(x.responseText),L=Array.isArray(d&&d.toys)?d.toys:[];
-    const num=v=>{if(typeof v==='number')return v;const a=String(v||'').replace(/,/g,'.').match(/\d+(\.\d+)?/g);return a?Math.max(...a.map(Number)):NaN};
-    const tm=[],tc=[];
-    for(const t of L){const n=String(t&&t.name||'').replace(/[<>&"]/g,'').trim().slice(0,40);const ein=num(t.einfuehrbar),kr=num(t.bisKranz),dm=num(t.durchmesser);
-      if(!n||!(ein>=3&&ein<=40))continue;const big=t.gross?1:0,on=(t.aktiv!==false&&!big)?1:0,rk=(dm>0?dm*dm:16)*ein;
-      if(t.typ==='maschine'||t.typ==='beide'){let cap=Math.round(num(t.maxTiefe)>0?num(t.maxTiefe):ein-(kr>0?kr:0));cap=Math.max(3,Math.min(40,cap));
-        const o={n,cap,on,rk};if(big)o.big=1;if(t.spot||t.prostata)o.spot=1;if(t.prostata)o.pspot=1;if(t.komplettRaus===false)o.nr=1;if(num(t.maxBpm)>0)o.maxb=num(t.maxBpm);tm.push(o)}
-      if(t.typ==='reiten'||t.typ==='beide')tc.push({n,cap:Math.round(Math.min(40,ein)),on,big})}
-    if(!tm.length||!tc.length)return;
-    if(tm.length>1){let k=0;tm.forEach((t,i)=>{if(t.rk<tm[k].rk)k=i});tm[k].small=1}
-    let h=0;const sig=JSON.stringify([tm.map(t=>[t.n,t.cap]),tc.map(t=>[t.n,t.cap])]);for(let i=0;i<sig.length;i++)h=(h*31+sig.charCodeAt(i))>>>0;
-    window.TOYS_EXT={tm,tc,hash:h.toString(36).toUpperCase().slice(-4)};
-  }catch(e){}
-})();
-/* v7.27: Toy-Eigenschaften statt Namen im Code: rk = Groesse (gut Bestueckter), small = kleinstes (nie gnadenlos). Oeffentliche Version: Liste aus toys.json (window.TOYS_EXT, inhalt.js) */
+/* v7.32c: Toys und Stellungen – gemeinsam fuer Generator (index.html) und Partner-Seite (partner.html, Plan-Editor). Klassisches Skript: const sind fuer beide Seiten global. Liste: toys.json ueber toys.js. */
+/* v7.27: Toy-Eigenschaften statt Namen im Code: rk = Groesse (gut Bestueckter), small = kleinstes (nie gnadenlos). Oeffentliche Version: Liste aus toys.json (window.TOYS_EXT, toys.js) */
 const TM=(window.TOYS_EXT&&window.TOYS_EXT.tm)||[{n:'Beispiel S',cap:9,on:1,rk:108,small:1},{n:'Beispiel M',cap:10,on:1,rk:202},{n:'Beispiel Spot',cap:10,on:0,spot:1,pspot:1,nr:1,rk:159},{n:'Beispiel L',cap:12,on:0,big:1,rk:324}];   // Ersatz, falls toys.json fehlt (Beispiele wie toys.json)
 const TC=(window.TOYS_EXT&&window.TOYS_EXT.tc)||[{n:'Beispiel M',cap:14,on:1,big:0},{n:'Beispiel Reiten',cap:16,on:1,big:0}];   // cap = einfuehrbare Laenge (Reiten: alle Tiefen frei, man kontrolliert selbst)
 const PCAT=[

@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49f</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.54</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -134,9 +134,7 @@ body.simple .adv{display:none!important}
 <label><input type="checkbox" id="fb" checked onchange="updFb()"> nach letztem Bericht anpassen</label><div id="fbmsg" class="mut"></div>
 <label><input type="checkbox" id="rhide"> Überraschung: Zufallswerte erst im Bericht zeigen</label> <button class="s" onclick="allRnd()">Alles auf Zufall</button><br>
 </div></details>
-<details class="grp adv"><summary><b>Toys und Cowgirl</b></summary><div style="padding:4px 0 8px"><div style="margin:0 0 8px"><button class="s" onclick="tedOpen()">Toys bearbeiten (toys.json erzeugen)</button>
-<div id="tedBox" class="hidden"><div class="mut">Lädt deine aktuelle toys.json. Ändern, ergänzen oder löschen (✕), dann „Datei erzeugen“ und in deinem Fork <b>web/public/toys.json</b> ersetzen. Nach dem Neuladen bestätigst du die Toys in der Ersteinrichtung einmal neu.</div><div class="mut">Einführbar = Spitze bis Halterung. Bis Kopf = Spitze bis zur breitesten Stelle des Kopfs. Ø = Durchmesser.</div>
-<div id="tedB"></div><button class="s" onclick="wizTRow(null,'ted')">+ Toy</button> <button class="s" onclick="wizTGen('ted')">Datei erzeugen</button><textarea id="tedJ" rows="6" class="hidden" readonly style="width:100%"></textarea><button class="s hidden" id="tedC" onclick="wizTCopy('ted')">Kopieren</button></div></div>
+<details class="grp adv"><summary><b>Toys und Cowgirl</b></summary><div style="padding:4px 0 8px"><div style="margin:0 0 8px"><button class="s" onclick="TOYS.auf($('tedBox'),TEDTXT)">Toys bearbeiten (toys.json erzeugen)</button><div id="tedBox"></div></div>
 <div class="k" style="margin-top:8px">Maschine: Toys</div>
 <div id="mt"></div>
 <label><input type="checkbox" id="drnd"> Alle Dildos zufällig (Maschine + Cowgirl)</label><br>
@@ -145,6 +143,7 @@ body.simple .adv{display:none!important}
 <div class="k" style="margin-top:8px">Cowgirl (separat, Harness auf Kissen)</div>
 <select id="cg"><option value="z">zufällig</option><option value="j">ja</option><option value="n">nein</option></select>
 <div id="ct"></div>
+<details ontoggle="if(this.open)$('tyU').innerHTML=TOYS.uebersicht()"><summary>Alle Toys mit Maßen</summary><div id="tyU"></div></details>
 
 </div></details>
 <details class="grp adv"><summary><b>Härte im Detail: Grenzen, Hammer, Welle, Spezial</b></summary><div style="padding:4px 0 8px">
@@ -228,7 +227,8 @@ body.simple .adv{display:none!important}
 <input id="aufIn" placeholder="Auftrags-Code einfügen (A1.…)" style="width:100%;font-size:16px;padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="aufImport()">Auftrag übernehmen</button> <span class="mut" id="aufMsg"></span></div>
 <div class="card adv" style="margin-top:8px" id="planCard"><b>Session-Pläne</b> <span class="mut">Blöcke genau vorgeben – eigene oder vom Mitspieler (dessen Pläne bleiben Überraschung)</span>
 <div id="planList" class="mut" style="margin:6px 0">keine</div>
-<button class="s" onclick="planNew()">Neuer Plan</button>
+<button class="s" onclick="planNew()">Neuer Plan</button> <button class="s sec" onclick="planEinl()">Einladung zum Planen</button>
+<div class="mut" style="font-size:13px">Einladung = Link für beliebig viele Leute. Damit können sie Pläne bauen, die zu deinen Toys und Grenzen passen, und dir den Code schicken. Sie sehen deine Toy-Liste und deine Grenzen, können aber nichts steuern.</div>
 <input id="planIn" placeholder="Plan-Code einfügen (P1.…)" style="width:100%;font-size:16px;padding:8px;margin:4px 0;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--fg)"><button class="s" onclick="planImport()">Plan übernehmen</button> <span class="mut" id="planMsg"></span>
 <div id="planLib"></div><div id="planEd"></div><div id="planChk"></div></div>
 <button class="s adv" onclick="manualReport()">Bericht ohne Session</button>
@@ -311,7 +311,7 @@ Abwechslung <select id="evA"><option value="">–</option><option>zu wenig</opti
 <script src="/formen-lib.js"></script>
 <script src="/ui-lang.js"></script>
 <script src="/inhalt.js"></script>
-<script src="/daten.js"></script><script src="/plan-lib.js"></script>
+<script src="/toys.js"></script><script src="/daten.js"></script><script src="/skizzen.js"></script><script src="/plan-lib.js"></script>
 <script>
 let rng=Math.random;
 const LIM0=()=>({sp:null,hm:35,dm:null,pos:null});
@@ -385,45 +385,8 @@ function fbAdj(){
 function calcHart(){if($('hart').value==='?'){fbNote='Härte per Zufall (2–4) beim Start';return 3}let h=+$('hart').value||3;fbNote='';if($('fb').checked){const a=fbAdj();h=Math.max(1,Math.min(5,h+a.d));if(a.t)fbNote=a.t+' (jetzt '+h+')'}return h}
 function updFb(){try{calcHart();$('fbmsg').textContent=fbNote}catch(e){}}
 const DEEP=PCAT.filter(p=>p[3].deep).map(p=>p[0]);
-function PG(n){if(!n)return null;let best=null;for(const p of PCAT)if((n===p[0]||n.indexOf(p[0]+',')===0)&&(!best||p[0].length>best[0].length))best=p;return best}
 function posPool(){const dog=$('dog').checked;let L=PCAT.filter((p,i)=>{const e=document.getElementById('q'+i);return !p[3].off&&(!e||e.checked)});if(dog){L=L.filter(p=>p[1]==='d');if(!L.length)L=PCAT.filter(p=>p[1]==='d')}if(!L.length)L=PCAT.filter(p=>!p[3].off);return L.flatMap(pexp)}
 let CP=null;
-const SKP={
-'Rückenlage + Kissen, Beine hoch':{H:[16,53],S:[27,55],P:[58,49],K:[62,30],F:[76,22],E:[40,57],W:[50,58],M:[104,46],pr:[['r',46,51,24,9]]},
-'Rückenlage + Kissen, Kniekehlen mit den Händen gehalten':{H:[16,53],S:[27,55],P:[58,49],K:[54,28],F:[70,16],E:[38,44],W:[52,31],M:[104,46],pr:[['r',46,51,24,9]]},
-'Rückenlage, Beine angestellt':{H:[16,55],S:[27,57],P:[58,57],K:[72,42],F:[84,61],E:[40,60],W:[50,60],M:[104,52]},
-'Rückenlage + Kissen, Beine weit gespreizt':{H:[16,53],S:[27,55],P:[58,49],K:[66,32],F:[82,26],K2:[62,40],F2:[76,46],E:[40,57],W:[50,58],M:[104,46],pr:[['r',46,51,24,9]]},
-'Rückenlage + Kissen, Beine zusammen angezogen (eng)':{H:[16,53],S:[27,55],P:[58,49],K:[52,34],F:[62,40],E:[40,57],W:[50,58],M:[104,46],pr:[['r',46,51,24,9]]},
-'Rückenlage + festes Kissen, Beine gestreckt nach oben':{H:[16,53],S:[27,55],P:[58,45],K:[60,28],F:[62,10],E:[40,57],W:[50,58],M:[104,44],pr:[['r',44,47,28,14]]},
-'Mating Press (Tiefe ≤12, Hub kurz)':{H:[16,54],S:[27,55],P:[58,50],K:[38,40],F:[26,30],E:[34,48],W:[30,38],M:[104,46],pr:[['r',48,52,20,8]]},
-'Seitlage, Knie zur Brust':{H:[14,52],S:[26,55],P:[58,55],K:[50,42],F:[64,40],E:[34,48],W:[42,44],M:[100,38]},
-'Löffelchen (Seitlage, oberes Bein angewinkelt)':{H:[14,52],S:[26,55],P:[58,55],K:[66,44],F:[64,58],K2:[74,57],F2:[90,58],E:[30,46],W:[36,40],M:[100,38]},
-'Seitlage, oberes Bein hochgehalten':{H:[14,52],S:[26,55],P:[58,55],K:[66,36],F:[74,18],K2:[74,57],F2:[90,58],E:[44,44],W:[64,36],M:[100,44]},
-'Prone, Kissen unter Becken':{H:[14,54],S:[26,57],P:[56,51],K:[72,57],F:[90,57],E:[16,60],W:[6,60],M:[100,40],pr:[['r',44,53,24,8]]},
-'Bauchlage flach, Beine geschlossen (eng)':{H:[14,55],S:[26,58],P:[56,58],K:[72,59],F:[90,59],E:[16,61],W:[6,61],M:[100,48]},
-'Froschhaltung':{H:[14,55],S:[26,58],P:[56,57],K:[70,50],F:[60,58],E:[16,61],W:[6,61],M:[100,48]},
-'Frosch kniend: Knie weit auseinander, Po tief, Oberkörper flach':{H:[16,55],S:[28,55],P:[66,44],K:[52,58],F:[74,60],E:[16,59],W:[6,59],M:[104,34]},
-'Vierfüßler':{H:[20,24],S:[32,30],P:[64,30],K:[64,58],F:[84,60],E:[32,44],W:[32,59],M:[104,26]},
-'Doggy, Kopf unten':{H:[22,52],S:[34,46],P:[64,30],K:[64,58],F:[84,60],E:[28,54],W:[20,59],M:[104,24]},
-'Doggy, Hohlkreuz, Kopf hoch':{H:[22,16],S:[32,28],C:[48,36],P:[64,28],K:[64,58],F:[84,60],E:[32,44],W:[32,59],M:[104,24]},
-'Kniend, Oberkörper aufliegend':{H:[18,44],S:[30,46],P:[64,32],K:[64,58],F:[84,60],E:[24,54],W:[16,59],M:[104,26],pr:[['r',14,49,30,10]]},
-'Face down, Schultern am Boden, Arme flach neben den Knien':{H:[20,56],S:[32,57],P:[62,30],K:[62,58],F:[82,60],E:[46,59],W:[58,59],M:[102,22]},
-'Knie-Brust':{H:[32,54],S:[42,52],P:[64,34],K:[58,58],F:[78,60],E:[30,58],W:[18,59],M:[104,28]},
-'Küchenzeile: Oberkörper aufgelegt, Beine breit':{H:[20,19],S:[34,22],P:[62,30],K:[62,46],F:[58,62],K2:[70,46],F2:[78,62],E:[24,24],W:[14,24],M:[104,28],pr:[['r',2,25,40,37]]},
-'Küchenzeile: Oberkörper aufgelegt, Beine zusammen':{H:[20,19],S:[34,22],P:[62,30],K:[64,46],F:[66,62],E:[24,24],W:[14,24],M:[104,28],pr:[['r',2,25,40,37]]},
-'Küchenzeile: stehend gebeugt, Hände abgestützt':{H:[38,8],S:[46,16],P:[66,32],K:[66,47],F:[66,62],E:[42,20],W:[36,24],M:[104,30],pr:[['r',2,25,40,37]]},
-'Über Stuhllehne gebeugt':{H:[26,30],S:[38,22],P:[58,28],K:[56,41],F:[70,41],E:[34,34],W:[30,42],M:[104,26],pr:[['r',36,42,34,4],['l',36,10,36,62],['l',42,46,42,62],['l',68,46,68,62]]},
-'Verkehrt auf dem Stuhl, Po über der Sitzkante':{H:[32,10],S:[40,18],P:[66,40],K:[56,50],F:[56,62],E:[38,24],W:[34,20],M:[104,48],pr:[['r',36,42,30,4],['l',36,16,36,62],['l',42,46,42,62],['l',64,46,64,62]]},
-'Stehend, leicht vorgebeugt, Hände an der Wand':{H:[24,10],S:[32,17],P:[56,32],K:[58,47],F:[60,62],E:[20,18],W:[8,16],M:[100,32],pr:[['r',2,0,4,62]]},
-'Vierfüßler, Oberkörper auf dem Hocker abgelegt':{H:[18,38],S:[30,38],P:[64,30],K:[64,58],F:[84,60],E:[24,48],W:[22,59],M:[104,26],pr:[['r',12,41,26,18]]},
-'Kniend, Bauch über dem Hocker, Hände am Boden':{H:[20,55],S:[32,50],C:[52,36],P:[68,34],K:[68,58],F:[88,60],E:[28,56],W:[22,59],M:[106,28],pr:[['r',42,39,24,20]]},
-'Küchenzeile: kniend aufrecht, Hände an der Küchenzeile':{H:[50,6],S:[56,15],P:[64,36],K:[64,58],F:[84,60],E:[48,22],W:[40,27],M:[104,42],pr:[['r',2,25,40,37]]},
-'Cowgirl zurück':{H:[74,14],S:[70,23],P:[60,46],K:[46,52],F:[60,60],E:[76,40],W:[80,58],toy:1,pr:[['r',40,57,40,5]]},
-'Cowgirl':{H:[60,8],S:[60,18],P:[60,40],K:[76,56],F:[50,58],E:[66,28],W:[73,38],toy:1,pr:[['r',40,57,40,5]]},
-'Cowgirl vorgebeugt':{H:[86,20],S:[76,26],P:[58,42],K:[74,56],F:[48,58],E:[84,40],W:[90,56],toy:1,pr:[['r',40,57,40,5]]},
-'Cowgirl Hocke':{H:[62,10],S:[60,20],P:[58,46],K:[78,36],F:[72,58],E:[70,30],W:[78,36],toy:1,pr:[['r',40,57,40,5]]},
-'Cowgirl sitzend':{H:[59,6],S:[58,16],P:[58,36],K:[76,40],F:[76,58],E:[64,26],W:[72,36],toy:1,ty:44,pr:[['r',40,44,40,4],['l',44,48,44,61],['l',76,48,76,61]]},
-'Cowgirl umgedreht':{H:[60,8],S:[60,18],P:[60,40],K:[44,56],F:[70,58],E:[54,28],W:[47,38],toy:1,pr:[['r',40,57,40,5]]}};
 /* v7.20a: Cowgirl-Skizze mit Tiefe (Balken links) und Bewegung (Symbol rechts) */
 function cgOver(b){
  const f=cgFr(b),st={'nur Kopf':'Kopf','so tief es geht':'ganz'}[cgDepth(b)]||cgDepth(b).replace(' rein',''),A='stroke="var(--ac)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
@@ -436,22 +399,15 @@ function cgOver(b){
  else if(m==='Kippen')mv='<path d="M100 34 Q108 50 116 34"/>'+hd(100,34,-2.2)+hd(116,34,-0.94);
  else if(m==='Kreisen')mv='<path d="M115 40 A7 7 0 1 1 108 33"/>'+hd(108,33,0);
  return '<g>'+g+'</g><g '+A+'>'+mv+'</g>'}
-function skSVG(n,w,b){
- const k=n&&(/^Cowgirl/.test(n)?(/zurückgelehnt/.test(n)?'Cowgirl zurück':/vorgebeugt/.test(n)?'Cowgirl vorgebeugt':/sitzend/.test(n)?'Cowgirl sitzend':/in der Hocke/.test(n)?'Cowgirl Hocke':/umgedreht/.test(n)?'Cowgirl umgedreht':'Cowgirl'):(PG(n)||[])[0]);const d=SKP[k];if(!d)return '';
- const L=(a,b)=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';
- const pr=(d.pr||[]).map(p=>p[0]==='r'?'<rect x="'+p[1]+'" y="'+p[2]+'" width="'+p[3]+'" height="'+p[4]+'" rx="2"/>':'<line x1="'+p[1]+'" y1="'+p[2]+'" x2="'+p[3]+'" y2="'+p[4]+'"/>').join('');
- let bd=(d.C?L(d.S,d.C)+L(d.C,d.P):L(d.S,d.P))+L(d.S,d.H)+L(d.P,d.K)+L(d.K,d.F)+(d.K2?L(d.P,d.K2)+L(d.K2,d.F2):'')+(d.E?L(d.S,d.E)+L(d.E,d.W):L(d.S,d.W));
- let mc='';if(d.M){const dx=d.P[0]-d.M[0],dy=d.P[1]-d.M[1],l=Math.hypot(dx,dy)||1,e=[d.P[0]-dx/l*5,d.P[1]-dy/l*5];mc='<g stroke="var(--ac)" stroke-width="2.5" stroke-linecap="round" fill="var(--ac)"><rect x="'+(d.M[0]-2)+'" y="'+(d.M[1]-4)+'" width="12" height="8" rx="2"/>'+L(d.M,e)+'</g>'}
- if(d.toy)mc='<g stroke="var(--ac)" stroke-width="3" stroke-linecap="round">'+L([d.P[0],d.ty||57],[d.P[0],d.P[1]+3])+'</g>';
- return '<svg viewBox="0 0 120 64" width="'+w+'" height="'+Math.round(w*64/120)+'" role="img" aria-label="Skizze: '+k+'" style="flex:none">'+(b&&b.type==='cow'&&d.toy?cgOver(b):'')+'<line x1="0" y1="62.5" x2="120" y2="62.5" stroke="var(--bd)" stroke-width="1"/><g fill="var(--bd)" stroke="var(--mut)" stroke-width="1">'+pr+'</g><g stroke="var(--fg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">'+bd+'</g><circle cx="'+d.H[0]+'" cy="'+d.H[1]+'" r="5" fill="var(--fg)"/>'+mc+'</svg>';
-}
 const $=id=>document.getElementById(id);
 const ri=(a,b)=>a+Math.floor(RND()*(b-a+1));
 const r5=x=>Math.round(x/5)*5;
 const pick=a=>a[ri(0,a.length-1)];
 const shuf=a=>a.map(x=>[RND(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
-$('mt').innerHTML=TM.map((t,i)=>`<label><input type="checkbox" id="m${i}" ${t.on?'checked':''}>${t.n}</label>`).join('');
-$('ct').innerHTML=TC.map((t,i)=>`<label><input type="checkbox" id="c${i}" ${t.on?'checked':''}>${t.n}</label>`).join('');
+/* v7.54: Masse aus toys.json hinter dem Namen */
+function tMass(n,r){const m=window.TOYS?TOYS.mass(n,r):'';return m?' <span class="mut">'+m+'</span>':''}
+$('mt').innerHTML=TM.map((t,i)=>`<label><input type="checkbox" id="m${i}" ${t.on?'checked':''}>${t.n}${tMass(t.n)}</label>`).join('');
+$('ct').innerHTML=TC.map((t,i)=>`<label><input type="checkbox" id="c${i}" ${t.on?'checked':''}>${t.n}${tMass(t.n,1)}</label>`).join('');
 
 const PATS=[['Simple Stroke',1],['Deeper',1],["Stop'n'Go",1],["Half'n'Half",1],['Teasing or Pounding',1],['Insist',1]];
 const PT={Slow:[['Deeper',2],["Stop'n'Go",2],['Simple Stroke',1.5],['Teasing or Pounding',.4]],Standard:[['Simple Stroke',2.5],["Half'n'Half",1],['Deeper',1],['Teasing or Pounding',.9]],Intensiv:[['Teasing or Pounding',2.5],['Simple Stroke',2],["Half'n'Half",.8],['Insist',1]],Peak:[['Teasing or Pounding',3],['Simple Stroke',2],['Insist',1.5]],Burst:[['Simple Stroke',1.5],['Insist',1]],Extrem:[['Simple Stroke',2],['Insist',3]]};
@@ -578,9 +534,14 @@ const tRk=t=>t&&t.rk!==undefined?t.rk:(t?t.cap:0);
 function planGet(){let L=[];try{L=JSON.parse(localStorage.getItem(PLK)||'[]')||[]}catch(e){}return L.map(p=>(!p.hv&&PLAN.HV[p.v])?Object.assign({},p,{hv:p.v}):p)}   /* v7.32a: gespeicherte Plaene mit altem Feld v */
 function planSet(L){try{localStorage.setItem(PLK,JSON.stringify(L.slice(-40)))}catch(e){}planRender()}
 /* v7.31: Maschinen-Profil fuer die Plan-Pruefung im Editor (auch an die Partner-Seite): Hub-Tempo, fixierte Stellungen, deine Grenzen in cm */
+/* v7.52: echter Maschinenweg (mm) nur fuers Planen gemerkt. Ohne Verbindung nahm der Planer sonst pauschal 12,25 cm; unbekannt = 0, dann zaehlt nur die Toy-Liste.
+   Die Fahrgrenze (uMax) bleibt unveraendert und kommt immer von der verbundenen M5. */
+function wegMm(){const t=AU&&AU.last&&AU.last.tr;if(t>0)return t;try{return +localStorage.getItem('gen_weg')||0}catch(e){return 0}}
+function wegMerken(t){if(!(t>0)||wegMerken.v===t)return;wegMerken.v=t;localStorage.setItem('gen_weg',String(t));planCtxSave()}
+function planCtxSave(){try{const c=planCtx();localStorage.setItem('gen_plan_ctx',JSON.stringify({m:c.toysM,c:c.toysC,posL:c.posL,mp:c.mp}))}catch(e){}}
 function planMP(){const base=baseMm(),gtf=+$('gtf').value||0,ghb=+$('ghb').value||0,gs=+$('gsp').value||0,hc=+(($('hc140')||{}).value)||0;
- return{e:Math.max(0,-base/10),V:HUBV,m0:$('hubv').value,fix:PCAT.filter(p=>p[3].fix).map(p=>p[0]),wack:PCAT.filter(p=>p[3].wack).map(p=>p[0]),sp:gs>=15?gs:0,tu:gtf>=1?Math.round(gtf*2.45+base)/10:0,hb:ghb>=1?Math.round(ghb*24.5)/100:0,hc:hc>=1?Math.round(hc*24.5)/100:0,um:Math.round(uMax()*2.45+base)/10,d:new Date().toLocaleDateString('de-DE')}}
-function planCtx(){return{mp:planMP(),toysM:[...TM].sort((a,b)=>tRk(a)-tRk(b)).map(t=>[t.n,t.cap]),toysC:[...TC].sort((a,b)=>a.cap-b.cap).map(t=>[t.n,t.cap]),posL:Array.from(new Set(posPool().map(p=>p[0]))).slice(0,80),forms:window.SF?SF.FORMS.filter(F=>F[0]!=='basis').map(F=>[F[0],F[2],F[1]]):[]}}
+ return{e:Math.max(0,-base/10),V:HUBV,m0:$('hubv').value,fix:PCAT.filter(p=>p[3].fix).map(p=>p[0]),wack:PCAT.filter(p=>p[3].wack).map(p=>p[0]),sp:gs>=15?gs:0,tu:gtf>=1?Math.round(gtf*2.45+base)/10:0,hb:ghb>=1?Math.round(ghb*24.5)/100:0,hc:hc>=1?Math.round(hc*24.5)/100:0,um:wegMm()?Math.round(Math.floor(wegMm()/2.45)*2.45+base)/10:0,d:new Date().toLocaleDateString('de-DE')}}
+function planCtx(){return{mp:planMP(),toysM:[...TM].sort((a,b)=>tRk(a)-tRk(b)).map(t=>[t.n,t.cap]),toysC:[...TC].sort((a,b)=>a.cap-b.cap).map(t=>[t.n,t.cap]),posL:(PLAN.posAlle()||[]).flatMap(g=>g[1]).slice(0,80),forms:window.SF?SF.FORMS.filter(F=>F[0]!=='basis').map(F=>[F[0],F[2],F[1]]):[]}}
 function planToysMsg(){const c=planCtx();return{t:'toys',m:c.toysM,c:c.toysC,posL:c.posL,mp:c.mp}}
 function planRender(){const L=planGet(),box=$('planList');if(!box)return;try{PLAN.libUI($('planLib'),{})}catch(e){}
  box.innerHTML=!L.length?'keine':L.map((p,i)=>'<div style="border-top:1px solid var(--bd);padding:5px 0"><b>'+plE(p.n)+'</b> · '+(p.own?PLAN.dauer(p)+' · '+p.b.length+' Blöcke'+(PLAN.nToy(p)?' · '+PLAN.nToy(p)+' Toywechsel':''):'von '+plE(p.f||'Mitspieler')+' <i>(Überraschung)</i>')+   /* v7.32b: Partner-Plaene ohne Dauer/Bloecke */
@@ -597,7 +558,15 @@ async function planShare(i){const p=planGet()[i];if(!p)return;const c=PLAN.enc(O
  try{if(navigator.share){await navigator.share({text:t});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(t);$('planMsg').textContent='Code kopiert.'}catch(e){prompt('Code kopieren:',c)}}
 function planAdd(p,own){const L=planGet(),sig=JSON.stringify([p.n,p.f,p.t,p.e,p.hv,p.b]);if(L.some(x=>JSON.stringify([x.n,x.f,x.t,x.e,x.hv,x.b])===sig))return;p.own=own?1:0;p.id=planId();L.push(p);planSet(L)}
-function planImport(){const p=PLAN.dec($('planIn').value);if(!p){$('planMsg').textContent='Kein gültiger Plan-Code.';return}planAdd(p,false);$('planIn').value='';$('planMsg').textContent='Übernommen: „'+p.n+'“'+(p.f?' von '+p.f:'')+'.'}
+/* mehrere Codes auf einmal, auch mitten in einer Nachricht */
+function planImport(){const t=$('planIn').value,re=/P1\.[A-Za-z0-9_-]{8,}/g;let P=(t.match(re)||[]).map(c=>PLAN.dec(c)).filter(Boolean);if(!P.length){const q=PLAN.dec(t);if(q)P=[q]}
+ if(!P.length){$('planMsg').textContent='Kein gültiger Plan-Code.';return}P.forEach(p=>planAdd(p,false));$('planIn').value='';$('planMsg').textContent='Übernommen: '+P.map(p=>'„'+p.n+'“'+(p.f?' von '+p.f:'')).join(', ')+'.'}
+/* v7.51: Einladung zum Planen – Toys und Grenzen im Link (hinter #, geht nicht an den Server), ohne Raum und ohne Steuerung */
+async function planEinl(){let n='';try{n=localStorage.getItem('gen_einl_name')||''}catch(e){}n=prompt('Dein Name in der Einladung (kann leer bleiben):',n);if(n===null)return;n=n.trim().slice(0,20);try{localStorage.setItem('gen_einl_name',n)}catch(e){}
+ const c=planCtx();
+ const u=location.origin+'/partner.html#e='+PLAN.einlEnc({n,d:c.mp.d,m:c.toysM,c:c.toysC,mp:c.mp});
+ try{if(navigator.share){await navigator.share({url:u});$('planMsg').textContent='Einladung geteilt.';return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(u);$('planMsg').textContent='Einladungs-Link kopiert.'}catch(e){prompt('Link kopieren:',u)}}
 window.planReceive=(code,nm)=>{const p=PLAN.dec(code);if(!p)return false;if(!p.f&&nm)p.f=nm;planAdd(p,false);try{alertMsg('Neuer Session-Plan „'+p.n+'“'+(p.f?' von '+p.f:'')+' – unter „Session-Pläne“.')}catch(e){}return true};
 function planTicked(){let a=TM.filter((t,i)=>$('m'+i)&&$('m'+i).checked);if(!a.length)a=TM.filter(t=>t.on);return a.length?a:[TM[0]]}
 function planTickedC(){let a=TC.filter((t,i)=>$('c'+i)&&$('c'+i).checked);if(!a.length)a=TC.filter(t=>t.on);return a.length?a:[TC[0]]}
@@ -623,14 +592,16 @@ function planResolve(P){
  return{P2,items}}
 function planConflict(P){const m=new Set([P.t]),c=new Set();P.b.forEach(x=>{if(x.t==='w')m.add(x.toy);if(x.t==='r')c.add(x.toy)});return [...c].filter(n=>m.has(n))}
 function planStart(i,go){const P=typeof i==='object'?i:planGet()[i];if(!P)return;$('planEd').innerHTML='';const R=planResolve(P),A=R.items.filter(x=>x.ask);
+ const an=new Set(posPool().map(p=>p[0])),fr=new Set(R.P2.b.map(x=>x.pos).filter(n=>n&&!an.has(n)));
  const box=$('planChk'),V0=PLAN.HV[P.hv]?P.hv:'n',VK=Object.keys(PLAN.HV).filter(k=>PLAN.HV[k]<=PLAN.HV[V0]);
  box.innerHTML='<div style="border:1px solid var(--bd);border-radius:8px;padding:8px;margin:6px 0"><b>„'+plE(P.n)+'“</b>'+(P.own?' · '+PLAN.dauer(P):'')+'<br>Hub-Tempo dieses Plans: <b>'+PLAN.HVN[V0]+'</b> ('+String(PLAN.HV[V0]).replace('.',',')+' m/s)'+(VK.length>1?' – heute senken auf <select id="planV" style="font-size:16px">'+VK.map(k=>'<option value="'+k+'"'+(k===V0?' selected':'')+'>'+PLAN.HVN[k]+'</option>').join('')+'</select>':'')+'<div class="mut">Senken: gleiche Blöcke, bei hohem Tempo kürzerer Hub.</div>'+(A.length||planConflict(R.P2).length?'<b>Toys</b>':'')+R.items.map((x,j)=>!x.ask&&!planConflict(R.P2).includes(x.val)?'':
    '<div style="border-top:1px solid var(--bd);padding:5px 0">'+(x.k==='t'?'Start-Toy':(x.typ==='c'?'Reiten':'Toywechsel'))+(x.wish?' · Wunsch: <b>'+plE(PLAN.toyTxt(x.wish))+'</b>':'')+' <span class="mut">('+plE(x.why||'Maschine und Reiten nicht dasselbe Toy')+')</span><br>'+
    '<select data-j="'+j+'" style="font-size:16px">'+(x.typ==='c'?TC:TM).map((t,k)=>'<option value="'+plE(t.n)+'"'+(t.n===x.val?' selected':'')+'>'+plE(t.n)+'</option>').join('')+'</select></div>').join('')+
+  (fr.size?'<div style="border-top:1px solid var(--bd);padding:5px 0">'+fr.size+(fr.size===1?' Stellung ist':' Stellungen sind')+' bei dir nicht angehakt.<br><label><input type="checkbox" id="planPos"> Nur meine angehakten nehmen (Generator wählt Ersatz)</label></div>':'')+
   '<div class="warn" id="planWarn"></div><button class="s" id="planGoB">Los</button> <button class="s sec" onclick="$(\'planChk\').innerHTML=\'\'">Abbrechen</button></div>';
  const apply=()=>{box.querySelectorAll('select[data-j]').forEach(e=>{const x=R.items[+e.dataset.j];x.val=e.value;if(x.k==='t')R.P2.t=e.value;else R.P2.b[x.k].toy=e.value});const c=planConflict(R.P2);$('planWarn').textContent=c.length?'Ein Toy nie an der Maschine und beim Reiten in derselben Session: '+c.join(', '):'';return !c.length};
  box.querySelectorAll('select[data-j]').forEach(e=>e.onchange=apply);apply();
- $('planGoB').onclick=()=>{if(!apply())return;const e=$('planV');R.P2.hv0=V0;if(e)R.P2.hv=e.value;box.innerHTML='';(go||planGo)(R.P2,!P.own)}}
+ $('planGoB').onclick=()=>{if(!apply())return;const e=$('planV');R.P2.hv0=V0;if(e)R.P2.hv=e.value;if($('planPos')&&$('planPos').checked)R.P2.b.forEach(x=>{if(fr.has(x.pos)){const g=PG(x.pos),L=posPool().map(p=>p[0]),same=L.filter(n=>{const q=PG(n);return g&&q&&q[1]===g[1]});x.pos=pick(same.length?same:L)}});box.innerHTML='';(go||planGo)(R.P2,!P.own)}}
 const plTier=v=>v<=42?'Slow':v<=70?'Standard':v<=97?'Intensiv':v<=115?'Peak':v<=150?'Burst':'Extrem';
 function plMk(x,i,cur,pos,P,N){
   const g=PG(pos),pc=g&&g[3].fix?95:g&&g[3].wack?110:999;
@@ -1502,8 +1473,11 @@ function histGet(){try{return JSON.parse(localStorage.getItem('maschine_reports'
 function loadHist(){const h=histGet();$('histsum').textContent='Berichte ('+h.length+')';$('hist').value=h.map(x=>repOut(x.t)).join('\n\n---\n\n');clrArm=false;$('clrbtn').textContent='Löschen';try{const ad=$('auswDet');if(ad&&ad.open)auswRender()}catch(e){}    }
 const SETIDS=['wizok','uiadv','gwOn','kTief','cs_kniend','cs_vorgebeugt','cs_zurück','cs_Hocke','cs_sitzend','cs_umgedreht','cgex','saym','stf','dur','tmode','drnd','cg','dog','ext','bur','wave','pros','kante','deep','fin','ums','skz','rhide','hart','fb','gsp','gtf','ghb','pspk','pstp','pdep','wu','rot','endl','raus','stil','ham','hubv','kund','kdur','ham','arc','den','task','base','entry','gtfc','ghbc','hc140c','prev','rest','metro','mcow','beep','say','lube','mmode','hc140','sanft','snm','kdj','kpart','auto','spot','spoth','lb120','lb180','gtToy','gtI','gtPT','gtST','gtPH','gtSH','gtPS','gtSS','abl'];
 function setList(){const l=SETIDS.slice();PCAT.forEach((p,i)=>l.push('q'+i));Object.keys(PGRP).forEach(g=>l.push('qg_'+g));TM.forEach((t,i)=>l.push('m'+i));TC.forEach((t,i)=>l.push('c'+i));PATS.forEach((t,i)=>l.push('p'+i));return l}
-function allSettings(){const o={};setList().forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.type==='checkbox'?e.checked:e.value});return o}
-function applySettings(o){if(!o)return;setList().forEach(id=>{const e=document.getElementById(id);if(e&&o[id]!==undefined){if(e.type==='checkbox')e.checked=!!o[id];else e.value=o[id]}});try{gtUi()}catch(e){}}
+/* v7.54: Haekchen der Toys sind nach Platz gespeichert (m0, c0 ...); toyN merkt die Namen dazu, damit eine geaenderte toys.json nichts verrutschen laesst. */
+function toyMap(o){const N=o.toyN;if(!N)return o;[['m',TM],['c',TC]].forEach(([k,L])=>{const a=N[k];if(!Array.isArray(a)||a.length===L.length&&L.every((t,i)=>a[i]===t.n))return;
+  const v=L.map(t=>{const j=a.indexOf(t.n);return j<0?undefined:o[k+j]});o=Object.assign({},o);Object.keys(o).forEach(x=>{if(x[0]===k&&/^\d+$/.test(x.slice(1)))delete o[x]});v.forEach((x,i)=>{if(x!==undefined)o[k+i]=x})});return o}
+function allSettings(){const o={toyN:{m:TM.map(t=>t.n),c:TC.map(t=>t.n)}};setList().forEach(id=>{const e=document.getElementById(id);if(e)o[id]=e.type==='checkbox'?e.checked:e.value});return o}
+function applySettings(o){if(!o)return;o=toyMap(o);setList().forEach(id=>{const e=document.getElementById(id);if(e&&o[id]!==undefined){if(e.type==='checkbox')e.checked=!!o[id];else e.value=o[id]}});try{gtUi()}catch(e){}}
 function saveSettings(){try{localStorage.setItem('maschine_settings',JSON.stringify(allSettings()))}catch(e){}}
 function loadSettings(){try{const o=JSON.parse(localStorage.getItem('maschine_settings')||'null');if(o){applySettings(o);if(o.entry===undefined&&o.base!==undefined&&o.base!=='')$('entry').value=(-(+o.base||0)/10).toFixed(1)}}catch(e){}cmFromUnits()}
 function lastBk(){try{return localStorage.getItem('maschine_lastbackup')||''}catch(e){return''}}
@@ -1649,7 +1623,7 @@ function packCode(c,seed){
  }
  put(seed,30);
  const t=v.toString(36).toUpperCase();
- return 'B-'+t.match(/.{1,4}/g).join('-')+(window.TOYS_EXT?'~'+window.TOYS_EXT.hash:'');   // v7.27: eigene Toy-Liste -> Pruefsumme
+ return 'B-'+t.match(/.{1,4}/g).join('-')+(window.TOYS_EXT&&window.TOYS_EXT.hash?'~'+window.TOYS_EXT.hash:'');   // v7.27: eigene Toy-Liste -> Pruefsumme
 }
 function unpackA(s){
  let v=0n;for(const ch of s.slice(1))v=v*36n+BigInt(parseInt(ch,36));
@@ -1812,8 +1786,7 @@ function wizTGen(X){X=X||'wzT';const L=[];document.querySelectorAll('#'+X+'B .wz
  alertMsg('Datei erzeugt – noch nicht aktiv. Kopieren, in deinem Fork toys.json ersetzen, Seite neu laden. Erst dann gibt es hier ein ✔.')}
 function num2(v){const a=String(v||'').replace(/,/g,'.').match(/\d+(\.\d+)?/g);return a?Math.max(...a.map(Number)):NaN}
 function wizTCopy(X){X=X||'wzT';const t=$(X+'J');t.select();try{navigator.clipboard.writeText(t.value);alertMsg('Kopiert. Jetzt in deinem Fork toys.json ersetzen.')}catch(e){try{document.execCommand('copy')}catch(e2){}}}
-function tedOpen(){const b=$('tedBox');if(!b.classList.contains('hidden')){b.classList.add('hidden');return}b.classList.remove('hidden');$('tedB').innerHTML='';$('tedJ').classList.add('hidden');$('tedC').classList.add('hidden');
- fetch('toys.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{const L=Array.isArray(d&&d.toys)?d.toys:[];L.forEach(o=>wizTRow(o,'ted'));if(!L.length)wizTRow(null,'ted')}).catch(()=>wizTRow(null,'ted'))}
+const TEDTXT='Lädt deine aktuelle toys.json. Ändern, ergänzen oder entfernen, dann „Datei erzeugen“ und in deinem Fork <b>web/public/toys.json</b> ersetzen. Nach dem Neuladen bestätigst du die Toys in der Ersteinrichtung einmal neu.</div><div style="font-size:13px;opacity:.8">Einführbar = Spitze bis Halterung. Bis Kopf = Spitze bis zur breitesten Stelle des Kopfs. Ø = Durchmesser.';
 function wizEntryM5(){entryHere();if((cmNum('entry')||0)>=0.5&&AU.connected){$('wzE').value=cmNum('entry');wizSet('e','m')}}
 function wizEntryHand(){const v=+String($('wzE').value).replace(',','.');if(!(v>=0.5&&v<=60)){alertMsg('Eintrittspunkt: 0,5 bis 60 cm (M5-Tiefe).');return}$('entry').value=v.toFixed(1);cmSync();wizSet('e','h')}
 function wizLim(){const sp=Math.round(+$('wzS').value),d=+$('wzD').value,h=+$('wzH').value;
@@ -2380,7 +2353,7 @@ function auLog(t){AU.log.push(new Date().toTimeString().slice(0,8)+' * '+t);if(A
 function auCopyLog(){const t=AU.log.join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alertMsg('Automatik-Log kopiert ('+AU.log.length+' Zeilen).')).catch(()=>{const w=window.open('','_blank');if(w)w.document.write('<pre>'+t.replace(/</g,'&lt;')+'</pre>')})}
 function auHandle(j,prev){
  {const ch=['g','arm','hold','c','run','lost','e'].filter(k=>(prev||{})[k]!==j[k]);if(ch.length)auLog('Status '+ch.map(k=>k+'='+j[k]).join(' '))}
- AU.last=j;AU.lastStMs=Date.now();
+ AU.last=j;AU.lastStMs=Date.now();try{wegMerken(j.tr)}catch(e){}
  if(AU.sess&&!ended&&!resting){
   // Start bestätigt
   if(AU.waitStart&&j.g){AU.waitStart=false;auW('LOST:'+auLostMode());curRem={rs:j.s,rt:j.d,rh:j.h,pt:'',rx:j.x,pat:Object.keys(AU_PAT).find(k=>AU_PAT[k]===j.pt)};alertMsg('M5 bestätigt. Generator steuert.');if(prepping&&!prepPaused)left=Math.min(left,3)}

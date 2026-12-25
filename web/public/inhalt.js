@@ -4,24 +4,6 @@
  * Fehlt eine Datei oder ist sie kaputt: Hinweis, eingebaute Texte bleiben (Rueckfall).
  * Sicherheitswerte (Grenzen, 20 mm/s, Belastungsregeln) stehen NICHT in diesen Dateien.
  * Lizenz: CC BY-SA 4.0. */
-/* toys.json (oeffentliche Version, G86/v7.27): synchron VOR dem Generator laden, damit die Toy-Listen von Anfang an stimmen.
- * Fehlt die Datei oder ist sie ungueltig, bleibt die eingebaute Liste. Werte werden geprueft (Namen ohne < >, Tiefen 3..40 cm). */
-(function(){
-  try{const x=new XMLHttpRequest();x.open('GET','/toys.json',false);x.send(null);if(x.status!==200)return;
-    const d=JSON.parse(x.responseText),L=Array.isArray(d&&d.toys)?d.toys:[];
-    const num=v=>{if(typeof v==='number')return v;const a=String(v||'').replace(/,/g,'.').match(/\d+(\.\d+)?/g);return a?Math.max(...a.map(Number)):NaN};
-    const tm=[],tc=[];
-    for(const t of L){const n=String(t&&t.name||'').replace(/[<>&"]/g,'').trim().slice(0,40);const ein=num(t.einfuehrbar),kr=num(t.bisKranz),dm=num(t.durchmesser);
-      if(!n||!(ein>=3&&ein<=40))continue;const big=t.gross?1:0,on=(t.aktiv!==false&&!big)?1:0,rk=(dm>0?dm*dm:16)*ein;
-      if(t.typ==='maschine'||t.typ==='beide'){let cap=Math.round(num(t.maxTiefe)>0?num(t.maxTiefe):ein-(kr>0?kr:0));cap=Math.max(3,Math.min(40,cap));
-        const o={n,cap,on,rk};if(big)o.big=1;if(t.spot||t.prostata)o.spot=1;if(t.prostata)o.pspot=1;if(t.komplettRaus===false)o.nr=1;if(num(t.maxBpm)>0)o.maxb=num(t.maxBpm);tm.push(o)}
-      if(t.typ==='reiten'||t.typ==='beide')tc.push({n,cap:Math.round(Math.min(40,ein)),on,big})}
-    if(!tm.length||!tc.length)return;
-    if(tm.length>1){let k=0;tm.forEach((t,i)=>{if(t.rk<tm[k].rk)k=i});tm[k].small=1}
-    let h=0;const sig=JSON.stringify([tm.map(t=>[t.n,t.cap]),tc.map(t=>[t.n,t.cap])]);for(let i=0;i<sig.length;i++)h=(h*31+sig.charCodeAt(i))>>>0;
-    window.TOYS_EXT={tm,tc,hash:h.toString(36).toUpperCase().slice(-4)};
-  }catch(e){}
-})();
 (function(){
   const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
   const INH={cfg:{},list:[],pack:null,err:[],voices:[],rules:[]};

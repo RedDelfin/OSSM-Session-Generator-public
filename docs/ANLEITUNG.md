@@ -115,6 +115,13 @@ Beim Reiten sagt der Generator keine Zentimeter an, sondern Stufen:
 - **Stellungen** (wählbar unter „Cowgirl-Stellungen heute“, mit Skizze): kniend mit breiten Knien (Füße auseinander, Toy zwischen den Unterschenkeln; ganz unten sitzt man zwischen den Fersen) · kniend vorgebeugt, Hände vorn · zurückgelehnt, Hände hinten · Hocke, Füße flach (anstrengend, höchstens 90 s am Stück) · sitzend auf Stuhl oder Hocker · umgedreht (wichtig bei gebogenen Toys).
 - Takt kommt vom Metronom. Mit dem Haken „Bewegungen beim ersten Mal erklären“ erklärt die Stimme jede Bewegung einmal pro Session.
 
+## Session-Planer
+Im Generator unter „Alle Einstellungen zeigen“ → „Session-Pläne“ → **Neuer Plan**, oder auf der Partner-Seite (geht ohne Raum).
+- Session Block für Block bauen oder eins von 20 Beispielen laden (sanft bis sehr hart, 20–60 min) und ändern.
+- Der **Verlauf** zeigt Tempo, Tiefe und grob geschätzt, wie hart sich jeder Teil anfühlt; Balken antippen springt dorthin. **Session ansehen** spielt eine kurze Vorschau ab. Die Maschine bewegt sich dabei nicht.
+- Balken in jedem Block zeigen, wie viel bis zu deinen Grenzen noch geht. Zu hohe Werte werden automatisch angepasst.
+- **Einladung zum Planen** erzeugt einen Link für beliebig viele Leute. Sie sehen deine Toy-Liste und deine Grenzen, bauen einen Plan und schicken dir den Code; du fügst ihn unter „Session-Pläne“ ein (auch mehrere auf einmal). Die Daten stehen hinter dem `#` im Link und gehen nicht an den Server. Steuern kann damit niemand.
+
 ## Probleme
 | Problem | Lösung |
 |---|---|

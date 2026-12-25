@@ -117,6 +117,13 @@ When riding, the generator announces levels instead of centimetres:
 - **Positions** (choose under "Cowgirl-Stellungen heute", with sketch): kneeling with knees wide (feet apart, toy between the shins; at the bottom you sit between your heels) · kneeling, leaning forward, hands in front · leaning back, hands behind · squat, feet flat (tiring, at most 90 s at a time) · sitting on a chair or stool · turned around (matters with curved toys).
 - The rhythm comes from the metronome. With "Bewegungen beim ersten Mal erklären" (explain movements the first time) the voice explains each movement once per session.
 
+## Session planner
+In the generator under “Show all settings” → “Session plans” → **New plan**, or on the partner page (works without a room).
+- Build a session block by block, or load one of 20 examples (gentle to very hard, 20–60 min) and change it.
+- The **overview** shows speed, depth and an estimate of how hard each part feels; tap a bar to jump to it. **Watch the session** plays a short animated preview. Nothing moves the machine.
+- Bars in every block show how much is left to your limits. Values above them are adjusted automatically.
+- **Invite to plan** creates a link for as many people as you like. They see your toy list and limits, build a plan and send you its code; you paste it under “Session plans” (several at once is fine). The data sits behind the `#` in the link and is not sent to the server. The link gives no control over the machine.
+
 ## Problems
 | Problem | Fix |
 |---|---|

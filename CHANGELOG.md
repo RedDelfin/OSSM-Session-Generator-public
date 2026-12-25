@@ -3,6 +3,13 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.54 – 2026-12-25
+- **New planner** (generator and partner page): overview of speed, depth and estimated intensity, animated preview, short description of every block, 20 example plans, all positions with sketches, bars showing the distance to your limits.
+- **Invite to plan:** a link for any number of people. They build plans that fit your toys and limits and send you the code. No room, no control over the machine; the data stays behind the `#` of the link.
+- **One toy list:** generator, planner and partner page all read `web/public/toys.json`. Menus now show diameter and depth; new overview with circles to scale; *Edit toys* also covers total length and a short sentence (`info`). Ticked toys, profiles and backups saved from this version on are matched by name, so changing the list no longer mixes them up.
+- Several plan codes can be pasted at once.
+- **Fixed:** without a connected M5 the planner assumed 12.25 cm of travel; it now remembers the travel of your machine and otherwise uses the toy length.
+
 ### v7.49f – 2026-12-25
 - **Safety:** *TOO HARD* now always slows the running block by at least 15 % (never below 15 BPM). Before, Slow, prostate, deep-stroke and warm-up blocks kept their speed. Everything after it still drops one level, as before.
 - **Safety:** pressed while the machine is still ramping up, the speed no longer keeps rising above what it is running at (floor 30 BPM).
