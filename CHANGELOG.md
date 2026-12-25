@@ -3,6 +3,10 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.49e – 2026-12-25
+- **Fixed:** Burst and Extreme blocks planned with a shallow depth ended up with a stroke of only 1.7 cm at high speed. They now aim for about 0.36 m/s (stroke 5 cm at most) and go deeper for it, always within your depth limit and the toy length. Never applied after *TOO HARD*.
+- The block display now shows your own maximum duration above 180 BPM instead of a fixed 30 s.
+
 ### v7.49d – 2026-12-24
 - **Safety – please update:** *TOO HARD* pressed in the moment a block was just starting (speed still 0) did not lower the target speed, so the machine still ramped up to the old one. The target now goes down one level as well.
 

@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49d</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49e</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -540,6 +540,11 @@ function addRemote(b){
      keep=bm>=80?Math.max(1,Math.floor((tU*2.45+base-20)/2.45)):tU;hU=Math.min(hP,cap,keep);
      if(hU<MH&&bm>=80){const r=RASTER.filter(v=>v<80);const nb=r[r.length-1]||75;b.bpm=Math.min(b.bpm,nb);if(b.ramp){b.ramp=b.ramp.filter(x=>x.bpm<80);if(!b.ramp.length)delete b.ramp}
       const cap2=Math.max(1,Math.floor(V*3000/b.bpm*10/2.45));hU=Math.min(hP,cap2,tU);b.mh=1}}}
+   /* v7.49e: Burst/Extrem nie kraftlos. Flach geplant (z. B. 4 cm bei 217 BPM) blieben wegen der 2-cm-Regel nur 1,7 cm Hub. Ziel ca. 0,36 m/s, hoechstens 5 cm Hub; dafuer tiefer, nur bis Tiefe-Grenze/Toy-Tiefe. Nie nach „Zu hart“ (noTief) */
+   if((b.tier==='Burst'||b.tier==='Extrem')&&!b.ham&&!b.nagel&&!b.gt&&!b.ltK&&!b.plan&&!b.pv&&!b.noTief&&(!b.wT||b.wT===b.tier)&&bm>=80){b.wT=b.tier;
+    const W=Math.min(cap,Math.round(Math.min(5,Math.min(.36,.8*V)*300000/bm/100)*10/2.45));
+    if(hU<W){const tc=TM.find(t=>t.n===b.toy),tMax=Math.min(LR.tu||uMax(),uMax(),tc?Math.floor((tc.cap*10-base)/2.45):uMax()),needT=Math.ceil((20+W*2.45-Math.min(0,base))/2.45);
+     if(tU<needT&&tMax>tU)tU=Math.min(needT,tMax);keep=Math.max(1,Math.floor((tU*2.45+base-20)/2.45));hU=Math.max(hU,Math.min(W,cap,keep))}}
    if((b.dmin||b.ham)&&!b.nagel&&bm>=45){const mn=Math.min(17,tU,cap,keep);if(hU<mn)hU=mn}    }}
  if(b.prost&&b.spot){hU=Math.max(1,Math.min(tU,Math.round(spotHub()*10/2.45)));if(base<0)hU=Math.max(1,Math.min(hU,Math.floor((tU*2.45+base)/2.45)))}
  else if(b.prost){tU=Math.min(25,LR.tu||uMax());hU=20;if(LR.dm){const mx=Math.floor((LR.dm*10-base)/2.45);if(mx<tU){tU=Math.max(1,mx);hU=Math.min(hU,tU)}}}
@@ -2019,7 +2024,7 @@ function remDiff(n,c){const k=remKey(n),f=(l,a,b)=>c&&a===b?l+' = '+b:l+' '+(c&&
 function remSpeech(n,c){const k=remKey(n),o=[];if(!c||c.rs!==k.rs)o.push('Speed '+rS(k.rs));if(!c||c.rt!==k.rt)o.push('Tiefe '+rT(k.rt));if(!c||c.rh!==k.rh)o.push('Hub '+rH(k.rh));if(n.pat&&(!c||c.pt!==k.pt))o.push(patSpeech(n));return o.join(', ')}
 function umsU(){if(auOn())return 0;const e=$('ums');if(!e)return 0;return e.value==='v'?14:(+e.value||0)}
 function umsNeed(B,i,c){const b=B[i],U0=umsU();if(!U0||!b||b.type!=='go'||b.rs===undefined||b.tier==='Cool-down'||remSame(b,c))return 0;const U=$('ums').value==='v'?Math.max(4,Math.round(3.5*remCount(b,c))):U0;const p=B[i-1];if(p&&p.type==='pause')return Math.max(0,U-p.dur);return U}
-function tierText(b){if(b.tier==='Anlauf')return ruth?'':'Hochfahren: Werte steigen schrittweise (Tiefe → Speed → Hub)';return b.tier==='Hammer'?(b.ham===2?'Maschinengewehr: 200+ BPM, kurzer Hub':'Hammer: durchziehen, 90–140 BPM'):b.type==='cow'?(b.hold?'Sitzen bleiben, ganz drin, nicht bewegen':b.rmax?'Kein Takt: so schnell du kannst, kurzer Hub':'Selbst reiten, Takt = Metronom'):(b.tier==='Burst'?'Burst: 120–140 BPM':(b.tier==='Extrem'?'EXTREM: kurz, max 30 s':(b.tier==='Prostata'?'Prostata-Fokus: Tiefe 25, Hub 20':(b.tier==='Tiefenstoß'?'Tiefer Stoß: 2-3 volle, langsame Stöße':(b.tier==='Nachbeben'?'Nachbeben: Mikro-Hub':(b.tier==='Nachspüren'?'Nachspüren: Maschine steht, Toy bleibt drin':''))))))}
+function tierText(b){if(b.tier==='Anlauf')return ruth?'':'Hochfahren: Werte steigen schrittweise (Tiefe → Speed → Hub)';return b.tier==='Hammer'?(b.ham===2?'Maschinengewehr: 200+ BPM, kurzer Hub':'Hammer: durchziehen, 90–140 BPM'):b.type==='cow'?(b.hold?'Sitzen bleiben, ganz drin, nicht bewegen':b.rmax?'Kein Takt: so schnell du kannst, kurzer Hub':'Selbst reiten, Takt = Metronom'):(b.tier==='Burst'?'Burst: 120–140 BPM':(b.tier==='Extrem'?'EXTREM: kurz, max '+lbMax(180)+' s':(b.tier==='Prostata'?'Prostata-Fokus: Tiefe 25, Hub 20':(b.tier==='Tiefenstoß'?'Tiefer Stoß: 2-3 volle, langsame Stöße':(b.tier==='Nachbeben'?'Nachbeben: Mikro-Hub':(b.tier==='Nachspüren'?'Nachspüren: Maschine steht, Toy bleibt drin':''))))))}
 /* v7.3: Werte so, wie der M5-Home-Screen sie zeigt (gen-s14a): BPM und cm ab M5-Nullpunkt (1 Einheit = 2,45 mm M5-Weg) */
 function rS(v){return v+' BPM'}
 function rCm(u){return ((+u||0)*0.245).toFixed(1).replace('.',',')+' cm'}
@@ -2798,7 +2803,7 @@ function zuHart(){
   const cb=blocks[idx];if(cb&&cb.type==='go'&&!gating){const L=left;load();left=Math.min(L,cb.dur);upd()}else{upd();nextCard()}
   alertMsg('Zu hart: '+(gtK?'dieser Wert wird nicht weiter getestet.':'keine Tests mehr, Grundtempo 45.')+' Ruhig atmen, Gleitmittel prüfen.');return}
  const down=b=>{
-  if(!b)return;
+  if(!b)return;b.noTief=1;
   if(b.type==='go'&&b.gt&&(gtK===null||b.gt.k===gtK)){const g=b.gt;b.gt=null;if(g.k==='sp'&&b.bpm>g.from)b.bpm=g.from;if(b===cur){const x=(st.gtT||[]).find(y=>y.k===g.k&&y.to===g.to&&y.run&&!y.bad);if(x)x.bad=1}if(b.rs!==undefined)addRemote(b)}   /* v7.43: ZU HART im Test -> nur dieser Wert nicht weiter; sonst alle Tests weg */   /* Grenztest abbrechen: zurueck auf Soft-Limit, als „zu viel“ gewertet */
   if(b.type==='cow'){if(b.rmax){b.rmax=0;b.bpm=45;b.note='Etwas ruhiger: 45er-Takt.'}else if(b.bpm>15)b.bpm=Math.max(15,Math.round(b.bpm*.75));return}
   if(b===cur&&b.type==='go'&&!b.bpm&&b.tgt&&b.tgt.rs>0)b.bpm=b.tgt.rs;   /* v7.49d: Sicherheit – Block fährt gerade erst an (Tempo noch 0, Ziel in tgt): auch dann eine Stufe runter */
