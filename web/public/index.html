@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49e</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.49f</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -2779,16 +2779,29 @@ function inPause(fn){
  try{fn()}finally{window.SWSTOP=false;paused=true;if(window.SWLOAD&&!vor&&blocks[idx]===b0&&L>0)b0.resumeLeft=L}
  if(window.SWLOAD&&!vor)alertMsg('Gemerkt. Die Maschine bleibt stehen, es gilt nach „Weiter“.');
  return true}
+/* „Zu hart“ (v7.49f): alles ab hier geht wie immer eine Stufe runter. Nur der gerade laufende Block wird zusaetzlich mind. 15 % langsamer (nie unter 15 BPM) – Slow, Prostata, Tiefenstoss, Aufwaermen blieben sonst gleich schnell */
+function zhMax(b){return Math.max(mlBpm(b),...((b.ramp||[]).map(r=>r.bpm||0)))}
+/* lauf = Tempo, mit dem die Maschine gerade wirklich faehrt: mitten im Hochfahren geht es nicht weiter hoch (hoechstens bis 30) */
+function zhBrems(b,v0,lauf){
+ if(!b||b.type!=='go'||!(v0>0))return;const z=Math.max(15,Math.min(Math.floor(v0*.85),lauf>0?Math.max(30,Math.round(lauf)):999));if(zhMax(b)<=z)return;
+ if(b.ramp){b.ramp=b.ramp.filter(r=>r.bpm<=z);if(!b.ramp.length)delete b.ramp}
+ if(b.rmax)b.rmax=Math.min(b.rmax,z);
+ if(mlBpm(b)>z){b.bpm=z;if(b.tgt&&b.tgt.rs>z)b.tgt.rs=z}
+ if(z<30&&b.pat==='Deeper'){b.pat='Simple Stroke';b.sens='0'}
+ if(b.rs!==undefined){CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);addRemote(b)}
+}
 function zuHart(){
  if(prepping||ended||resting||!blocks.length)return;
  if(inPause(zuHart))return;
  st.mehrLock=Date.now()+180000;   /* v7.47 (G136): nach „Zu hart“ 3 min kein „Mehr“ */
  if(st.arc!=='g'&&st.mehrSt&&st.mehrSt.length){   /* v7.47: zuerst das letzte „Mehr“ exakt zuruecknehmen */
+  const zc=blocks[idx]||{},zh0=zc.type==='go'?mlBpm(zc):0,zhL=zc.rs||0,zh1=zc.type==='cow'?zc.bpm||0:0;
   const u=st.mehrSt.pop();st.zuhart=(st.zuhart||0)+1;try{schEz('„Zu hart“ – letztes „Mehr“ zurück')}catch(e){}
   u.s.forEach(([b,o])=>{if(blocks.indexOf(b)<idx)return;const j=Object.assign({},b),jm=Math.max(mlBpm(j),...((j.ramp||[]).map(r=>r.bpm||0)));Object.keys(b).forEach(k=>delete b[k]);Object.assign(b,o);
    /* Sicherheit: „Zu hart“ macht nie schneller – war der Block inzwischen langsamer (z. B. Mitspieler „sanfter“), bleibt es dabei */
    if(jm>0&&Math.max(mlBpm(b),...((b.ramp||[]).map(r=>r.bpm||0)))>jm){if(mlBpm(b)>jm){b.tier=j.tier;b.bpm=jm}else b.bpm=mlBpm(b);if(b.ramp){b.ramp=b.ramp.filter(r=>r.bpm<=jm);if(!b.ramp.length)delete b.ramp}delete b.tgt;delete b.st;CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);addRemote(b)}
    if(b===blocks[idx])b.soft=true});
+  zhBrems(blocks[idx],zh0,zhL);if(zc.anl)zhBrems(blocks[idx+1],blocks[idx+1]&&zhMax(blocks[idx+1])/.85,zhL);if(zh1>15&&blocks[idx].bpm>zh1*.75)blocks[idx].bpm=Math.max(15,Math.round(zh1*.75));
   st.hartL=u.h;
   const cb=blocks[idx];if(cb&&(cb.type==='go'||cb.type==='cow')&&!gating){const L=left;load();left=Math.min(L,blocks[idx].dur);upd()}else upd();try{nextCard()}catch(e){}
   alertMsg('Zu hart: letztes „Mehr“ zurückgenommen. Ruhig atmen.');return}
@@ -2815,7 +2828,9 @@ function zuHart(){
   if(b.ramp){b.ramp=b.ramp.filter(r=>r.bpm<=t.b&&r.bpm>b.bpm);if(!b.ramp.length)delete b.ramp}
   if(b.pat==='Teasing or Pounding'&&ti<2){b.pat='Simple Stroke';b.sens='0'}
   addRemote(b)};
- for(let i=idx;i<blocks.length;i++)down(blocks[i]);
+ const zhA=cur&&cur.anl,zhL=cur&&cur.type==='go'&&cur.rs||0;
+ for(let i=idx;i<blocks.length;i++){const b=blocks[i],jetzt=i===idx||zhA&&i===idx+1,v=jetzt&&b&&b.type==='go'?(i===idx?mlBpm(b):zhMax(b)):0,h0=b&&b.hub;down(b);if(!(v>0))continue;   /* alles danach: nur die Stufe, wie immer */
+  zhBrems(b,v,zhL);if(!b.tgt&&h0>0&&b.hub>h0+.15&&b.rs!==undefined){b.hub=h0;CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);addRemote(b)}}
  
  const cb=blocks[idx];
  if(cb&&(cb.type==='go'||cb.type==='cow')&&!gating){const L=left;load();left=Math.min(L,cb.dur);upd()}else{upd();nextCard()}

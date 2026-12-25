@@ -3,6 +3,10 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.49f – 2026-12-25
+- **Safety:** *TOO HARD* now always slows the running block by at least 15 % (never below 15 BPM). Before, Slow, prostate, deep-stroke and warm-up blocks kept their speed. Everything after it still drops one level, as before.
+- **Safety:** pressed while the machine is still ramping up, the speed no longer keeps rising above what it is running at (floor 30 BPM).
+
 ### v7.49e – 2026-12-25
 - **Fixed:** Burst and Extreme blocks planned with a shallow depth ended up with a stroke of only 1.7 cm at high speed. They now aim for about 0.36 m/s (stroke 5 cm at most) and go deeper for it, always within your depth limit and the toy length. Never applied after *TOO HARD*.
 - The block display now shows your own maximum duration above 180 BPM instead of a fixed 30 s.
