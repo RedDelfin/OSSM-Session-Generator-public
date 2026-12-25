@@ -14,6 +14,8 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 <img src="docs/img/generator-report.png" width="230" alt="Generator: session report with timeline">
 </p>
 
+**[What's new since the first release](docs/en/WHATS_NEW.md)** · [Neu seit der ersten Version](docs/NEU.md)
+
 ## What it can do
 
 **Session generator (web page on the phone)**
@@ -36,6 +38,8 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 - The room for remote control runs on your own free **Cloudflare Worker** – your link, your data.
 
 <p>
+<img src="docs/img/planner.png" width="230" alt="Session planner: overview, start toy, distance to limits">
+<img src="docs/img/planner-invite.png" width="230" alt="Invitation page for planning a session">
 <img src="docs/img/partner-remote.png" width="230" alt="Partner remote page">
 <img src="docs/img/form-lab.png" width="230" alt="Shape lab with preview">
 </p>

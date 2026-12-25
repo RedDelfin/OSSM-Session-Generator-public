@@ -319,7 +319,7 @@
   "Immersiv: nur Ton + Mantra/Aufgabe": "Immersive: only sound + mantra/task",
   "In die Schlange": "Into the queue",
   "Insist": "Insist",
-  "Intensiv": "Intensive",
+  "Intensiv": "Intense",
   "Jetzt los": "Go now",
   "Junggesellenabschied": "Bachelor party",
   "Kalibrier-Check nach Verbinden: Speed #, Hub #, Tiefe # = ca. # Zyklen in # s (Speed = BPM). Spitze bei Tiefe # etwa # mm im Körper.": "Calibration check after connecting: speed #, stroke #, depth # = approx. # cycles in # s (speed = BPM). Tip at depth # about # mm inside the body.",
@@ -1906,7 +1906,11 @@
   "Normal (# Min)": "Normal (# min)",
   "Hart (# Min)": "Hard (# min)",
   "Sehr hart (# Min)": "Very hard (# min)",
-  "Auf und ab (# Min)": "Up and down (# min)"
+  "Auf und ab (# Min)": "Up and down (# min)",
+  "Eintritt": "Entry",
+  "tiefer →": "deeper →",
+  "■ Stopp": "■ Stop",
+  "Offline-Speicher: prüfe …": "Offline storage: checking …"
  },
  "phrasen": {
   "Danach: ": "Next: ",
@@ -2011,7 +2015,7 @@
   "Prostata-Fokus": "Prostate focus",
   "G-Punkt-Fokus": "G-spot focus",
   "Aufwärmen": "Warm-up",
-  "Intensiv": "Intensive",
+  "Intensiv": "Intense",
   "Ausklang": "Cool-down",
   "Nachspüren": "Afterglow",
   "Zum Schluss": "Finally",

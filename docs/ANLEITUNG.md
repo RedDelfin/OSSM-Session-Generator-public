@@ -68,7 +68,7 @@ Im Release je M5-Modell eine Datei (`M5-core2_…`, `M5-cores3_…`) und je Moto
 1. OSSM einschalten, nichts vor die Maschine: sie homt (fährt beide Enden an).
 2. M5 einschalten → **Verbinden** (koppelt mit der OSSM).
 3. Handy, Bluefy: `<dein-link>/` → **M5 verbinden** → **Freigabe holen** → an der M5 den roten Knopf antippen.
-4. **Ersteinrichtung** auf der Seite abschließen (ohne sie kein Start): Eintrittspunkt (per M5 oder per Hand, siehe Schritt 4), deine Toys (stehen noch die Beispiel-Toys drin, hilft die Seite, eine eigene `toys.json` zu erzeugen), deine Grenzen (Vorschlag: 100 BPM, Tiefe = Toy-Länge, Hub 8 cm), Sicherheitshinweise. Danach zeigt die Seite nur das Nötigste; alles andere unter **Alle Einstellungen zeigen**.
+4. **Ersteinrichtung** ([Bild](img/setup.png)) auf der Seite abschließen (ohne sie kein Start): Eintrittspunkt (per M5 oder per Hand, siehe Schritt 4), deine Toys (stehen noch die Beispiel-Toys drin, hilft die Seite, eine eigene `toys.json` zu erzeugen), deine Grenzen (Vorschlag: 100 BPM, Tiefe = Toy-Länge, Hub 8 cm), Sicherheitshinweise. Danach zeigt die Seite nur das Nötigste; alles andere unter **Alle Einstellungen zeigen**.
 5. **„iPhone weg“** prüfen: Standard ist „sanft auf 30 BPM, nach 60 s Pause“ (aus `config.json`); „sofort Pause“ geht auch. „weiterlaufen“ nicht empfohlen.
 6. Probe-Session ohne Körper: kurze Dauer, Härte 1–2. Prüfen: Mitteltaste der M5 pausiert sofort, Generator „Ende“ stoppt, Bluefy schließen → Maschine reagiert wie eingestellt.
 
@@ -116,6 +116,15 @@ Beim Reiten sagt der Generator keine Zentimeter an, sondern Stufen:
 - Takt kommt vom Metronom. Mit dem Haken „Bewegungen beim ersten Mal erklären“ erklärt die Stimme jede Bewegung einmal pro Session.
 
 ## Session-Planer
+<p>
+<img src="img/planner.png" width="230" alt="Planer: Verlauf und Abstand zu den Grenzen">
+<img src="img/planner-watch.png" width="230" alt="Session ansehen">
+<img src="img/planner-positions.png" width="230" alt="Stellungen als Skizzen">
+<img src="img/planner-invite.png" width="230" alt="Einladungs-Seite">
+</p>
+
+*(Bilder in der englischen Ansicht)*
+
 Im Generator unter „Alle Einstellungen zeigen“ → „Session-Pläne“ → **Neuer Plan**, oder auf der Partner-Seite (geht ohne Raum).
 - Session Block für Block bauen oder eins von 20 Beispielen laden (sanft bis sehr hart, 20–60 min) und ändern.
 - Der **Verlauf** zeigt Tempo, Tiefe und grob geschätzt, wie hart sich jeder Teil anfühlt; Balken antippen springt dorthin. **Session ansehen** spielt eine kurze Vorschau ab. Die Maschine bewegt sich dabei nicht.

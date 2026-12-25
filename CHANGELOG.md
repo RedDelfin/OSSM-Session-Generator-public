@@ -8,6 +8,7 @@ All notable changes of the public version. Dates are YYYY-MM-DD.
 - **Invite to plan:** a link for any number of people. They build plans that fit your toys and limits and send you the code. No room, no control over the machine; the data stays behind the `#` of the link.
 - **One toy list:** generator, planner and partner page all read `web/public/toys.json`. Menus now show diameter and depth; new overview with circles to scale; *Edit toys* also covers total length and a short sentence (`info`). Ticked toys, profiles and backups saved from this version on are matched by name, so changing the list no longer mixes them up.
 - Several plan codes can be pasted at once.
+- Docs: new screenshots, planner chapter with pictures, summary of everything new since 1.0.0 (`docs/en/WHATS_NEW.md`).
 - **Fixed:** without a connected M5 the planner assumed 12.25 cm of travel; it now remembers the travel of your machine and otherwise uses the toy length.
 
 ### v7.49f – 2026-12-25

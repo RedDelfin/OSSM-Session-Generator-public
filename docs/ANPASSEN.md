@@ -67,6 +67,8 @@ Im Generator unter „Sprachansagen“: **Sprache**, **Ansagen** (Paket) und **S
 In den Paketen stehen Mantras, Aufgaben und Stil-Sätze. Block-Ansagen übersetzen die Regeln in `content/en/ansagen.json`, den Bericht die Liste `bericht` in `ui.json`.
 
 ## Toys – `web/public/toys.json`
+<img src="img/toy-sizes.png" width="230" alt="Toy-Übersicht, Kreise im Maßstab">
+
 Bequemer: im Generator unter „Alle Einstellungen zeigen“ → „Toys und Cowgirl“ → **Toys bearbeiten** ändern und die erzeugte Datei hier einfügen. Generator, Planer und Partner-Seite lesen alle diese eine Liste: Ein neues oder geändertes Toy steht nach dem Ausrollen und Neuladen in jedem Menü, mit Durchmesser und Tiefe hinter dem Namen. Zahlen in der Datei immer mit Punkt (`6.5`, nicht `6,5`). Felder je Toy: `name`, `durchmesser` (cm, auch „3,6–6,1“), `laenge`, `einfuehrbar` (Spitze bis Halter), `bisKranz` (Spitze bis breiteste Stelle), `typ` (`maschine`/`reiten`/`beide`), `komplettRaus`; optional `info` (kurzer Satz, steht im Planer), `aktiv` (false = nicht vorgewählt), `spot` (gut für Prostata/G-Punkt), `gross`, `maxTiefe` (cm), `maxBpm`. Maschinen-Tiefe = einführbar − bis Kranz. Session-Codes gelten nur für dieselbe Toy-Liste.
 
 Jedes Toy so montieren, dass der Eintrittspunkt bei derselben M5-Tiefe liegt (siehe `SICHERHEIT.md`).

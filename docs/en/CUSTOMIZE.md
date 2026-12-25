@@ -67,6 +67,8 @@ In the generator under "Sprachansagen": **Sprache** (language), **Ansagen** (pac
 The packs contain mantras, tasks and style lines. Block announcements are translated by the rules in `content/en/ansagen.json`, the session report by the list `bericht` in `ui.json`.
 
 ## Toys – `web/public/toys.json`
+<img src="../img/toy-sizes.png" width="230" alt="Toy overview, circles to scale">
+
 Easier: in the generator open “Show all settings” → “Toys and cowgirl” → **Edit toys**, change them there and paste the created file here. Generator, planner and partner page all read this one list: a new or changed toy shows up in every menu after deploying and reloading, with diameter and depth next to its name. Numbers in the file always with a point (`6.5`, not `6,5`). Fields per toy: `name`, `durchmesser` (diameter cm, also "3.6–6.1"), `laenge` (length), `einfuehrbar` (insertable: tip to holder), `bisKranz` (tip to the glans ridge – the part you still want to have inside you), `typ` (`maschine`/`reiten`/`beide` = machine/riding/both), `komplettRaus` (may come fully out); optional `info` (one short sentence, shown in the planner), `aktiv` (false = not preselected), `spot` (good for prostate/G-spot), `gross` (large), `maxTiefe` (max depth cm), `maxBpm`. Machine depth = insertable − tip to the glans ridge. Session codes only work with the same toy list.
 
 Mount every toy so that the entry point is at the same M5 depth (see `SAFETY.md`).

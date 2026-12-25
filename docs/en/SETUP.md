@@ -70,7 +70,7 @@ The release contains one M5 file per model (`M5-core2_…`, `M5-cores3_…`) and
 1. Switch on the OSSM, nothing in front of the machine: it homes (drives to both ends).
 2. Switch on the M5 → **Verbinden** (connect; pairs with the OSSM).
 3. Phone, Bluefy: `<your-link>/` → **M5 verbinden** (connect M5) → **Freigabe holen** (request arming) → tap the red button on the M5.
-4. Complete the **first-time setup** on the page (no start without it): entry point (via the M5 or by hand, see step 4), your toys (if the example toys are still there, the page helps you create your own `toys.json`), your limits (suggestion: 100 BPM, depth = toy length, stroke 8 cm), safety notes. Afterwards the page shows only the essentials; everything else is under **Show all settings**.
+4. Complete the **first-time setup** ([screenshot](../img/setup.png)) on the page (no start without it): entry point (via the M5 or by hand, see step 4), your toys (if the example toys are still there, the page helps you create your own `toys.json`), your limits (suggestion: 100 BPM, depth = toy length, stroke 8 cm), safety notes. Afterwards the page shows only the essentials; everything else is under **Show all settings**.
 5. Check **„iPhone weg“** (phone lost): default is "soft to 30 BPM, pause after 60 s" (from `config.json`); "pause immediately" is fine too. "keep running" is not recommended.
 6. Test session without a body: short duration, hardness 1–2. Check: the M5 middle button pauses immediately, generator **Ende** (end) stops, closing Bluefy → the machine reacts as set.
 
@@ -118,6 +118,13 @@ When riding, the generator announces levels instead of centimetres:
 - The rhythm comes from the metronome. With "Bewegungen beim ersten Mal erklären" (explain movements the first time) the voice explains each movement once per session.
 
 ## Session planner
+<p>
+<img src="../img/planner.png" width="230" alt="Planner: overview and distance to the limits">
+<img src="../img/planner-watch.png" width="230" alt="Watching the session as a preview">
+<img src="../img/planner-positions.png" width="230" alt="Positions as sketches">
+<img src="../img/planner-invite.png" width="230" alt="Invitation page">
+</p>
+
 In the generator under “Show all settings” → “Session plans” → **New plan**, or on the partner page (works without a room).
 - Build a session block by block, or load one of 20 examples (gentle to very hard, 20–60 min) and change it.
 - The **overview** shows speed, depth and an estimate of how hard each part feels; tap a bar to jump to it. **Watch the session** plays a short animated preview. Nothing moves the machine.
