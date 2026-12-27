@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.55</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.56</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -1327,6 +1327,7 @@ function load(){
  if(window.SWSTOP){window.SWLOAD=true;paused=true;$('pbtn').textContent='Weiter';setBpm(0);return}
  window.SWLOAD=false;
  if(idx>=blocks.length){finish();return}
+ zhKappe(blocks[idx]);if(blocks[idx].anl)zhKappe(blocks[idx+1]);
  const b=snPrep();try{schLoad(b)}catch(e){}if(b.gt&&st&&st.gtT){const x=st.gtT.find(y=>y.k===b.gt.k&&y.to===b.gt.to&&!y.run);if(x)x.run=1}left=b.dur;   /* v7.43: Test wirklich gelaufen */if(b.resumeLeft){left=Math.min(left,b.resumeLeft);delete b.resumeLeft}try{slLoad(b)}catch(e){}gating=false;paused=false;$('pbtn').textContent='Pause';
  const prevRem=curRem,need=(b.type==='go'&&b.rs!==undefined&&!prepping)?umsNeed(blocks,idx,curRem):0;umsLeft=0;
  $('pbtn').classList.remove('bigbtn');$('main').classList.remove('tap');
@@ -2143,6 +2144,8 @@ function snPrep(){
 function snTick(){
  const b=blocks[idx];if(!b||!b.st||b.type!=='go')return;
  const t=b.dur-left;
+ /* v7.56 Fix: mitten im Block neu geladen („Mehr“) – die Schritte zählen ab jetzt; sonst waren sie schon vorbei und das Tempo blieb stehen */
+ if(!b.st.ab){b.st.ab=1;if(t>1)b.st.forEach(y=>{y.t+=t-1})}
  if(!b.anl&&umsU()&&!ruth){const pr=b.st.find(x=>x.t-5===t);if(pr)beep(5)}
  const x=b.st.find(y=>y.t===t);if(!x)return;
  const o=[];if(x.rt!==b.rt)o.push('Tiefe '+rT(x.rt));if(x.rs!==b.rs)o.push('Speed '+rS(x.rs));if(x.rh!==b.rh)o.push('Hub '+rH(x.rh));
@@ -2756,16 +2759,26 @@ function inPause(fn){
 function zhMax(b){return Math.max(mlBpm(b),...((b.ramp||[]).map(r=>r.bpm||0)))}
 /* lauf = Tempo, mit dem die Maschine gerade wirklich faehrt: mitten im Hochfahren geht es nicht weiter hoch (hoechstens bis 30) */
 function zhBrems(b,v0,lauf){
- if(!b||b.type!=='go'||!(v0>0))return;const z=Math.max(15,Math.min(Math.floor(v0*.85),lauf>0?Math.max(30,Math.round(lauf)):999));if(zhMax(b)<=z)return;
+ if(!b||b.type!=='go'||!(v0>0))return;zhAuf(b,Math.max(15,Math.min(Math.floor(v0*.85),lauf>0?Math.max(30,Math.round(lauf)):999)));
+}
+function zhAuf(b,z){   /* Block (Tempo, Ziel, Rampe) auf höchstens z BPM */
+ if(!b||b.type!=='go'||zhMax(b)<=z)return;
  if(b.ramp){b.ramp=b.ramp.filter(r=>r.bpm<=z);if(!b.ramp.length)delete b.ramp}
  if(b.rmax)b.rmax=Math.min(b.rmax,z);
  if(mlBpm(b)>z){b.bpm=z;if(b.tgt&&b.tgt.rs>z)b.tgt.rs=z}
  if(z<30&&b.pat==='Deeper'){b.pat='Simple Stroke';b.sens='0'}
- if(b.rs!==undefined){CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);addRemote(b)}
+ if(b.rs!==undefined){const o=b.tgt||b,rt=o.rt,rh=o.rh;CT=TM.find(x=>x.n===b.toy)||null;CP=PG(b.pos);addRemote(b);
+  /* langsamer darf nie tiefer oder mit mehr Hub heißen */
+  const n=b.tgt||b;if(n.rt>rt||n.rh>rh){n.rt=Math.min(n.rt,rt);n.rh=Math.min(n.rh,rh);b.rt=Math.min(b.rt,rt);b.rh=Math.min(b.rh,rh);snCm(b)}}
 }
+/* v7.56 Sicherheit: 2 min nach „Zu hart“ fährt kein Block schneller als 85 % des Tempos, bei dem gedrückt wurde (nie unter 30). Vorher konnte der nächste Plan-Block sogar schneller sein. Nicht in Tests mit festen Werten. */
+function zhMerk(){const b=blocks[idx],v=b&&b.type==='go'?(b.rs||mlBpm(b)):0;if(!st||!(v>0)||st.arc==='g'||(st.pl&&st.pl.test&&st.pl.test!=='aufbau'))return;
+ const z=Math.max(30,Math.floor(v*.85));st.zhV=st.zhBis>Date.now()?Math.min(st.zhV,z):z;st.zhBis=Date.now()+120000}
+function zhKappe(b){if(b&&st&&st.zhBis>Date.now()&&b.type==='go'&&zhMax(b)>st.zhV){auLog('Nach „Zu hart“: '+zhMax(b)+' → höchstens '+st.zhV+' BPM');zhAuf(b,st.zhV)}}
 function zuHart(){
  if(prepping||ended||resting||!blocks.length)return;
  if(inPause(zuHart))return;
+ zhMerk();
  st.mehrLock=Date.now()+180000;   /* v7.47 (G136): nach „Zu hart“ 3 min kein „Mehr“ */
  if(st.arc!=='g'&&st.mehrSt&&st.mehrSt.length){   /* v7.47: zuerst das letzte „Mehr“ exakt zuruecknehmen */
   const zc=blocks[idx]||{},zh0=zc.type==='go'?mlBpm(zc):0,zhL=zc.rs||0,zh1=zc.type==='cow'?zc.bpm||0:0;

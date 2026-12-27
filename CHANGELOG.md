@@ -3,6 +3,10 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.56 – 2026-12-28
+- **Safety:** for two minutes after *Too hard*, no block runs faster than 85 % of the speed at which you pressed it (never below 30 BPM). Before, the next block could even be faster, especially after *More*.
+- **Fixed:** *More* in the middle of a block did not change the running speed when the M5 was in control, because the ramp steps were already in the past.
+
 ### v7.55 – 2026-12-26
 - **Fixed:** a planned *Teasing or Pounding* sensation of +50 could run at +100 when the stroke was short, and values from +60 to +90 were not reduced for long strokes. Above +50 now always needs a stroke of at most half the depth (as documented), and a value is never raised.
 
