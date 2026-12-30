@@ -3,6 +3,10 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.58 – 2026-12-30
+- **Fixed:** about 40 texts on the partner page were still German in the English version (status line, limits, shifts, queue of the partner night, camera and audio status).
+- **Docs:** new README section *What your partner can do* with screenshots of the three ways to control.
+
 ### v7.57 – 2026-12-30
 - **New:** *Lube break* block in the session planner. The machine switches off and moves back only to the entry point, the clock stops, and the session goes on only when you press *Continue* (slowly in, then gently back up to speed). Not possible inside a loop.
 

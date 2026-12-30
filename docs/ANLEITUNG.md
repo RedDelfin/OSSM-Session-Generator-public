@@ -104,7 +104,11 @@ Erst den Eintrittspunkt setzen. Dann wieder **Langsam auf Tiefe fahren** (10 BPM
 
 ## 6. Mitspieler, Zuschauer, Kamera (optional)
 - Generator → „Fernbedienung empfangen“ → **Raum anlegen**. Partner-Link und Zuschauer-Link getrennt teilen; „Link neu“ trennt alle.
-- **Partner darf steuern** schaltet die Steuerung frei – immer nur innerhalb deiner Grenzen.
+- **Partner darf steuern** schaltet die Steuerung frei – immer nur innerhalb deiner Grenzen. Drei Arten:
+  - **Direkt:** Dein Partner stellt Tempo, Tiefe und Hub selbst ein, wie am M5.
+  - **Mitspielen:** Eine Session oder ein Session-Plan läuft, dein Partner greift ein: härter, sanfter, Edge, +60 s, nächster Block, dazu Schieber für Tempo, Tiefe und Hub gegenüber dem Plan.
+  - **Partner-Abend:** Dein Partner füllt die Schlange und bestimmt, wer als Nächstes kommt.
+  - Bilder und mehr dazu: [README](../README.md#what-your-partner-can-do) (Englisch); jeder Knopf ist auf der Partner-Seite unter „Hilfe“ erklärt.
 - Kameras: Kamera-Link oder QR-Code aus dem Generator auf einem zweiten Gerät öffnen. Bild geht direkt zwischen den Geräten (WebRTC), nichts wird aufgenommen. Die Kamera-Seite wird nach 10 s schwarz, damit niemand geblendet wird; Handy nicht sperren (sonst stoppt die Kamera).
 
 ## 7. Cowgirl (selbst reiten)

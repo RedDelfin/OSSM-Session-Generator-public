@@ -106,7 +106,7 @@ Set the entry point first. Then press **Langsam auf Tiefe fahren** (move slowly 
 
 ## 6. Partner, viewers, camera (optional)
 - Generator → "Fernbedienung empfangen" (receive remote) → **Raum anlegen** (create room). Share the partner link and the viewer link separately; **Link neu** (new link) disconnects everyone.
-- **Partner darf steuern** (partner may control) enables control – always only within your limits.
+- **Partner darf steuern** (partner may control) enables control – always only within your limits. There are three ways: direct control, play along in a running session or plan, and partner night. See [What your partner can do](../../README.md#what-your-partner-can-do); every button is explained under “Help” on the partner page.
 - Cameras: open the camera link or QR code from the generator on a second device. Video goes directly between the devices (WebRTC), nothing is recorded. The camera page turns black after 10 s so nobody is dazzled; do not lock the phone (the camera stops otherwise).
 
 ## 7. Cowgirl (riding yourself)

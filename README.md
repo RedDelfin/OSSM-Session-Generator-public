@@ -33,16 +33,44 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 - **Session codes:** every session has a short code – the same code gives the same session again. Settings backup and restore included; works offline once loaded.
 
 **Remote control and cameras (optional)**
-- A **partner page** for a second phone: watch along, send wishes, or – only if you allow it – control the machine directly or play along, always clamped to your limits. Separate links for partner and viewers; one tap on "Link neu" (new link) disconnects everyone.
+- A **partner page** for a second phone: watch along, send wishes, or – only if you allow it – control the machine: [three ways to do it](#what-your-partner-can-do). Always clamped to your limits. Separate links for partner and viewers; one tap on "Link neu" (new link) disconnects everyone.
 - **Cameras:** any spare phone becomes a camera via link/QR code. Video goes directly between the devices (WebRTC); nothing is recorded or stored on a server. The camera screen turns black so nobody is dazzled.
 - The room for remote control runs on your own free **Cloudflare Worker** – your link, your data.
 
 <p>
 <img src="docs/img/planner.png" width="230" alt="Session planner: overview, start toy, distance to limits">
 <img src="docs/img/planner-invite.png" width="230" alt="Invitation page for planning a session">
-<img src="docs/img/partner-remote.png" width="230" alt="Partner remote page">
 <img src="docs/img/form-lab.png" width="230" alt="Shape lab with preview">
 </p>
+
+### What your partner can do
+
+Your partner opens a link on their own phone – next to you or far away. You decide whether they only watch or also control ("Partner darf steuern" = partner may control). What they get then depends on what you are running:
+
+<p>
+<img src="docs/img/remote-direct.png" width="230" alt="Partner page, direct control: sliders for tempo, depth and stroke">
+<img src="docs/img/remote-play-along.png" width="230" alt="Partner page, play along: harder, gentler, edge, next block and shift sliders">
+<img src="docs/img/remote-partner-night.png" width="230" alt="Partner page, partner night: current partner and the queue">
+</p>
+
+**1. Direct control** (left) – no plan, your partner drives.
+- Sliders for tempo, depth, stroke and feeling, plus the movement pattern – like the M5 remote, only from any distance.
+- They choose the position too; you hear it announced and see the sketch.
+- *Out and in* pulls out completely and goes back in gently.
+
+**2. Play along** (middle) – a session is running and your partner steps in. Works the same with a generated session and with a session plan.
+- *Harder* / *Gentler* moves the rest of the session by one level; *Edge now* builds up briefly and then stops.
+- *+60 s* extends the current block, *Next block* skips ahead, *Other shape* changes the movement.
+- Sliders shift tempo (in %), depth and stroke (in cm) against the plan. The shift stays for all following blocks, and the page shows what is planned, what is really driven and what comes next.
+
+**3. Partner night** (right) – your partner is the doorman and decides who is next.
+- They fill a queue from 17 types – the quick one, the connoisseur, the pounder, the romantic … – each with name, stamina, position and finish. The generator plans every visit in that style.
+- You only see who is with you now. If the queue is empty, you wait without a toy.
+- While it runs: *He should come*, *Partner stays longer*, *Happy hour* (10 minutes, same position, short breaks) and *Closing time*.
+
+**Also on the partner page:** live picture and sound from your cameras, chat, settings for the next session to send to you (you accept or decline), ready-made partner lists and complete session plans. **Viewers** get their own link: they watch, react, chat and wish for partners, but cannot control anything.
+
+**You stay in charge:** your limits for tempo, depth and stroke always apply, and increases come gently. You can take control back at any time, the middle button on the M5 stops the machine, and your partner cannot lift your pause. STOP on the partner page works at any time, even without permission to control.
 
 **M5Stack Core2 (the physical remote)**
 - Bridges phone ↔ OSSM over Bluetooth LE and stays in charge: **the middle button pauses immediately**, the red button arms the generator ("Freigabe"), and the M5 shows connection, mode, speed, depth and stroke.
