@@ -110,6 +110,7 @@ Erst den Eintrittspunkt setzen. Dann wieder **Langsam auf Tiefe fahren** (10 BPM
   - **Partner-Abend:** Dein Partner füllt die Schlange und bestimmt, wer als Nächstes kommt.
   - Bilder und mehr dazu: [README](../README.md#what-your-partner-can-do) (Englisch); jeder Knopf ist auf der Partner-Seite unter „Hilfe“ erklärt.
 - Kameras: Kamera-Link oder QR-Code aus dem Generator auf einem zweiten Gerät öffnen. Bild geht direkt zwischen den Geräten (WebRTC), nichts wird aufgenommen. Die Kamera-Seite wird nach 10 s schwarz, damit niemand geblendet wird; Handy nicht sperren (sonst stoppt die Kamera).
+- **Vollbild auf der Partner-Seite:** Werte, Knöpfe und STOPP liegen direkt auf dem Kamerabild. Bei zwei Kameras ist die zweite klein im Bild: antippen tauscht, ziehen schiebt sie in eine andere Ecke. Ein Tipp aufs Bild blendet alles außer STOPP aus. Bilder: [README](../README.md#what-your-partner-can-do).
 
 ## 7. Cowgirl (selbst reiten)
 Beim Reiten sagt der Generator keine Zentimeter an, sondern Stufen:

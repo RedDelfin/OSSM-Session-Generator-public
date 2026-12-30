@@ -40,6 +40,7 @@ input[type=text]{width:100%;padding:10px;font-size:16px;background:#000;color:#f
 #fs{position:fixed;inset:0;background:#000;z-index:8;display:none;flex-direction:column}
 #fsVid{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}#fsVid #vWrap{position:absolute!important;inset:0;width:100%;height:100%;display:block!important}   /* r9c: inline position:relative ueberstimmte das – Bild war im Vollbild nicht formatfuellend */#fsVid #vid{width:100%;height:100%;object-fit:contain;aspect-ratio:auto;border-radius:0;display:block!important}#fsVid #vid2{width:26%}#fsVid #vLab{top:52px}
 #fsTop{position:absolute;top:0;left:0;right:0;padding-right:178px!important;padding:8px 10px;background:linear-gradient(#000c,#0000);white-space:pre-wrap;font-size:15px;pointer-events:none}
+#fs #vLab{display:none!important}   /* Kameranummer steht im Vollbild vorne in der Statuszeile, lag sonst auf der BPM-Zahl */
 #fsX{position:absolute;top:6px;right:6px;z-index:3;background:#000a;border:1px solid #666;padding:8px 12px}
 #fsBot{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;max-height:75%}
 #fsTo{padding:0 8px 4px;max-width:75%;display:flex;flex-direction:column;gap:4px;pointer-events:none}
@@ -650,10 +651,10 @@ function fsBar(){const b=$('fsBar');b.innerHTML='';const P=role==='partner',clic
   if(Object.keys(AM).length)add(pb('vol','Lautstärke'));
   add(tonB());add(micB())}
 function fsTop(){if(!FS.on)return;const S=FS.st||{},E=t=>String(t).replace(/[<>&]/g,'');
-  const l1=[$('nB').textContent,'Tiefe '+$('nD').textContent,'Hub '+$('nH').textContent].join(' · ');
+  const l1=[...($('vLab').textContent?[$('vLab').textContent]:[]),$('nB').textContent,'Tiefe '+$('nD').textContent,'Hub '+$('nH').textContent].join(' · ');
   const hd=S.hart?'Härte '+S.hart+' '+[1,2,3,4,5].map(i=>'<span style="color:'+(i<=S.hart?'#e74c3c':'#777')+'">●</span>').join(''):'';
   const K=S.kq,kq=K&&K.on?(K.cur?'Partner: '+E(K.cur.lab.replace(/^Partner \d+: /,''))+' noch '+kqT(K.cur.left):'kein Partner')+' · Schlange '+K.q.length+(K.hh?' · Happy Hour':'')+(K.fa?' · Feierabend':''):'';
-  const l2=[E(S.phase||''),S.left?'noch '+E(S.left):'',hd,kq||(S.next?'Danach: '+E(S.next):'')].filter(Boolean).join(' · ');
+  const l2=[E(S.phase||''),S.left?'noch '+E(S.left):'',hd,kq||(S.next&&FS.panel!=='regler'?'Danach: '+E(S.next):'')].filter(Boolean).join(' · ');
   // R2 (spaeter): hier Partner-Warteschlange / „Nächster“ einblenden (S.queue)
   $('fsTop').innerHTML=E(l1)+(l2?'<br>'+l2:'')}
 function fsWake(){FS.idle=Date.now();$('fs').classList.remove('dim')}

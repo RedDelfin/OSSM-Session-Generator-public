@@ -3,6 +3,11 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.59 – 2026-12-30
+- **Fixed:** in full screen the camera number covered the speed; it is now part of the status line. With the sliders open, the next block is no longer shown twice.
+- **Fixed:** the last German button texts of the full-screen bar in the English version.
+- **Docs:** full screen, overlay and picture-in-picture described with screenshots.
+
 ### v7.58 – 2026-12-30
 - **Fixed:** about 40 texts on the partner page were still German in the English version (status line, limits, shifts, queue of the partner night, camera and audio status).
 - **Docs:** new README section *What your partner can do* with screenshots of the three ways to control.

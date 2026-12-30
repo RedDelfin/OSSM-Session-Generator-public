@@ -25,11 +25,13 @@ Instead of setting speed, depth and stroke by hand, the generator plans a whole 
 - **Toy-aware:** each toy has its insertable length; the generator never plans deeper than the toy allows, picks toys by size for "rough" moments and never uses the toy mounted on the machine for riding in the same session.
 - **Spot focus** (prostate / G-spot): set depth and stroke of your spot once ("Spot hier" = spot here), and spot blocks hit exactly that point – optionally with edging at the spot.
 - **Riding (cowgirl) coaching:** depth as levels (only the head · ¼ · ½ · ¾ · as deep as you can), strokes (small · half · long), movements (grinding, humping, tilting, circling), positions with sketch and depth gauge, tempo from a metronome. A riding-only session is available as training.
+- **Special moments, each switchable** (off, now and then, often): edging, sudden stops, denial, short hard bursts with a calm drop afterwards, *out and in*, a few very deep slow strokes, a crescendo finale with a hold at the end.
+- **Limit test:** a session of its own that raises exactly one value (depth, stroke or speed) step by step, so you find your limits slowly.
 - **Voice announcements** (iOS voices) with swappable **announcement packs** – for example neutral/trainer (default), woman/master, gay/bottom, man/bottom · mistress, sissy/mistress, in German and English – plus your own pack loaded from a file. Safety announcements are always neutral and cannot be changed.
 - **Streaming shapes:** 24 movement shapes beyond plain strokes (breathing wave, teasing, deep hold, pressing, double stroke, irregular, heartbeat, staircase …) computed in the browser and streamed to the machine. A **shape lab** page lets you try and rate each shape – the generator uses your ratings (👎 never, 👍 twice as often).
 - **Report and adaptation:** after the session you rate it (too soft / right / too hard); the next session adapts the hardness. **"Too hard"** lowers the rest of the session by one level, **"Almost coming"** inserts a 2-minute cool-down so you can last longer – both react immediately.
 - **Note buttons and timeline:** during the session you can note good / not good / close / climax with one tap (the machine keeps running unchanged). The report shows a timeline with tempo, depth and stroke, in English or German; an evaluation compares your saved reports.
-- **Session planner:** build a session block by block or start from 20 examples, see the course as a picture, preview the movement and check the distance to your limits. Send others an **invitation link** so they can plan a session for you – without any control over the machine.
+- **Session planner:** build a session block by block or start from 20 examples, see the course as a picture, preview the movement and check the distance to your limits. Ready-made building blocks, loops, all movement shapes, edging and lube breaks included. Send others an **invitation link** so they can plan a session for you – without any control over the machine.
 - **Session codes:** every session has a short code – the same code gives the same session again. Settings backup and restore included; works offline once loaded.
 
 **Remote control and cameras (optional)**
@@ -68,7 +70,24 @@ Your partner opens a link on their own phone – next to you or far away. You de
 - You only see who is with you now. If the queue is empty, you wait without a toy.
 - While it runs: *He should come*, *Partner stays longer*, *Happy hour* (10 minutes, same position, short breaks) and *Closing time*.
 
-**Also on the partner page:** live picture and sound from your cameras, chat, settings for the next session to send to you (you accept or decline), ready-made partner lists and complete session plans. **Viewers** get their own link: they watch, react, chat and wish for partners, but cannot control anything.
+**Full screen: watch and control at the same time**
+
+<p>
+<img src="docs/img/remote-fullscreen.png" width="560" alt="Full screen: camera picture with status, buttons, chat message and a second camera as a small picture">
+<br>
+<img src="docs/img/remote-fullscreen-sliders.png" width="560" alt="Full screen with the sliders open next to the picture">
+</p>
+
+With a camera connected, *Full screen* puts the controls right on top of the live picture (the pictures above use drawings instead of a real camera):
+- **Everything on the picture:** speed, depth, stroke, time left and hardness at the top; the most important buttons and STOP at the bottom; chat messages pop up briefly.
+- **Sliders, chat, queue or volume** open next to the picture in landscape, so nothing is covered.
+- **Picture-in-picture:** with two or more cameras, the second one is shown small. Tap it to swap the two, drag it to any corner, or choose another camera for it.
+- **Just the picture:** one tap on the picture hides the buttons and texts, another tap brings them back. STOP always stays. If you do nothing, the overlay fades after 5 seconds.
+- **Director:** your partner can switch the viewers to the camera they are watching.
+
+Viewers have full screen too, with reactions and chat.
+
+**Also on the partner page:** talk to each other by microphone (volume adjustable per person), chat, your report after the session, settings for the next session to send to you (you accept or decline), prepared partner lists and complete session plans. **Viewers** get their own link: they watch, react, chat and wish for partners, but cannot control anything.
 
 **You stay in charge:** your limits for tempo, depth and stroke always apply, and increases come gently. You can take control back at any time, the middle button on the M5 stops the machine, and your partner cannot lift your pause. STOP on the partner page works at any time, even without permission to control.
 

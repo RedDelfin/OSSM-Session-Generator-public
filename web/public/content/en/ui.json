@@ -1,6 +1,12 @@
 {
  "_hinweis": "Oberfläche Englisch (Phase 2b). exakt: deutscher Text mit # für Zahlen -> Englisch mit gleich vielen # in gleicher Reihenfolge. phrasen: für zusammengesetzte Texte (längste zuerst). Wird nur geladen, wenn die Sprache Englisch ist.",
  "exakt": {
+  "▲ Regler": "▲ Sliders",
+  "▼ Regler": "▼ Sliders",
+  "▲ Lautstärke": "▲ Volume",
+  "▼ Lautstärke": "▼ Volume",
+  "⋯ mehr": "⋯ more",
+  "⋯ weniger": "⋯ less",
   "Kamera: Bild da": "Camera: live",
   "Kamera: # Bilder": "Camera: # pictures",
   "Kamera: im Raum": "Camera: in the room",
