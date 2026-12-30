@@ -17,7 +17,7 @@ function rideGeo(x,L){const a=x.art;if(a==='h')return{d:Math.max(2,Math.round(L)
  else h=a==='k'?Math.min(d,3):a==='t'?Math.max(3,Math.round(d*.85)):Math.max(3,Math.round(d*.5));
  return{d,h}}
 const HV={c:.35,n:.45,m:.6,p:.75},HVN={c:'vorsichtig',n:'normal',m:'mehr',p:'Porno'};   // Hub-Tempo des Plans (m/s), gilt fuer alle Bloecke, ohne 40-s-Regel und ohne Stufe weniger bei fixierten Stellungen
-const TYP={m:'Maschine',f:'Streaming-Form',r:'Reiten',h:'Halten (Maschine steht, Toy drin)',w:'Toywechsel',p:'Pause',ls:'Schleife Start',le:'Schleife Ende'};
+const TYP={m:'Maschine',f:'Streaming-Form',r:'Reiten',h:'Halten (Maschine steht, Toy drin)',w:'Toywechsel',g:'Gleitgel-Pause',p:'Pause',ls:'Schleife Start',le:'Schleife Ende'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const num=(v,a,b,d)=>{v=+v;return isFinite(v)&&String(v)!==''?Math.max(a,Math.min(b,v)):d};
 const r1=v=>Math.round(v*10)/10,dz=v=>String(r1(v)).replace('.',',');
@@ -29,6 +29,7 @@ function clean(x){
  if(t==='h')return{t,s,tx};   // Maschine steht, Toy bleibt tief drin (Edge/Nachspueren)
  if(t==='w')return{t,s:0,toy:String(x.toy||'').slice(0,40)};
  if(t==='p')return{t,s,tx};
+ if(t==='g')return{t,s:0,tx};   // Gleitgel-Pause: Maschine aus, Spitze bleibt am Eintritt, weiter per Knopf
  if(t==='ls')return{t,s:0,n:Math.round(num(x.n,0,20,3))};   // n = Durchgaenge, 0 = endlos
  if(t==='le')return{t,s:0};
  return null}
@@ -43,6 +44,7 @@ function struct(p){const B=p.b||[],err=[],lv=[];let open=-1,endl=false,after=fal
  B.forEach((x,i)=>{if(after&&x.t!=='w')after=2;
   if(x.t==='ls'){if(open>=0)err.push('Block '+(i+1)+': Schleife in Schleife geht nicht.');else open=i;lv.push(0);return}
   if(x.t==='le'){if(open<0)err.push('Block '+(i+1)+': „Schleife Ende“ ohne Start.');else{if(i===open+1)err.push('Block '+(i+1)+': leere Schleife.');if(B[open].n===0)after=true;open=-1}lv.push(0);return}
+  if(open>=0&&x.t==='g')err.push('Block '+(i+1)+': keine Gleitgel-Pause in einer Schleife.');
   if(open>=0&&x.t==='w')err.push('Block '+(i+1)+': kein Toywechsel in einer Schleife.');
   lv.push(open>=0?1:0)});
  if(open>=0)err.push('Block '+(open+1)+': „Schleife Ende“ fehlt.');
@@ -83,10 +85,11 @@ function desc(x,i){if(x.t==='ls')return 'Schleife Start · '+(x.n?x.n+'×':'endl
  if(x.t==='f')return mn+' · Form · '+x.bpm+' BPM · Tiefe '+x.d+' · Hub '+x.h+' · Härte '+x.ha;
  if(x.t==='r')return mn+' · Reiten '+RIDE[x.art]+(x.art==='h'?'':' · '+x.bpm+' BPM');
  if(x.t==='h')return mn+' · Halten (Maschine steht)';
+ if(x.t==='g')return 'Gleitgel-Pause · weiter per Knopf';
  if(x.t==='w')return 'Toywechsel → '+toyTxt(x.toy);
  return mn+' · Pause'}
 const NEW={m:()=>({t:'m',s:300,bpm:45,pat:'Simple Stroke',d:8,h:4,pos:'',tx:''}),f:()=>({t:'f',s:180,form:'atem',bpm:45,d:8,h:4,ha:3,pos:'',tx:''}),
- r:()=>({t:'r',s:180,art:'n',bpm:30,toy:'',tx:''}),h:()=>({t:'h',s:20,tx:'Maschine steht, tief drin. Halten und atmen.'}),a:()=>({t:'m',s:120,bpm:15,pat:'Simple Stroke',sx:0,d:4,h:2,pos:'',tx:'Ausklang. Ruhig atmen.'}),w:()=>({t:'w',s:0,toy:''}),p:()=>({t:'p',s:60,tx:''}),ls:()=>({t:'ls',s:0,n:3}),le:()=>({t:'le',s:0})};
+ r:()=>({t:'r',s:180,art:'n',bpm:30,toy:'',tx:''}),h:()=>({t:'h',s:20,tx:'Maschine steht, tief drin. Halten und atmen.'}),a:()=>({t:'m',s:120,bpm:15,pat:'Simple Stroke',sx:0,d:4,h:2,pos:'',tx:'Ausklang. Ruhig atmen.'}),w:()=>({t:'w',s:0,toy:''}),p:()=>({t:'p',s:60,tx:''}),g:()=>({t:'g',s:0,tx:''}),ls:()=>({t:'ls',s:0,n:3}),le:()=>({t:'le',s:0})};
 /* v7.34 Bewegungs-Vorschau: Metronom + Balken folgen dem Muster (OSSM StrokeEngine, Stand 065c1c7), der Streaming-Form (formen-lib)
    oder dem Reiten. Klick = Ankunft am tiefsten Punkt eines Stosses. Werte in cm im Koerper (Reiten: cm auf dem Toy). Vorschau = ungefaehr. */
 const SENS_N={'Teasing or Pounding':1,"Half'n'Half":1,'Deeper':1,"Stop'n'Go":1,'Insist':1};
@@ -133,7 +136,7 @@ const MT={ctx:null,on:false,i:-1,Q:null,t0:0,nextIdx:0,nextT:0,tm:0,raf:0,bar:nu
 /* Verlauf-Uebersicht im Editor (nur Anzeige, keine Motorsteuerung). v = tatsaechlich laufende Werte {bpm,d,h,sx}. */
 const LVN=['Ruhig','Normal','Intensiv','Hart'],LVC=['#85B7EB','#378ADD','#1D9E75','#E67E22'];
 /* grob aus der Gefuehls-Karte, nur Anzeige: 0 Ruhig, 1 Normal, 2 Intensiv, 3 Hart */
-function gefuehl(x,v){if(!x||!v||x.t==='p'||x.t==='h'||x.t==='w'||(x.t==='r'&&x.art==='h'))return 0;
+function gefuehl(x,v){if(!x||!v||x.t==='p'||x.t==='h'||x.t==='w'||x.t==='g'||(x.t==='r'&&x.art==='h'))return 0;
  const bpm=v.bpm||0;let s=(v.h||0)*bpm/3000;
  if(x.t==='m'){const sx=v.sx||0;
   if(x.pat==='Teasing or Pounding'){if(sx>0)s+=.002*sx;else if(sx<0)s-=.02}
@@ -141,7 +144,7 @@ function gefuehl(x,v){if(!x||!v||x.t==='p'||x.t==='h'||x.t==='w'||(x.t==='r'&&x.
   else if(x.pat==="Half'n'Half")s*=.9}
  if(x.t==='m'||x.t==='f')s+=(bpm-60)/1000+Math.max(0,Math.min(.03,((v.d||0)-10)*.01));
  const e=1e-9;return s<.075-e?0:s<.18-e?1:s<.28-e?2:3}
-function artName(x,v){if(x.t==='p')return 'Pause';if(x.t==='h')return 'Halten';if(x.t==='w')return 'Toywechsel';if(x.t==='r')return 'Reiten';if(x.t==='f')return 'Form';
+function artName(x,v){if(x.t==='p')return 'Pause';if(x.t==='g')return 'Gleitgel-Pause';if(x.t==='h')return 'Halten';if(x.t==='w')return 'Toywechsel';if(x.t==='r')return 'Reiten';if(x.t==='f')return 'Form';
  const b=v?v.bpm:x.bpm,h=v?v.h:x.h,sx=v?v.sx:x.sx;
  if(b>=140&&h<=4.5)return 'Nageln';if(b>=100&&((x.pat==='Teasing or Pounding'&&sx>=40)||(h>=7&&gefuehl(x,v||x)===3)))return 'Hammer';
  return b>=160?'Extrem':b>=120?'Burst':b>=100?'Peak':b>=80?'Intensiv':b>=45?'Standard':'Slow'}
@@ -149,9 +152,9 @@ function artName(x,v){if(x.t==='p')return 'Pause';if(x.t==='h')return 'Halten';i
 function verlauf(p,vals){const B=(p&&p.b)||[],pair={},S=[];let open=-1,T=0,endl=!!(p&&p.e),last={d:8,h:4};
  B.forEach((x,i)=>{if(x.t==='ls')open=i;else if(x.t==='le'&&open>=0){pair[open]=i;open=-1}});
  const real=x=>x.t!=='ls'&&x.t!=='le';let count=B.filter(real).length;
- const add=(i,rp)=>{const x=B[i];if(!real(x))return;const v=(x.t==='m'||x.t==='f'||x.t==='r')&&vals?vals(i):null,s=x.t==='w'?0:+x.s||0;
+ const add=(i,rp)=>{const x=B[i];if(!real(x))return;const v=(x.t==='m'||x.t==='f'||x.t==='r')&&vals?vals(i):null,s=x.t==='w'||x.t==='g'?0:+x.s||0;
   let bpm=0,d=last.d,h=0;
-  if(v){bpm=v.bpm;d=v.d;h=v.h;last={d,h}}else if(x.t==='p'||x.t==='w')d=Math.max(0,last.d-last.h);
+  if(v){bpm=v.bpm;d=v.d;h=v.h;last={d,h}}else if(x.t==='p'||x.t==='w'||x.t==='g')d=Math.max(0,last.d-last.h);
   S.push({i,t0:T,s,bpm,d,h,lv:gefuehl(x,v),name:artName(x,v),x,rep:rp,v});T+=s};
  for(let i=0;i<B.length;i++){const e=pair[i];if(e===undefined){add(i,1);continue}
   const n=+B[i].n,len=B.slice(i+1,e).filter(real).length;let times=1,rp=1;
@@ -444,11 +447,11 @@ function edit(el,p0,ctx){
  /* nach Feld-Aenderung nur Hinweise/Summe neu – Eingabefelder bleiben (Fokus/Tastatur) */
  function refresh(){VP.stop();prep();el.querySelectorAll('[data-w]').forEach(d=>d.innerHTML=warn(+d.dataset.w));const a=el.querySelector('[data-sum]');if(a)a.textContent=sumTxt();const vt=el.querySelector('[data-vt]');if(vt)vt.textContent=vTxt();mtSync();const e=el.querySelector('[data-err]');if(e){e.innerHTML=SX.err.map(esc).join('<br>');e.style.display=SX.err.length?'':'none'}pvDraw()}
  function row(x,i){
-  const L=p.b.length,last=i===L-1,ind=SX.lv[i]?'margin-left:14px;border-left:3px solid #2e86c1;padding-left:6px;':'';let h='<div data-row="'+i+'" style="border-top:1px solid #444;padding:6px 0;'+ind+'"><label><input type="checkbox" data-sel="'+i+'"'+(SEL.has(i)?' checked':'')+'> <b>'+(i+1)+'. '+TYP[x.t]+'</b></label>'+(last&&p.e&&!['w','ls','le'].includes(x.t)?' <span style="color:#e67e22">endlos</span>':'')+
+  const L=p.b.length,last=i===L-1,ind=SX.lv[i]?'margin-left:14px;border-left:3px solid #2e86c1;padding-left:6px;':'';let h='<div data-row="'+i+'" style="border-top:1px solid #444;padding:6px 0;'+ind+'"><label><input type="checkbox" data-sel="'+i+'"'+(SEL.has(i)?' checked':'')+'> <b>'+(i+1)+'. '+TYP[x.t]+'</b></label>'+(last&&p.e&&!['w','g','ls','le'].includes(x.t)?' <span style="color:#e67e22">endlos</span>':'')+
    ' <span style="float:right"><button type="button" class="sec" data-a="up" data-i="'+i+'" style="padding:4px 8px"'+(i?'':' disabled')+'>↑</button><button type="button" class="sec" data-a="dn" data-i="'+i+'" style="padding:4px 8px"'+(last?' disabled':'')+'>↓</button><button type="button" class="sec" data-a="cp" data-i="'+i+'" style="padding:4px 8px">⧉</button><button type="button" class="sec" data-a="rm" data-i="'+i+'" style="padding:4px 8px">✕</button></span><div style="clear:both"></div>';
   if(x.t==='ls')return h+'<button type="button" class="sec" data-a="selL" data-i="'+i+'" style="padding:4px 8px">Schleife wählen</button> <label>Durchgänge <select data-i="'+i+'" data-k="n" style="'+st+'">'+opt([[0,'endlos (bis „Ende“)']].concat([2,3,4,5,6,8,10,12,15,20].map(n=>[n,n+'×'])),x.n)+'</select></label></div>';
   if(x.t==='le')return h+'</div>';
-  if(x.t!=='w')h+=inp(i,'min',Math.round(x.s/6)/10,70,{l:'Min',st:.5,mn:.1,mx:120});
+  if(x.t!=='w'&&x.t!=='g')h+=inp(i,'min',Math.round(x.s/6)/10,70,{l:'Min',st:.5,mn:.1,mx:120});
   if(x.t==='m'||x.t==='f'){
    h+=inp(i,'bpm',x.bpm,70,{l:'BPM',st:5,mn:15,mx:240});
    if(x.t==='m'){h+='<select data-i="'+i+'" data-k="pat" style="'+st+'">'+opt(PATN,x.pat)+'</select> ';if(SENS_N[x.pat])h+='<label>Sensation <select data-i="'+i+'" data-k="sx" style="'+st+'">'+opt(Array.from({length:21},(_,k)=>{const v=-100+k*10;return[v,(v>0?'+':'')+v]}),x.sx||0)+'</select></label><div class="mut" data-sxt="'+i+'" style="font-size:13px">'+esc(sensTxt(x.pat,x.sx))+'</div>'}
@@ -460,6 +463,7 @@ function edit(el,p0,ctx){
     if(alle.length)h+='<br><select data-i="'+i+'" data-k="pos" aria-label="Stellung" style="'+st+';width:100%">'+opt([['','Stellung: wie vorher / Generator wählt']].concat(x.pos&&!alle.includes(x.pos)?[[x.pos,x.pos]]:[]),x.pos)+(A?A.map(g=>'<optgroup label="'+esc(g[0])+'">'+opt(g[1].map(n=>[n,n]),x.pos)+'</optgroup>').join(''):opt(posL.map(n=>[n,n]),x.pos))+'</select><div data-psk="'+i+'">'+posSk(x.pos,150)+'</div>'}}
   if(x.t==='r')h+=(x.art==='h'?'':inp(i,'bpm',x.bpm,70,{l:'Takt BPM',st:5,mn:RIDEHORIZ(x.art)?10:15,mx:120}))+'<select data-i="'+i+'" data-k="art" style="'+st+'">'+opt(Object.entries(RIDE),x.art)+'</select>'+(x.art==='h'?'':'<br><label>Tiefe <select data-i="'+i+'" data-k="rd" style="'+st+'">'+opt(RDN,x.rd||'')+'</select></label>'+(RIDEHORIZ(x.art)?'':' <label>Hub <select data-i="'+i+'" data-k="rh" style="'+st+'">'+opt(RHN,x.rh||'')+'</select></label>'))+(RIDEMV[x.art]?'<div class="mut" style="font-size:13px">'+(x.art==='h'?'Toy ganz drin, nichts bewegen.':'Becken-Bewegung, Toy bleibt tief (passt am besten ab ½ Tiefe). Der Becken-Weg ist frei, die Maschine fährt nicht.')+'</div>':'')+'<br><label>Reit-Toy <select data-i="'+i+'" data-k="toy" style="'+st+'">'+toyOpt(tc,x.toy,false,true)+'</select></label>'+tyL(x.toy,true)+(x.art!=='h'?mtRow(i):'');
   if(x.t==='h')h+='<div class="mut" style="font-size:13px">Maschine steht, Toy bleibt tief drin (Edge, Nachspüren). Tiefe wie der Block davor.</div>';
+  if(x.t==='g')h+='<span class="mut" style="font-size:13px">Maschine aus, die Spitze bleibt am Eingang. Weiter erst, wenn du auf „Weiter“ tippst.</span>';
   if(x.t==='w')h+='<label>Maschinen-Toy <select data-i="'+i+'" data-k="toy" style="'+st+'">'+toyOpt(tm,x.toy,true)+'</select></label>'+tyL(x.toy);
   if(x.t!=='w')h+='<br><input type="text" data-i="'+i+'" data-k="tx" maxlength="120" value="'+esc(x.tx)+'" placeholder="Ansage / Text (optional)" style="'+st+';width:100%">';
   return h+'</div>'}
@@ -475,7 +479,7 @@ function edit(el,p0,ctx){
    (tm.length?'':'<div class="mut">Toy-Liste noch unbekannt – „du wählst“ oder kleiner/größer. Die Liste kommt, sobald ihr einmal verbunden wart.</div>')+
    '<div data-pv></div>'+
    p.b.map(row).join('')+
-   '<div style="border-top:1px solid #444;padding-top:6px">+ <button type="button" data-add="m" style="padding:6px 10px">Maschine</button><button type="button" data-add="f" style="padding:6px 10px">Form</button><button type="button" data-add="r" style="padding:6px 10px">Reiten</button><button type="button" data-add="w" style="padding:6px 10px">Toywechsel</button><button type="button" data-add="h" style="padding:6px 10px">Halten</button><button type="button" data-add="a" style="padding:6px 10px">Ausklang</button><button type="button" data-add="p" style="padding:6px 10px">Pause</button><button type="button" data-add="ls" style="padding:6px 10px;background:#2e86c1">Schleife Start</button><button type="button" data-add="le" style="padding:6px 10px;background:#2e86c1">Schleife Ende</button></div>'+
+   '<div style="border-top:1px solid #444;padding-top:6px">+ <button type="button" data-add="m" style="padding:6px 10px">Maschine</button><button type="button" data-add="f" style="padding:6px 10px">Form</button><button type="button" data-add="r" style="padding:6px 10px">Reiten</button><button type="button" data-add="w" style="padding:6px 10px">Toywechsel</button><button type="button" data-add="h" style="padding:6px 10px">Halten</button><button type="button" data-add="a" style="padding:6px 10px">Ausklang</button><button type="button" data-add="p" style="padding:6px 10px">Pause</button><button type="button" data-add="g" style="padding:6px 10px">Gleitgel-Pause</button><button type="button" data-add="ls" style="padding:6px 10px;background:#2e86c1">Schleife Start</button><button type="button" data-add="le" style="padding:6px 10px;background:#2e86c1">Schleife Ende</button></div>'+
    '<div style="border-top:1px solid #444;padding-top:6px;margin-top:6px"><b>Bausteine</b> <span class="mut" style="font-size:13px">Häkchen links setzen (oder „Schleife wählen“), benennen, speichern.</span><br><input type="text" data-bname maxlength="40" placeholder="Name des Bausteins" style="'+st+';width:60%"> <button type="button" data-a="bsave" style="padding:6px 10px">Auswahl speichern</button><br><label style="display:block">Baustein einfügen nach <select data-bpos style="'+st+';width:100%;min-width:0;box-sizing:border-box">'+opt([['','ans Ende']].concat(p.b.map((x,i)=>[i+1,'Block '+(i+1)+' ('+TYP[x.t]+')'])),'')+'</select></label><div data-lib></div></div>'+
    '<div data-err style="background:#5a1010;color:#fff;border-left:4px solid #c0392b;padding:4px 6px;margin:4px 0'+(SX.err.length?'':';display:none')+'">'+SX.err.map(esc).join('<br>')+'</div>'+
    (p.b.some(x=>x.t==='ls'&&x.n===0)?'':'<label style="display:block;margin-top:6px"><input type="checkbox" data-k="e"'+(p.e?' checked':'')+'> Letzten Block endlos (läuft, bis „Ende“)</label>')+

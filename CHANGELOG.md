@@ -3,6 +3,9 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.57 – 2026-12-30
+- **New:** *Lube break* block in the session planner. The machine switches off and moves back only to the entry point, the clock stops, and the session goes on only when you press *Continue* (slowly in, then gently back up to speed). Not possible inside a loop.
+
 ### v7.56 – 2026-12-28
 - **Safety:** for two minutes after *Too hard*, no block runs faster than 85 % of the speed at which you pressed it (never below 30 BPM). Before, the next block could even be faster, especially after *More*.
 - **Fixed:** *More* in the middle of a block did not change the running speed when the M5 was in control, because the ramp steps were already in the past.

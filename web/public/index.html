@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.56</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.57</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -620,14 +620,14 @@ function buildPlan(P){
  /* v7.31 Schleifen: n Durchgaenge werden ausgerollt; endlose Schleife = ein Durchgang + Kopie zur Laufzeit (plLe) */
  const F=[];let LOOP=null;
  for(let i=0;i<P.b.length;i++){const x=P.b[i];
-  if(x.t==='ls'){let j=i+1;while(j<P.b.length&&P.b[j].t!=='le')j++;const body=P.b.slice(i+1,j).filter(y=>y.t!=='w'&&y.t!=='ls');
+  if(x.t==='ls'){let j=i+1;while(j<P.b.length&&P.b[j].t!=='le')j++;const body=P.b.slice(i+1,j).filter(y=>y.t!=='w'&&y.t!=='g'&&y.t!=='ls');
    if(!body.length){i=j;continue}
    if(x.n===0){F.push({t:'_ls'});body.forEach((y,k)=>F.push(Object.assign({},y,{_i:i+1+P.b.slice(i+1,j).indexOf(y),_r:0})));F.push({t:'_le'});break}
    for(let r=1;r<=x.n;r++)body.forEach(y=>F.push(Object.assign({},y,{_i:i+1+P.b.slice(i+1,j).indexOf(y),_r:r,_rn:x.n})));i=j;continue}
   if(x.t==='le')continue;F.push(Object.assign({},x,{_i:i}))}
  const hasLoopE=F.some(x=>x.t==='_ls');
- let lastI=-1;if(!hasLoopE)for(let i=F.length-1;i>=0;i--)if(F[i].t!=='w'){lastI=i;break}
- const firstR=(F.find(x=>x.t!=='w'&&x.t[0]!=='_')||{}).t==='r';
+ let lastI=-1;if(!hasLoopE)for(let i=F.length-1;i>=0;i--)if(F[i].t!=='w'&&F[i].t!=='g'){lastI=i;break}
+ const firstR=(F.find(x=>x.t!=='w'&&x.t!=='g'&&x.t[0]!=='_')||{}).t==='r';
  B.push({type:'gate',dur:0,note:'SESSION-PLAN „'+P.n+'“'+(P.f?' von '+P.f:'')+'. '+(firstR?'':'Maschinen-Toy: '+cur.n+'. ')+'Gleitmittel, Not-Aus griffbereit. Weiter, wenn bereit.'});
  if(!firstR)mode='m';
  F.forEach((x,fi)=>{const endl=!!P.e&&fi===lastI,i=x._i!==undefined?x._i:fi,RS=x._r?(x._rn?' · Runde '+x._r+'/'+x._rn:' · Schleife'):'';
@@ -640,6 +640,8 @@ function buildPlan(P){
    if(LOOP.first==='r'){const T=TC.find(t=>t.n===LOOP.firstToy)||lastC;if(mode!=='r'||(lastC&&T&&lastC.n!==T.n))W.push({type:'gate',dur:0,note:'REITEN: '+(mode==='m'?'Maschine aus, Toy raus. ':'')+(T?T.n:'')+' bereitlegen. Weiter, wenn bereit.'})}
    B[B.length-1].plLe=1;LOOP.e=B.length-1;LOOP.W=W;return}
   if(x.t==='w'){const T=TM.find(t=>t.n===x.toy)||cur;if(T.n!==cur.n){const big=tRk(T)>tRk(cur);if(big)warm=120;push({type:'gate',dur:0,note:'TOYWECHSEL → '+T.n+'. Maschine steht. Gleitmittel nachlegen.'+(big?' Größer: die ersten 2 min langsam und nicht ganz tief.':'')+' Weiter, wenn bereit.'});cur=T}return}
+  if(x.t==='g'){   /* Gleitgel-Pause: Stopp-Karte, Zeit steht. An der Maschine nur bis zum Eintritt zurueck (Spitze bleibt am Eingang) */
+   const an=mode==='m'&&B.some(b=>b.type==='go');push({type:'gate',dur:0,anEin:an?1:undefined,note:'GLEITGEL-PAUSE. '+(an?'Maschine steht, die Spitze bleibt am Eingang. ':'')+(x.tx||'Gel nachlegen, trinken.')+' Weiter, wenn bereit.'});return}
   if(x.t==='p'){push({type:'pause',dur:x.s,note:x.tx||'Pause. Atmen.',plTx:x.tx||'',plan:1});return}
   if(x.t==='h'){   /* v7.36: Maschine steht, Toy bleibt tief drin (wie Edge) */
    if(mode==='r')push({type:'gate',dur:0,note:'ZURÜCK AN DIE MASCHINE: '+cur.n+'. Gleitmittel. Weiter, wenn bereit.'});mode='m';
@@ -2587,7 +2589,8 @@ function auLoad(b){
    setTimeout(()=>{if(!auOn())return;auW('F:0');if(deep&&AU.holdK===hk&&blocks[idx]===b&&!paused)auW('D:'+b.rt)},1500);   // F:0 = nicht verbrauchtes Schnell-Nachfahren loeschen; dann Rest langsam
    auLog('Rein-Stoß: Stopp, schnell rein mit '+v+' mm/s auf Tiefe '+u1+(deep?', dann langsam auf '+b.rt:''));return}
   auHold(b)
- }else{auW('OFF');if(b.type==='gate'||(b.type==='pause'&&b.raus)){if(b.raus)auLog('RAUS: Maschine zieht das Toy langsam ganz raus (Tiefe 0), danach Einfahren bis zum Eintritt');auW('BLK');auW('H:0');auW('D:0');auW('S:30');auW('X:0');AU.outside=true}}   // v7.17: Toy ist draussen -> naechster Maschinen-Block faehrt erst langsam ein; v7.22d: auch RAUS-Karte
+ }else{auW('OFF');if(b.type==='gate'||(b.type==='pause'&&b.raus)){if(b.raus)auLog('RAUS: Maschine zieht das Toy langsam ganz raus (Tiefe 0), danach Einfahren bis zum Eintritt');auW('BLK');auW('H:0');if(b.anEin)auW('DM:'+Math.round(Math.max(0,cmNum('entry')||0)*10));   /* Gleitgel-Pause: Maschine aus, nur bis zum Eintritt zurueck */
+  else auW('D:0');auW('S:30');auW('X:0');AU.outside=true}}   // v7.17: Toy ist draussen -> naechster Maschinen-Block faehrt erst langsam ein; v7.22d: auch RAUS-Karte
 }
 function auHold(b){
   auW('OFF');auW('BLK');auW(auLimStr(b));
