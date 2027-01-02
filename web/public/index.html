@@ -46,7 +46,7 @@ body.simple .adv{display:none!important}
 #wiz .wz{border-top:1px solid #8884;padding:8px 0 6px}#wiz .ok{color:#2a2}#wiz .no{color:#c33}
 </style><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#111111">
 </head><body>
-<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.59</span></h1>
+<h1>OSSM Session Generator <span class="k" style="font-size:12px">v7.60</span></h1>
 
 <div id="setup">
 <div class="card" id="aucard">
@@ -2535,6 +2535,8 @@ function auEnter(b){
  setTimeout(()=>{if(AU.entering!==k)return;AU.entering=0;if(blocks[idx]===b&&auOn()&&!ended)auLoad(b)},ms);
  return true}
 function auSwWait(){const p=AU.mvB;if(!p||!(p.bpm>120||(Array.isArray(p.ramp)&&p.ramp.some(x=>x.bpm>120))||(AU.last&&AU.last.s>120)))return 0;if(!AU.swT)AU.swT=Date.now();return Math.max(0,AU.swT+5000-Date.now())}
+/* v7.60: läuft die Maschine wirklich? Gesendet, vom M5 bestätigt, keine Pause, StrokeEngine */
+function auLaeuft(){const j=AU.last;return !!(AU.mov&&!AU.lost&&Date.now()-(AU.lastStMs||0)<3000&&j&&+j.run===1&&!j.hold&&j.mode==='se'&&!paused)}
 function auLoad(b){
  if(!auOn()||prepping||!b)return;
  if(paused&&!gating&&b.type==='go'){AU.pzLoad=b;return}   /* Sicherheit: in einer Pause fährt nichts mehr an (Einfahren/Moduswechsel liefen sonst nach); „Weiter“ holt es nach */
@@ -2562,13 +2564,14 @@ function auLoad(b){
   return}
  if(AU.last&&AU.last.mode==='st'&&!SF_CUT(b)&&b.type!=='go'){auW('OFF');return}
  if(auMachB(b)){
+  const lief=auLaeuft(),vorB=(AU.tx||{}).B||0;   /* v7.60: vor den neuen Werten merken */
   auW('BLK');auW(auLimStr(b));
   /* v6.9e: Pattern/Sensation zuerst (noch beim alten Speed), dann Tiefe -> Speed -> Hub */
   if(b.pat&&AU_PAT[b.pat]!==undefined)auW('P:'+AU_PAT[b.pat]);
   auW('X:'+(b.sx!==undefined?b.sx:snSensNum(b.sens)));
   AU.toyNow=b.toy;auW('D:'+b.rt);auW('S:'+b.rs);auW('H:'+b.rh);AU.mvB=b;AU.swT=0;AU.swLog=0;
   if(!(b.bpm>0)){b.needOn=true}   // v7.7d: Start kommt mit dem ersten Sanft-hoch-Schritt > 0
-  else if(!AU.last.hold&&!paused)auW('ON');
+  else if(!AU.last.hold&&!paused){if(!(lief&&b.bpm<=vorB+15))auW('ON')}   /* v7.60: läuft sie schon, kein neues ON – der M5 begann sonst bei jedem Block wieder bei 30 BPM (5 s). Größere Sprünge nach oben weiter mit sanftem Anlauf. */
   else if(AU.last.hold){AU.holdPaused=true;alertMsg('Maschine ist an der M5 pausiert. Zum Starten an der M5 Mitte drücken.');AU.pauseSayMs=Date.now()}
  }else if(b.type==='go'&&b.rs!==undefined&&!(b.bpm>0)&&!(AU.last&&AU.last.mode==='st')){
   /* v7.10f: Halten (Er kommt, zieht raus, Edge, Nachspüren): Maschine aus (Speed 0), OSSM faehrt mit 20 mm/s zur Tiefe und haelt dort */

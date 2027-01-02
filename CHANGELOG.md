@@ -3,6 +3,9 @@
 All notable changes of the public version. Dates are YYYY-MM-DD.
 
 ## Unreleased
+### v7.60 – 2027-01-02
+- **Fixed:** the speed dropped to 30 BPM for a moment at every block change, even between two blocks with the same speed. If the machine is already running, it now simply continues. The soft start after a pause, hold, stop or lost connection stays, and so does the one for large jumps up in speed. No firmware update needed.
+
 ### v7.59 – 2026-12-30
 - **Fixed:** in full screen the camera number covered the speed; it is now part of the status line. With the sliders open, the next block is no longer shown twice.
 - **Fixed:** the last German button texts of the full-screen bar in the English version.
